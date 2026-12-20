@@ -34,6 +34,8 @@ pnpm deploy                    # = nuxt generate && wrangler deploy
 ```
 
 Set `NUXT_PUBLIC_SITE_URL` (for canonical and Open Graph URLs) before building, e.g. `NUXT_PUBLIC_SITE_URL=https://zobotribe.ca pnpm deploy`.
+**Fallback:** `pnpm deploy:embedded` bundles the whole static site into the Worker script, with no separate asset upload step (useful where the assets upload API is blocked, e.g. behind a proxy). This is how the current demo was deployed: https://zobotribe-mockup.okuruchristian.workers.dev
+
 Security and cache headers live in `public/_headers`. `public/robots.txt` blocks indexing while this is a mockup.
 
 ## Project structure

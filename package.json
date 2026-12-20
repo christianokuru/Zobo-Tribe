@@ -10,7 +10,8 @@
     "typecheck": "nuxt typecheck",
     "images": "node scripts/generate-placeholders.mjs",
     "deploy": "nuxt generate && wrangler deploy",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "deploy:embedded": "nuxt generate && node scripts/build-embedded-worker.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",

@@ -1,0 +1,11 @@
+{
+  // Fallback config: static site embedded in the Worker bundle (see scripts/build-embedded-worker.mjs).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zobotribe-mockup",
+  "main": ".output/worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.js", "**/*.css", "**/*.json", "**/*.svg", "**/*.txt", "**/*.webmanifest"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.png", "**/*.jpg", "**/*.webp", "**/*.ico", "**/*.woff2", "**/*.woff"], "fallthrough": false }
+  ]
+}
