@@ -11,7 +11,7 @@
 @theme static {
   /* Type — SF Pro on Apple devices, Inter elsewhere (SF Pro isn't licensed for web embedding) */
   --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
 
   --text-display-2xl: clamp(2.75rem, 5vw + 1rem, 5rem);   /* hero 80/84 */
   --text-display-2xl--line-height: 1.05;
@@ -99,7 +99,7 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-mist text-ink font-sans antialiased; font-size: 17px; letter-spacing: -0.022em; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto; }
   :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
