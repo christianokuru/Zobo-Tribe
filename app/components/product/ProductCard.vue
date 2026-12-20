@@ -13,6 +13,7 @@ const to = computed(() => `/products/${props.product.slug}`)
     <NuxtLink :to="to" class="relative block aspect-[4/5] overflow-hidden bg-cream-100" tabindex="-1" aria-hidden="true">
       <NuxtImg
         format="webp"
+        fit="inside"
         :src="product.images[0]"
         :alt="product.name"
         width="600"
@@ -20,7 +21,7 @@ const to = computed(() => `/products/${props.product.slug}`)
         sizes="50vw md:33vw lg:25vw"
         :loading="priority ? 'eager' : 'lazy'"
         :fetchpriority="priority ? 'high' : 'auto'"
-        class="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
+        class="size-full object-contain p-4 transition duration-500 group-hover:scale-[1.03]"
       />
       <UBadge v-if="product.badge" color="secondary" class="absolute top-3 left-3 text-hibiscus-950">{{ product.badge }}</UBadge>
     </NuxtLink>

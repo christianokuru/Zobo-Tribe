@@ -9,6 +9,7 @@ watch(() => props.images, () => { active.value = 0 })
     <div class="relative aspect-[4/5] w-full min-w-0 flex-1 overflow-hidden rounded-(--radius-card) bg-cream-100">
       <NuxtImg
         format="webp"
+        fit="inside"
         :key="images[active]"
         :src="images[active]"
         :alt="`${alt} — image ${active + 1} of ${images.length}`"
@@ -17,7 +18,7 @@ watch(() => props.images, () => { active.value = 0 })
         sizes="100vw md:50vw"
         loading="eager"
         fetchpriority="high"
-        class="size-full object-cover"
+        class="size-full object-contain p-6"
       />
     </div>
     <div v-if="images.length > 1" role="group" aria-label="Product images" class="flex gap-3 md:flex-col">
@@ -31,7 +32,7 @@ watch(() => props.images, () => { active.value = 0 })
         :aria-pressed="i === active"
         @click="active = i"
       >
-        <NuxtImg format="webp" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full object-cover" />
+        <NuxtImg format="webp" fit="inside" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full object-contain p-1" />
       </button>
     </div>
   </div>

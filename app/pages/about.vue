@@ -20,12 +20,12 @@ const values = [
           <p>Use this space for a personal note from the founder, ideally with a photo. Customers buy from people — this section builds that trust.</p>
         </div>
       </div>
-      <NuxtImg format="webp" src="/images/site/about-story.jpg" alt="Placeholder for founder or kitchen photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="aspect-[7/5] w-full rounded-[2rem] object-cover" />
+      <NuxtImg format="webp" src="/images/concept/flatlay.webp" alt="Dried hibiscus, ginger, cloves, pineapple, mint and lime beside a ZoboTribe bottle" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="aspect-[7/5] w-full rounded-[2rem] object-cover" />
     </section>
 
     <section class="section bg-white" aria-labelledby="sourcing-title">
       <div class="container-page grid items-center gap-10 md:grid-cols-2">
-        <NuxtImg format="webp" src="/images/site/about-range.jpg" alt="Placeholder for ingredients or sourcing photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-[2rem] object-cover md:order-1" />
+        <NuxtImg format="webp" fit="inside" src="/images/concept/sampler.webp" alt="ZoboTribe tasting sampler with all four flavours" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-[2rem] bg-cream-100 object-contain p-6 md:order-1" />
         <div class="order-1 md:order-2">
           <UiSectionHeading eyebrow="Sourcing" title="What goes in the bottle" />
           <div class="mt-4"><UiPlaceholderNote label="Placeholder — confirm sourcing details" /></div>

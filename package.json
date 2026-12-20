@@ -11,7 +11,7 @@
     "images": "node scripts/generate-placeholders.mjs",
     "deploy": "nuxt generate && wrangler deploy",
     "postinstall": "nuxt prepare",
-    "deploy:embedded": "nuxt generate && node scripts/build-embedded-worker.mjs && wrangler deploy -c wrangler.embedded.jsonc"
+    "deploy:embedded": "nuxt generate && node scripts/upload-media-r2.mjs && node scripts/build-embedded-worker.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",

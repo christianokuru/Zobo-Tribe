@@ -24,8 +24,8 @@
         <!-- TODO(client): hero lifestyle photo -->
         <NuxtImg
         format="webp"
-          src="/images/site/hero.jpg"
-          alt="Three bottles of ZoboTribe hibiscus drink surrounded by hibiscus flowers (placeholder illustration)"
+          src="/images/concept/lifestyle.webp"
+          alt="ZoboTribe bottles and iced zobo on a linen table"
           width="700"
           height="700"
           sizes="100vw md:50vw"
