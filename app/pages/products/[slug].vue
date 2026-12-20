@@ -65,11 +65,11 @@ useHead({
       <div class="grid md:grid-cols-2 md:gap-12">
         <ProductGallery :images="product.images" :alt="displayName" :tint="product.tint">
           <!-- Overlay controls on the stage -->
-          <NuxtLink :to="`/shop?category=${product.category}`" class="absolute top-3 left-3 grid size-11 place-items-center rounded-full bg-white/80 backdrop-blur md:hidden" :aria-label="`Back to ${categoryLabels[product.category]}`">
+          <NuxtLink :to="`/shop?category=${product.category}`" class="absolute top-3 left-3 grid size-10 place-items-center rounded-full bg-white/80 backdrop-blur md:hidden" :aria-label="`Back to ${categoryLabels[product.category]}`">
             <UIcon name="i-lucide-arrow-left" class="size-5" aria-hidden="true" />
           </NuxtLink>
           <div class="absolute top-3 right-3 flex gap-2">
-            <button type="button" class="grid size-11 place-items-center rounded-full bg-white/80 backdrop-blur sm:size-10" aria-label="Share this product" @click="share">
+            <button type="button" class="grid size-10 place-items-center rounded-full bg-white/80 backdrop-blur" aria-label="Share this product" @click="share">
               <UIcon name="i-lucide-share-2" class="size-4" aria-hidden="true" />
             </button>
             <ProductFavouriteButton :product-id="product.id" :name="displayName" />
@@ -84,13 +84,13 @@ useHead({
           <div>
             <p class="eyebrow">{{ categoryLabels[product.category] }}</p>
             <div class="mt-1 flex items-start justify-between gap-4">
-              <h1 class="text-[clamp(1.75rem,7vw,2.75rem)]">{{ displayName }}</h1>
+              <h1 class="text-[clamp(1.5rem,6vw,2.75rem)]">{{ displayName }}</h1>
               <p class="shrink-0 pt-1 text-right">
-                <span class="block font-display text-2xl font-bold">{{ formatCAD(unitPrice) }}</span>
+                <span class="block font-display text-xl font-bold sm:text-2xl">{{ formatCAD(unitPrice) }}</span>
                 <s v-if="size.compareAt" class="text-xs text-slate"><span class="sr-only">Was</span>{{ formatCAD(size.compareAt) }}</s>
               </p>
             </div>
-            <p class="mt-1.5 text-slate">{{ product.tagline }}</p>
+            <p class="mt-1 text-sm text-slate sm:text-base">{{ product.tagline }}</p>
             <p v-if="product.subscribable" class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-pop/60 px-3 py-1 text-xs font-medium">
               <UIcon name="i-lucide-repeat" class="size-3.5" aria-hidden="true" />{{ formatCAD(subUnit) }} when you subscribe
             </p>
@@ -120,7 +120,7 @@ useHead({
           </ul>
 
           <div>
-            <h2 class="text-lg">About this zobo</h2>
+            <h2 class="text-base sm:text-lg">About this zobo</h2>
             <p class="mt-2 text-sm leading-relaxed">{{ product.description }}</p>
           </div>
 
@@ -141,7 +141,7 @@ useHead({
     </div>
 
     <section class="container-page pb-4 lg:pb-(--spacing-section)" aria-labelledby="related-title">
-      <h2 id="related-title" class="text-2xl lg:text-display-lg">You might also like</h2>
+      <h2 id="related-title" class="text-xl sm:text-2xl lg:text-display-lg">You might also like</h2>
       <!-- Phones: swipe row; md+: grid -->
       <ul class="-mx-(--spacing-gutter) mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-(--spacing-gutter) px-(--spacing-gutter) pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 xl:grid-cols-4">
         <li v-for="p in relatedProducts" :key="p.id" class="w-[46%] shrink-0 snap-start md:w-auto">
@@ -152,9 +152,9 @@ useHead({
 
     <!-- Mobile sticky buy bar: quantity + one CTA with the live total -->
     <div class="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-mist/95 backdrop-blur md:hidden">
-      <div class="flex items-center gap-2 p-3">
+      <div class="flex items-center gap-2 px-3 py-2.5">
         <ProductQtyStepper v-model="qty" />
-        <button type="button" class="pill-dark min-h-12 flex-1 justify-center text-sm" @click="add">
+        <button type="button" class="pill-dark !min-h-11 flex-1 justify-center" @click="add">
           <UIcon name="i-lucide-shopping-bag" class="size-4" aria-hidden="true" />Add · {{ formatCAD(linePrice) }}
         </button>
       </div>

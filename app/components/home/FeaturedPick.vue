@@ -12,19 +12,19 @@ const addToCart = useAddToCart()
   <section class="relative overflow-hidden bg-pop" aria-labelledby="pick-title">
     <div class="mx-auto max-w-6xl px-(--spacing-gutter) py-14 lg:px-12 lg:py-20">
       <div class="relative">
-        <p class="text-outline pointer-events-none absolute -top-2 right-0 font-display text-[clamp(4rem,13vw,9rem)] leading-none font-bold select-none max-md:hidden" aria-hidden="true">ZOBO</p>
-        <h2 id="pick-title" class="relative max-w-md text-[clamp(1.5rem,3vw,2rem)] md:pt-6">One sip and you’ll get why we’re a tribe.</h2>
+        <p class="text-outline pointer-events-none absolute -top-2 right-0 font-display text-[clamp(3rem,13vw,9rem)] leading-none font-bold select-none max-md:hidden" aria-hidden="true">ZOBO</p>
+        <h2 id="pick-title" class="relative max-w-md text-[clamp(1.25rem,3vw,2rem)] md:pt-6">One sip and you’ll get why we’re a tribe.</h2>
       </div>
 
       <div class="mt-10 grid items-center gap-8 md:grid-cols-2">
         <div class="relative">
-          <p class="text-outline pointer-events-none absolute -top-6 left-0 font-display text-[clamp(4rem,13vw,9rem)] leading-none font-bold select-none" aria-hidden="true">TRIBE</p>
+          <p class="text-outline pointer-events-none absolute -top-6 left-0 font-display text-[clamp(3rem,13vw,9rem)] leading-none font-bold select-none" aria-hidden="true">TRIBE</p>
           <!-- All three are rendered (and so prerendered by @nuxt/image); only the active one is visible -->
-          <div class="relative grid h-72 sm:h-96">
+          <div class="relative h-72 sm:h-96">
             <NuxtImg
               v-for="(p, i) in picks" :key="p.id" :src="p.images[0]" :alt="i === active ? p.name.replace('Sample ', '') : ''"
               fit="inside" format="webp" width="640" height="560" sizes="90vw md:45vw" loading="lazy"
-              class="col-start-1 row-start-1 mx-auto size-full object-contain drop-shadow-[0_20px_24px_rgba(61,11,30,0.25)] transition duration-300"
+              class="absolute inset-0 size-full object-contain drop-shadow-[0_20px_24px_rgba(61,11,30,0.25)] transition duration-300"
               :class="i === active ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'"
               :aria-hidden="i !== active"
             />
@@ -35,7 +35,7 @@ const addToCart = useAddToCart()
           <p class="max-w-sm text-sm text-ink/80">{{ pick.tagline }}</p>
           <h3 class="mt-6 font-sans text-base font-semibold normal-case">{{ pick.name.replace('Sample ', '') }} <span class="font-normal text-ink/70">· {{ size.label }}</span></h3>
           <p class="mt-1 flex items-baseline gap-3">
-            <span class="font-display text-5xl font-bold tracking-tight">{{ formatCAD(size.price) }}</span>
+            <span class="font-display text-4xl font-bold sm:text-5xl tracking-tight">{{ formatCAD(size.price) }}</span>
             <s v-if="size.compareAt" class="text-sm text-ink/70"><span class="sr-only">Was</span>{{ formatCAD(size.compareAt) }}</s>
           </p>
           <div class="mt-4 flex gap-2">

@@ -11,7 +11,7 @@ export default defineAppConfig({
     },
     button: {
       slots: { base: 'font-medium rounded-full tracking-[-0.01em]' },
-      defaultVariants: { size: 'xl' },
+      defaultVariants: { size: 'lg' }, // compact, Apple-style (inputs stay xl = 16px so iOS doesn't zoom)
     },
     badge: { slots: { base: 'rounded-full font-semibold' } },
     // xl = 16px text: stops iOS Safari zooming on focus (UI-22)

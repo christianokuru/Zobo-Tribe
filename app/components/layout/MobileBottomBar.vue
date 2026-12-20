@@ -21,23 +21,23 @@ const tone = (key: string) => (current.value === null || current.value === key ?
       <li v-for="item in items" :key="item.to">
         <NuxtLink
           :to="item.to"
-          class="flex flex-col items-center gap-0.5 py-2.5 text-[10px] text-ink"
+          class="flex flex-col items-center gap-0.5 py-2 text-[10px] text-ink"
           :class="[tone(item.to), current === item.to && 'font-semibold']"
           :aria-current="current === item.to ? 'page' : undefined"
         >
-          <UIcon :name="item.icon" class="size-5" aria-hidden="true" />{{ item.label }}
+          <UIcon :name="item.icon" class="size-[18px]" aria-hidden="true" />{{ item.label }}
         </NuxtLink>
       </li>
       <li>
         <button
           type="button"
-          class="flex w-full flex-col items-center gap-0.5 py-2.5 text-[10px] text-ink"
+          class="flex w-full flex-col items-center gap-0.5 py-2 text-[10px] text-ink"
           :class="[tone('cart'), cartActive && 'font-semibold']"
           :aria-label="`Open cart, ${hydrated ? cart.count : 0} items`"
           @click="cart.drawerOpen = true"
         >
-          <span class="relative size-5">
-            <UIcon name="i-lucide-shopping-bag" class="size-5" aria-hidden="true" />
+          <span class="relative size-[18px]">
+            <UIcon name="i-lucide-shopping-bag" class="size-[18px]" aria-hidden="true" />
             <span v-if="hydrated && cart.count" class="absolute -top-2 -right-3 grid min-w-5 place-items-center rounded-full bg-pop-strong px-1 text-[10px] font-bold text-white" aria-hidden="true">{{ cart.count }}</span>
           </span>
           Cart

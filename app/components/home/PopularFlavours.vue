@@ -7,7 +7,7 @@ const addToCart = useAddToCart()
 <template>
   <section class="mx-auto max-w-6xl px-(--spacing-gutter) py-14 lg:px-12 lg:py-20" aria-labelledby="popular-title">
     <div class="flex flex-wrap items-center justify-between gap-4">
-      <h2 id="popular-title" class="text-2xl lg:text-3xl">Popular zobo flavours</h2>
+      <h2 id="popular-title" class="text-xl sm:text-2xl lg:text-3xl">Popular zobo flavours</h2>
       <NuxtLink to="/shop?category=single" class="pill-pop !min-h-10 !px-4 text-xs">View flavours <UIcon name="i-lucide-chevron-right" class="size-4" aria-hidden="true" /></NuxtLink>
     </div>
     <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 lg:gap-x-5">

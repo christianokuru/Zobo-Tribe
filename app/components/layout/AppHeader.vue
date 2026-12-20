@@ -12,7 +12,7 @@ const count = computed(() => (hydrated.value ? cart.count : 0))
 
 <template>
   <header class="sticky top-0 z-40 bg-mist/90 backdrop-blur-xl lg:static lg:bg-transparent lg:backdrop-blur-none">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-(--spacing-gutter) lg:h-20 lg:px-12">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-(--spacing-gutter) lg:h-20 lg:px-12">
       <UiBrandLogo />
 
       <nav aria-label="Main" class="hidden lg:block">
@@ -34,7 +34,7 @@ const count = computed(() => (hydrated.value ? cart.count : 0))
         </NuxtLink>
         <button
           type="button"
-          class="relative grid size-11 place-items-center rounded-full ring-1 ring-ink transition hover:bg-pop lg:size-10"
+          class="relative grid size-10 place-items-center rounded-full ring-1 ring-ink transition hover:bg-pop"
           :aria-label="`Open cart, ${count} items`"
           @click="cart.drawerOpen = true"
         >
@@ -43,7 +43,7 @@ const count = computed(() => (hydrated.value ? cart.count : 0))
         </button>
         <button
           type="button"
-          class="grid size-11 place-items-center rounded-full bg-action text-white lg:hidden"
+          class="grid size-10 place-items-center rounded-full bg-action text-white lg:hidden"
           aria-label="Open menu"
           @click="menuOpen = true"
         >

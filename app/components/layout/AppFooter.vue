@@ -27,7 +27,7 @@ const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
         </nav>
         <div>
           <h2 class="font-sans text-sm font-semibold normal-case">Free delivery over</h2>
-          <p class="mt-1 font-display text-4xl font-bold">{{ formatCAD(PRICING.freeDeliveryThreshold).replace('.00', '') }}</p>
+          <p class="mt-1 font-display text-3xl font-bold sm:text-4xl">{{ formatCAD(PRICING.freeDeliveryThreshold).replace('.00', '') }}</p>
         </div>
         <div>
           <h2 class="font-sans text-sm font-semibold normal-case">Pickup</h2>
@@ -36,8 +36,8 @@ const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
       </div>
       <div class="hidden bg-hairline lg:block" aria-hidden="true" />
       <div>
-        <p class="font-display text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.9] font-bold tracking-[-0.04em] lowercase" aria-hidden="true">zobotribe<span class="align-super text-[0.3em] text-pop-strong">✦</span></p>
-        <p class="mt-5 max-w-md font-display text-xl leading-snug font-semibold normal-case">Hibiscus drinks with African roots, steeped in Nisku and delivered chilled across Edmonton.</p>
+        <p class="font-display text-[clamp(2.75rem,9vw,6.5rem)] leading-[0.9] font-bold tracking-[-0.04em] lowercase" aria-hidden="true">zobotribe<span class="align-super text-[0.3em] text-pop-strong">✦</span></p>
+        <p class="mt-4 max-w-md font-display text-base leading-snug sm:mt-5 sm:text-xl font-semibold normal-case">Hibiscus drinks with African roots, steeped in Nisku and delivered chilled across Edmonton.</p>
       </div>
     </div>
 

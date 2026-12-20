@@ -17,20 +17,20 @@ const card = (on: boolean) => on ? 'bg-white ring-2 ring-ink' : 'bg-white/50 rin
 
 <template>
   <fieldset>
-    <legend class="mb-2 text-sm font-semibold">How would you like it?</legend>
+    <legend class="mb-2 text-[13px] font-semibold sm:text-sm">How would you like it?</legend>
     <!-- Two side-by-side cards: one thumb-tap, price comparison at a glance -->
     <div class="grid grid-cols-2 gap-2">
-      <label class="relative flex cursor-pointer flex-col rounded-2xl p-3.5 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action" :class="card(purchase === 'once')">
+      <label class="relative flex cursor-pointer flex-col rounded-2xl p-3 sm:p-3.5 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action" :class="card(purchase === 'once')">
         <input v-model="purchase" type="radio" name="purchase" value="once" class="sr-only">
-        <span class="text-sm font-medium">One-time</span>
-        <span class="mt-1 text-lg font-semibold">{{ formatCAD(unitPrice) }}</span>
+        <span class="text-[13px] font-medium sm:text-sm">One-time</span>
+        <span class="mt-0.5 text-base font-semibold sm:text-lg">{{ formatCAD(unitPrice) }}</span>
         <span class="text-xs text-slate">Order whenever</span>
       </label>
-      <label class="relative flex cursor-pointer flex-col rounded-2xl p-3.5 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action" :class="card(purchase === 'subscribe')">
+      <label class="relative flex cursor-pointer flex-col rounded-2xl p-3 sm:p-3.5 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action" :class="card(purchase === 'subscribe')">
         <input v-model="purchase" type="radio" name="purchase" value="subscribe" class="sr-only">
         <span class="absolute -top-2.5 right-3 rounded-full bg-pop-strong px-2 py-0.5 text-[11px] font-semibold text-white">Save {{ pct }}%</span>
-        <span class="text-sm font-medium">Subscribe</span>
-        <span class="mt-1 flex items-baseline gap-1.5"><span class="text-lg font-semibold">{{ formatCAD(subPrice) }}</span><s class="text-xs text-slate"><span class="sr-only">Was</span>{{ formatCAD(unitPrice) }}</s></span>
+        <span class="text-[13px] font-medium sm:text-sm">Subscribe</span>
+        <span class="mt-1 flex items-baseline gap-1.5"><span class="text-base font-semibold sm:text-lg">{{ formatCAD(subPrice) }}</span><s class="text-xs text-slate"><span class="sr-only">Was</span>{{ formatCAD(unitPrice) }}</s></span>
         <span class="text-xs text-slate">Skip or pause anytime</span>
       </label>
     </div>
@@ -39,7 +39,7 @@ const card = (on: boolean) => on ? 'bg-white ring-2 ring-ink' : 'bg-white/50 rin
       <div class="grid grid-cols-3 gap-2">
         <label
           v-for="f in frequencies" :key="f.value"
-          class="flex min-h-11 cursor-pointer items-center justify-center rounded-full text-xs font-medium transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action"
+          class="flex min-h-10 cursor-pointer items-center justify-center rounded-full text-xs font-medium transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action"
           :class="frequency === f.value ? 'bg-ink text-white' : 'bg-white/50 ring-1 ring-hairline'"
         >
           <input v-model="frequency" type="radio" name="frequency" :value="f.value" class="sr-only">{{ f.label }}
