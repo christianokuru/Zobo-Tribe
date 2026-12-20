@@ -11,7 +11,7 @@ const kicker = computed(() => props.product.badge ?? categoryLabels[props.produc
 </script>
 
 <template>
-  <article class="bento group flex h-full flex-col bg-white p-4 sm:p-5">
+  <article class="bento group flex h-full flex-col bg-white/50 p-4 ring-1 ring-ink/70 sm:p-5">
     <div class="flex items-start justify-between">
       <ul class="flex gap-1.5" aria-label="Flavours">
         <li

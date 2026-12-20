@@ -2,20 +2,20 @@
 @import "@nuxt/ui";
 
 /*
- * UI v2 — "Studio bento"
- * Tokens follow the supplied DESIGN.md (Apple product-page system):
- * white + Studio Mist surfaces, 28px radii, no blur shadows, SF Pro type.
- * Client override: DESIGN.md's action blue is swapped for brand hibiscus red
- * (price pills, primary buttons, active nav, links). Flat bento tints, no gradients.
+ * UI v3 — "Fizz poster"
+ * After a Dribbble drinks landing page (heavy caps grotesk, outlined pills,
+ * full-bleed colour bands, outline lettering), translated from lime/forest
+ * into hibiscus: blush surface, candy-pink "pop", deep wine bands.
+ * Token NAMES are shared with v2 so every page re-skins from this file.
  */
 @theme static {
   /* Type — SF Pro on Apple devices, Inter elsewhere (SF Pro isn't licensed for web embedding) */
-  --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: "Prompt", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Prompt", "Arial Black", "Helvetica Neue", sans-serif;
 
-  --text-display-2xl: clamp(2.75rem, 5vw + 1rem, 5rem);   /* hero 80/84 */
-  --text-display-2xl--line-height: 1.05;
-  --text-display-2xl--letter-spacing: -0.015em;
+  --text-display-2xl: clamp(2.6rem, 6vw + 0.5rem, 5.25rem);
+  --text-display-2xl--line-height: 0.98;
+  --text-display-2xl--letter-spacing: -0.01em;
   --text-display-xl: clamp(2.25rem, 3vw + 1rem, 3rem);     /* 48 */
   --text-display-xl--line-height: 1.08;
   --text-display-xl--letter-spacing: -0.01em;
@@ -28,30 +28,34 @@
   --text-kicker--letter-spacing: 0.011em;
   --text-body: 1.0625rem;                                   /* 17 */
   --text-body--line-height: 1.47;
-  --text-body--letter-spacing: -0.022em;
+  --text-body--letter-spacing: 0;
   --text-compact: 0.75rem;                                  /* 12 */
   --text-compact--line-height: 1.33;
   --text-compact--letter-spacing: -0.01em;
 
   /* Surfaces & ink (DESIGN.md) */
   --color-gallery: #ffffff;
-  --color-mist: #f5f5f7;
-  --color-frost: #fafafc;
-  --color-hairline: #d6d6d6;
-  --color-control: #e6e6e8;
-  --color-ink: #1d1d1f;
-  --color-slate: #6e6e73;      /* DESIGN #707070, nudged for AA on #f5f5f7 */
-  --color-steel: #86868b;
-  --color-link: #9a1d43;          /* hibiscus-700: links (AA on white & mist) */
-  --color-action: #8b1c3e;        /* hibiscus-800: price pills, primary buttons */
-  --color-action-hover: #6e1833;  /* hibiscus-900 */
-  --color-launch: #b64400;
+  --color-frame: #efd0d8;      /* outer page behind the rounded frame (desktop) */
+  --color-mist: #f9e6ea;       /* blush: main surface */
+  --color-frost: #fcf1f3;
+  --color-hairline: #d9aab6;
+  --color-control: #efcfd7;
+  --color-ink: #2b0714;        /* wine-black text */
+  --color-slate: #6b3f4c;      /* 7:1 on blush */
+  --color-steel: #8f6672;
+  --color-link: #9a1d43;
+  --color-action: #3d0b1e;     /* deep wine: primary pills (forest in the ref) */
+  --color-action-hover: #5a1530;
+  --color-launch: #9a1d43;
+  --color-pop: #ff9fb9;        /* candy hibiscus (lime in the ref) */
+  --color-pop-strong: #c8204f; /* highlight chip */
+  --color-wine: #3d0b1e;       /* full-bleed dark band */
 
   /* Brand + flat bento tints (no gradients) */
-  --color-brand: #8b1c3e;
-  --color-tint-rose: #fbe4e9;
-  --color-tint-butter: #fbf0c6;
-  --color-tint-mint: #dff1e4;
+  --color-brand: #3d0b1e;
+  --color-tint-rose: #ffc2d1;
+  --color-tint-butter: #ffe08a;
+  --color-tint-mint: #a9e29b;
 
   /* Nuxt UI primary = brand hibiscus */
   --color-hibiscus-50: #fdf3f5;
@@ -67,7 +71,7 @@
   --color-hibiscus-950: #3f0819;
 
   /* Shape & spacing */
-  --radius-card: 28px;
+  --radius-card: 22px;
   --radius-nav: 20px;
   --radius-link: 10px;
   --spacing-section: 90px;
@@ -76,8 +80,8 @@
   --spacing-element: 20px;
 
   /* Only 1px rings — no blur shadows */
-  --shadow-ring: 0 0 0 1px #e6e6e8;
-  --shadow-ring-strong: 0 0 0 1px #86868b;
+  --shadow-ring: 0 0 0 1px #d9aab6;
+  --shadow-ring-strong: 0 0 0 1px #2b0714;
 }
 
 :root {
@@ -99,8 +103,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-mist text-ink font-sans antialiased; font-size: 17px; letter-spacing: -0.022em; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto; text-wrap: balance; }
+  body { @apply bg-mist text-ink font-sans antialiased; font-size: 16px; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -109,14 +113,20 @@
 }
 
 @layer components {
-  .container-page { @apply mx-auto w-full px-(--spacing-gutter) lg:px-0; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-(--spacing-gutter) lg:px-12; }
   .section { @apply py-12 lg:py-(--spacing-section); }
   /* One rhythm from header to page title on every page (UI-24) */
   .page-top { @apply pt-4 pb-10 lg:pt-6 lg:pb-14; }
   /* Launch-status label: 12/600, orange, no pill */
-  .eyebrow { @apply text-xs font-semibold tracking-[-0.01em] text-launch; }
+  .eyebrow { @apply text-xs font-medium tracking-[0.08em] text-slate uppercase; }
   .bento { @apply relative overflow-hidden rounded-(--radius-card); }
-  .pill-outline { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm text-ink ring-1 ring-steel transition hover:bg-control; }
+  .pill-outline { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm text-ink ring-1 ring-ink transition hover:bg-pop; }
   .pill-price { @apply inline-flex min-h-11 items-center rounded-full bg-action px-4 text-sm font-medium text-white transition hover:bg-action-hover; }
+  /* v3 additions */
+  .pill-dark { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full bg-action px-5 text-sm font-medium tracking-wide text-white uppercase ring-1 ring-action transition hover:bg-action-hover; }
+  .pill-pop { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full bg-pop px-5 text-sm font-medium tracking-wide text-ink uppercase ring-1 ring-ink transition hover:bg-white; }
+  .text-outline { color: transparent; -webkit-text-stroke: 1.5px var(--outline, var(--color-ink)); }
+  .card-outline { @apply rounded-(--radius-card) ring-1 ring-ink/70; }
+  .spin-slow { animation: spin 18s linear infinite; }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }

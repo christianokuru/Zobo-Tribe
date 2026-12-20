@@ -5,64 +5,54 @@ const route = useRoute()
 const menuOpen = ref(false)
 watch(() => route.fullPath, () => { menuOpen.value = false })
 
-const segment = computed(() => (route.path.startsWith('/wholesale') ? 'wholesale' : 'retail'))
-const thumbs = computed(() => (hydrated.value ? cart.lines.slice(0, 3) : []))
-const extra = computed(() => Math.max(0, (hydrated.value ? cart.lines.length : 0) - 3))
+// Short pill nav (desktop). Full list lives in the mobile menu.
+const pills = mainNav.filter(i => ['/shop', '/shop?category=bundle', '/wholesale', '/about'].includes(i.to))
+const count = computed(() => (hydrated.value ? cart.count : 0))
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-mist/90 backdrop-blur-xl lg:bg-mist lg:py-4 lg:backdrop-blur-none">
-    <div class="flex h-(--ui-header-height) items-center justify-between gap-3 px-(--spacing-gutter) lg:h-16 lg:rounded-(--radius-nav) lg:bg-white lg:px-5">
-      <!-- mobile -->
-      <div class="flex items-center gap-1 lg:hidden">
-        <UButton icon="i-lucide-menu" color="neutral" variant="ghost" size="lg" class="-ml-2 size-11 justify-center focus-visible:ring-2 focus-visible:ring-action" aria-label="Open menu" @click="menuOpen = true" />
-        <UiBrandLogo />
-      </div>
+  <header class="sticky top-0 z-40 bg-mist/90 backdrop-blur-xl lg:static lg:bg-transparent lg:backdrop-blur-none">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-(--spacing-gutter) lg:h-20 lg:px-12">
+      <UiBrandLogo />
 
-      <!-- desktop: delivery promise -->
-      <div class="hidden items-center gap-3 lg:flex">
-        <span class="font-display text-[34px] leading-none font-semibold">$60</span>
-        <span class="text-xs leading-tight text-slate">Free delivery<br>over this amount</span>
-      </div>
-
-      <!-- segmented control (like Dashboard | Website) -->
-      <nav aria-label="Store type" class="hidden rounded-full bg-mist p-1 md:flex">
-        <NuxtLink
-          to="/"
-          class="inline-flex min-h-10 items-center rounded-full px-5 text-sm transition"
-          :class="segment === 'retail' ? 'bg-white font-medium text-ink ring-1 ring-control' : 'text-slate hover:text-ink'"
-        >Retail</NuxtLink>
-        <NuxtLink
-          to="/wholesale"
-          class="inline-flex min-h-10 items-center rounded-full px-5 text-sm transition"
-          :class="segment === 'wholesale' ? 'bg-white font-medium text-ink ring-1 ring-control' : 'text-slate hover:text-ink'"
-        >Wholesale & events</NuxtLink>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex gap-2">
+          <li v-for="item in pills" :key="item.to">
+            <NuxtLink
+              :to="item.to"
+              class="inline-flex min-h-9 items-center rounded-full px-4 text-[13px] ring-1 ring-ink transition hover:bg-pop"
+              :class="item.match(route) ? 'bg-pop font-medium' : 'bg-white/40'"
+              :aria-current="item.match(route) ? 'page' : undefined"
+            >{{ item.label === 'Wholesale & events' ? 'Events' : item.label }}</NuxtLink>
+          </li>
+        </ul>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <NuxtLink to="/contact" class="hidden size-10 place-items-center rounded-full ring-1 ring-ink transition hover:bg-pop lg:grid" aria-label="Help and contact">
+          <UIcon name="i-lucide-message-circle" class="size-[18px]" aria-hidden="true" />
+        </NuxtLink>
         <button
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-sm font-medium ring-1 ring-control transition hover:ring-steel lg:bg-mist lg:ring-0"
-          :aria-label="`Open cart, ${hydrated ? cart.count : 0} items`"
+          class="relative grid size-11 place-items-center rounded-full ring-1 ring-ink transition hover:bg-pop lg:size-10"
+          :aria-label="`Open cart, ${count} items`"
           @click="cart.drawerOpen = true"
         >
-          <UIcon name="i-lucide-shopping-bag" class="size-4" aria-hidden="true" />
-          <span class="hidden sm:inline">Cart</span>
-          <span v-if="thumbs.length" class="hidden -space-x-2 min-[400px]:flex" aria-hidden="true">
-            <span v-for="l in thumbs" :key="l.key" class="grid size-7 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white">
-              <NuxtImg fit="inside" :src="l.image" alt="" width="160" height="200" format="webp" class="h-7 w-auto object-contain" />
-            </span>
-          </span>
-          <span
-            class="grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-semibold"
-            :class="hydrated && cart.count ? 'bg-action text-white' : 'bg-control text-slate'"
-            aria-hidden="true"
-          >{{ extra ? `+${extra}` : (hydrated ? cart.count : 0) }}</span>
+          <UIcon name="i-lucide-shopping-bag" class="size-[18px]" aria-hidden="true" />
+          <span v-if="count" class="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-pop-strong px-1 text-[10px] font-bold text-white" aria-hidden="true">{{ count }}</span>
+        </button>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-full bg-action text-white lg:hidden"
+          aria-label="Open menu"
+          @click="menuOpen = true"
+        >
+          <UIcon name="i-lucide-menu" class="size-5" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <USlideover v-model:open="menuOpen" side="left" title="ZoboTribe" description="Site navigation">
+    <USlideover v-model:open="menuOpen" side="right" title="ZoboTribe" description="Site navigation">
       <template #body>
         <LayoutSidebarNav />
       </template>

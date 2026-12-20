@@ -1,7 +1,7 @@
 import { products } from './app/data/products'
 
 const SITE_NAME = 'ZoboTribe'
-const THEME = '#8b1c3e' // hibiscus-800
+const THEME = '#3d0b1e' // wine (v3)
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -76,7 +76,7 @@ export default defineNuxtConfig({
       short_name: SITE_NAME,
       description: 'Hibiscus (zobo) drinks, delivered across the Edmonton area. Demo store.',
       theme_color: THEME,
-      background_color: '#fdfaf5',
+      background_color: '#f9e6ea',
       display: 'standalone',
       start_url: '/',
       scope: '/',

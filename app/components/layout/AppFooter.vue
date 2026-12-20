@@ -1,33 +1,56 @@
 <script setup lang="ts">
-// Bottom bar (md:hidden) is absent on checkout; product pages have their own sticky CTA.
+// Bottom bar (md:hidden) is absent on checkout and product pages (own sticky CTA).
 const route = useRoute()
-const spaceForBar = computed(() => !route.path.startsWith('/checkout'))
+const spaceForBar = computed(() => !route.path.startsWith('/checkout') && !route.path.startsWith('/products/'))
+
+const cols = [
+  { title: 'Shop', links: mainNav.filter(i => i.to.startsWith('/shop')).map(i => ({ label: i.label, to: i.to })) },
+  { title: 'ZoboTribe', links: [
+    { label: 'Our story', to: '/about' },
+    { label: 'Wholesale & events', to: '/wholesale' },
+    { label: 'Help & FAQ', to: '/contact' },
+  ] },
+]
+// TODO(client): real social profiles
+const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
 </script>
 
 <template>
-  <footer class="mx-(--spacing-gutter) rounded-(--radius-card) bg-white px-6 py-10 text-xs text-slate lg:mx-0" :class="spaceForBar ? 'mb-24 md:mb-6 lg:mb-0' : 'mb-6 lg:mb-0'">
-    <div class="grid gap-8 md:grid-cols-4">
-      <div class="md:col-span-2">
-        <UiBrandLogo />
-        <p class="mt-4 max-w-sm leading-relaxed">Hibiscus drinks with African roots, made in Nisku, Alberta. Delivering chilled across the Edmonton area.</p>
-        <!-- TODO(client): real social links -->
-        <div class="mt-4 flex gap-1">
-          <UButton icon="i-simple-icons-instagram" color="neutral" variant="ghost" size="md" class="size-11 justify-center" to="#" aria-label="Instagram (placeholder link)" />
-          <UButton icon="i-simple-icons-tiktok" color="neutral" variant="ghost" size="md" class="size-11 justify-center" to="#" aria-label="TikTok (placeholder link)" />
-          <UButton icon="i-simple-icons-facebook" color="neutral" variant="ghost" size="md" class="size-11 justify-center" to="#" aria-label="Facebook (placeholder link)" />
+  <footer :class="spaceForBar ? 'pb-24 md:pb-0' : ''">
+    <div class="mx-auto grid max-w-6xl gap-10 px-(--spacing-gutter) py-14 lg:grid-cols-[1fr_1px_1fr] lg:gap-12 lg:px-12 lg:py-16">
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        <nav v-for="c in cols" :key="c.title" :aria-label="c.title">
+          <h2 class="font-sans text-sm font-semibold normal-case">{{ c.title }}</h2>
+          <ul class="mt-2">
+            <li v-for="l in c.links" :key="l.to"><NuxtLink :to="l.to" class="inline-block py-1.5 text-slate hover:text-ink hover:underline">{{ l.label }}</NuxtLink></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="font-sans text-sm font-semibold normal-case">Free delivery over</h2>
+          <p class="mt-1 font-display text-4xl font-bold">{{ formatCAD(PRICING.freeDeliveryThreshold).replace('.00', '') }}</p>
+        </div>
+        <div>
+          <h2 class="font-sans text-sm font-semibold normal-case">Pickup</h2>
+          <address class="mt-2 text-slate not-italic">Nisku, Alberta<br>Address & hours TBC</address>
         </div>
       </div>
-      <nav aria-label="Footer">
-        <h2 class="font-sans text-xs font-semibold text-ink">Shop</h2>
-        <ul class="mt-2">
-          <li v-for="item in mainNav.slice(1)" :key="item.to"><NuxtLink :to="item.to" class="inline-block py-2 hover:text-ink hover:underline">{{ item.label }}</NuxtLink></li>
-        </ul>
-      </nav>
+      <div class="hidden bg-hairline lg:block" aria-hidden="true" />
       <div>
-        <h2 class="font-sans text-xs font-semibold text-ink">Pickup</h2>
-        <address class="mt-3 not-italic leading-relaxed">Nisku, Alberta, Canada<br>Address & hours: placeholder</address>
+        <p class="font-display text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.9] font-bold tracking-[-0.04em] lowercase" aria-hidden="true">zobotribe<span class="align-super text-[0.3em] text-pop-strong">✦</span></p>
+        <p class="mt-5 max-w-md font-display text-xl leading-snug font-semibold normal-case">Hibiscus drinks with African roots, steeped in Nisku and delivered chilled across Edmonton.</p>
       </div>
     </div>
-    <p class="mt-10 border-t border-control pt-5">© {{ new Date().getFullYear() }} ZoboTribe · Design mockup, demo only. No real orders or payments.</p>
+
+    <ul class="mx-auto grid max-w-6xl grid-cols-2 px-(--spacing-gutter) md:grid-cols-4 lg:px-12" aria-label="Social (placeholder links)">
+      <li v-for="(s, i) in socials" :key="s" class="ring-1 ring-ink/70" :class="[i === 0 && 'rounded-tl-2xl', i === 1 && 'max-md:rounded-tr-2xl', i === 3 && 'md:rounded-tr-2xl']">
+        <a href="#" class="flex min-h-14 items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase hover:bg-pop" @click.prevent>{{ s }} <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" /></a>
+      </li>
+    </ul>
+    <div class="bg-pop">
+      <p class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-(--spacing-gutter) py-3 text-xs lg:px-12">
+        <span>© {{ new Date().getFullYear() }} ZoboTribe · Design mockup, demo only. No real orders or payments.</span>
+        <span>Privacy · Refunds · Shipping · Terms (policies TBC)</span>
+      </p>
+    </div>
   </footer>
 </template>
