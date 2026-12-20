@@ -45,7 +45,7 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    defaults: { weights: [400, 500, 600, 700], styles: ['normal', 'italic'] },
+    defaults: { weights: [400, 500, 600, 700], styles: ['normal'], subsets: ['latin'] },
   },
 
   icon: {
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
   },
 
   image: {
-    quality: 78,
+    quality: 70, // lighter for mobile data
     format: ['webp'],
     screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280 },
   },
@@ -89,10 +89,17 @@ export default defineNuxtConfig({
       ],
     },
     generateSW: {
-      navigateFallback: '/',
-      globPatterns: ['**/*.{js,css,html,svg,ico,woff2}', 'icons/*.png'],
+      // Precache only the app shell. Pages are cached as they're visited (NetworkFirst),
+      // so a first visit on mobile data isn't spent downloading every page's HTML.
+      navigateFallback: null,
+      globPatterns: ['_nuxt/**/*.{js,css,woff2}', 'favicon.svg', 'icons/*.png'],
       globIgnores: ['**/_ipx/**', 'images/**'],
       runtimeCaching: [
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: { cacheName: 'zt-pages', networkTimeoutSeconds: 4, expiration: { maxEntries: 30 } },
+        },
         {
           urlPattern: ({ url }) => url.pathname.startsWith('/_ipx/') || url.pathname.startsWith('/images/'),
           handler: 'CacheFirst',

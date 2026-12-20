@@ -5,7 +5,7 @@
         <div class="absolute inset-x-6 bottom-0 top-10 rounded-[36px] bg-pop" aria-hidden="true" />
         <NuxtImg
           fit="inside" src="/images/concept/classic.webp" alt="A bottle of ZoboTribe classic hibiscus zobo"
-          format="webp" width="560" height="700" sizes="xs:90vw md:45vw lg:420px" loading="eager" fetchpriority="high"
+          format="webp" width="560" height="700" sizes="xs:300px sm:420px" loading="eager" fetchpriority="high"
           class="relative size-full -rotate-6 object-contain drop-shadow-[0_24px_30px_rgba(61,11,30,0.25)]"
         />
         <HomeRotatingBadge text="Brewed in Nisku · Alberta · " class="absolute top-0 right-0 rounded-full bg-action text-white sm:top-4 sm:-right-6" :size="96">

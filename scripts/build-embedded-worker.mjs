@@ -62,16 +62,28 @@ function respond(path, body, type, status = 200) {
 }
 const MEDIA = ${JSON.stringify(MEDIA_PREFIXES.map(p => '/' + p))}
 /** Images from R2, fronted by the edge cache so repeat hits don't cost R2 reads. */
+// Edge cache is per Cloudflare location: the first visitor in a city pays one R2 read (bucket is in ENAM), then HIT.
 async function media(req, env, ctx, path) {
   const cache = caches.default
   const hit = await cache.match(req)
-  if (hit) return hit
-  const obj = await env.MEDIA.get(path.slice(1))
+  if (hit) {
+    const r = new Response(hit.body, hit)
+    r.headers.set('X-Media-Cache', 'HIT')
+    return r
+  }
+  let obj = await env.MEDIA.get(path.slice(1))
+  // A size that wasn't prerendered (e.g. client-only cart thumbnails): serve the original instead of a broken image.
+  if (!obj && path.startsWith('/_ipx/')) {
+    const orig = path.indexOf('/images/')
+    if (orig > 0) obj = await env.MEDIA.get(path.slice(orig + 1))
+  }
   if (!obj) return null
   const h = new Headers(SEC)
   obj.writeHttpMetadata(h)
   h.set('ETag', obj.httpEtag)
   h.set('Cache-Control', 'public, max-age=31536000, immutable')
+  h.set('X-Media-Cache', 'MISS')
+  if (req.headers.get('If-None-Match') === obj.httpEtag) return new Response(null, { status: 304, headers: h })
   const res = new Response(req.method === 'HEAD' ? null : obj.body, { headers: h })
   if (req.method === 'GET') ctx.waitUntil(cache.put(req, res.clone()))
   return res
