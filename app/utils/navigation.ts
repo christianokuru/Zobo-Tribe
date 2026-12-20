@@ -20,3 +20,9 @@ export const mainNav: NavItem[] = [
   { label: 'Our story', to: '/about', icon: 'i-lucide-flower-2', match: r => r.path.startsWith('/about') },
   { label: 'Help & FAQ', to: '/contact', icon: 'i-lucide-life-buoy', match: r => r.path.startsWith('/contact') },
 ]
+
+/**
+ * Social profiles. Only entries with a real URL are shown (no dead links).
+ * TODO(client): fill in, e.g. { label: 'Instagram', href: 'https://instagram.com/…' }.
+ */
+export const socialLinks: { label: string, href: string }[] = []

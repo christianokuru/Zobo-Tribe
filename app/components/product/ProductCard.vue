@@ -7,7 +7,8 @@ const { categoryLabels } = useProducts()
 const minPrice = computed(() => fromPrice(props.product))
 const compareAt = computed(() => props.product.sizes.find(s => s.price === minPrice.value)?.compareAt)
 const to = computed(() => `/products/${props.product.slug}`)
-const kicker = computed(() => props.product.badge ?? categoryLabels[props.product.category])
+const saving = computed(() => savingPct(props.product.sizes[0]!))
+const kicker = computed(() => productBadge(props.product) ?? categoryLabels[props.product.category])
 </script>
 
 <template>
@@ -42,9 +43,9 @@ const kicker = computed(() => props.product.badge ?? categoryLabels[props.produc
 
     <div class="flex flex-col gap-2 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between">
       <div class="min-w-0">
-        <p class="text-[11px] text-slate">{{ kicker }}</p>
+        <p class="text-[11px]" :class="saving ? 'font-semibold text-pop-strong' : 'text-slate'">{{ kicker }}</p>
         <h3 class="mt-0.5 line-clamp-2 min-h-[2lh] font-sans text-sm leading-snug font-semibold sm:text-[15px]">
-          <NuxtLink :to="to" class="after:absolute after:inset-0 after:rounded-(--radius-card) focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-action focus-visible:after:ring-inset">{{ product.name.replace('Sample ', '') }}</NuxtLink>
+          <NuxtLink :to="to" class="after:absolute after:inset-0 after:rounded-(--radius-card) focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-action focus-visible:after:ring-inset">{{ product.name }}</NuxtLink>
         </h3>
         <p v-if="tall" class="mt-1 hidden text-xs text-slate lg:line-clamp-2">{{ product.tagline }}</p>
         <p class="min-h-4 text-[11px] text-slate"><s v-if="compareAt"><span class="sr-only">Was</span>{{ formatCAD(compareAt) }}</s></p>

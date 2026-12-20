@@ -66,7 +66,12 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/shop', '/cart', '/checkout', '/checkout/success', '/__not-found', ...products.map(p => `/products/${p.slug}`)],
+      routes: [
+        '/', '/shop', '/cart', '/checkout', '/checkout/success', '/__not-found',
+        ...products.map(p => `/products/${p.slug}`),
+        // Cart/checkout thumbnails render client-side only, so prerender their image variants explicitly.
+        ...products.flatMap(p => ['160x200', '320x400'].map(s => `/_ipx/f_webp&q_70&fit_inside&s_${s}${p.images[0]}`)),
+      ],
     },
   },
 

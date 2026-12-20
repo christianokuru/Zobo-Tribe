@@ -25,7 +25,7 @@
       <p class="mt-4 max-w-sm text-slate sm:mt-5">Small-batch zobo, steeped slow with ginger and spice. Delivered chilled across Edmonton.</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <NuxtLink to="/shop" class="pill-dark">Shop drinks <UIcon name="i-lucide-chevron-right" class="size-4" aria-hidden="true" /></NuxtLink>
-        <NuxtLink to="/products/sample-classic-zobo" class="pill-outline">Subscribe & save {{ PRICING.subscribeDiscount * 100 }}%</NuxtLink>
+        <NuxtLink to="/products/classic-zobo" class="pill-outline">Subscribe and save {{ pct(PRICING.subscribeDiscount) }}%</NuxtLink>
       </div>
     </div>
   </section>

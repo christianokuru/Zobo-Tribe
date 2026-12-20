@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** "Buy it" block: thumbnails switch between the bundles. */
-const { getBySlug } = useProducts()
-const picks = ['sample-starter-6-pack', 'sample-family-12-pack', 'sample-tasting-sampler'].map(s => getBySlug(s)!).filter(Boolean)
+const { getBySlug, products } = useProducts()
+const picks = ['starter-6-pack', 'family-12-pack', 'tasting-sampler'].map(s => getBySlug(s)!).filter(Boolean)
 const active = ref(0)
 const pick = computed(() => picks[active.value]!)
 const size = computed(() => pick.value.sizes[0]!)
@@ -22,7 +22,7 @@ const addToCart = useAddToCart()
           <!-- All three are rendered (and so prerendered by @nuxt/image); only the active one is visible -->
           <div class="relative h-72 sm:h-96">
             <NuxtImg
-              v-for="(p, i) in picks" :key="p.id" :src="p.images[0]" :alt="i === active ? p.name.replace('Sample ', '') : ''"
+              v-for="(p, i) in picks" :key="p.id" :src="p.images[0]" :alt="i === active ? p.name : ''"
               fit="inside" format="webp" width="640" height="560" sizes="90vw md:45vw" loading="lazy"
               class="absolute inset-0 size-full object-contain drop-shadow-[0_20px_24px_rgba(61,11,30,0.25)] transition duration-300"
               :class="i === active ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'"
@@ -33,10 +33,11 @@ const addToCart = useAddToCart()
 
         <div data-aos="fade-left" data-aos-delay="100">
           <p class="max-w-sm text-sm text-ink/80">{{ pick.tagline }}</p>
-          <h3 class="mt-6 font-sans text-base font-semibold normal-case">{{ pick.name.replace('Sample ', '') }} <span class="font-normal text-ink/70">· {{ size.label }}</span></h3>
+          <h3 class="mt-6 font-sans text-base font-semibold normal-case">{{ pick.name }} <span class="font-normal text-ink/70">· {{ size.label }}</span></h3>
           <p class="mt-1 flex items-baseline gap-3">
             <span class="font-display text-4xl font-bold sm:text-5xl tracking-tight">{{ formatCAD(size.price) }}</span>
             <s v-if="size.compareAt" class="text-sm text-ink/70"><span class="sr-only">Was</span>{{ formatCAD(size.compareAt) }}</s>
+            <span v-if="savingPct(size)" class="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">Save {{ savingPct(size) }}%</span>
           </p>
           <div class="mt-4 flex gap-2">
             <NuxtLink :to="`/products/${pick.slug}`" class="pill-outline !min-h-10 text-xs font-medium uppercase">Shop now <UIcon name="i-lucide-chevron-right" class="size-4" aria-hidden="true" /></NuxtLink>
@@ -49,18 +50,18 @@ const addToCart = useAddToCart()
               v-for="(p, i) in picks" :key="p.id" type="button"
               class="grid h-20 w-24 place-items-center rounded-xl bg-white/50 p-1.5 ring-1 transition"
               :class="i === active ? 'ring-2 ring-ink bg-white' : 'ring-ink/40 hover:ring-ink'"
-              :aria-pressed="i === active" :aria-label="p.name.replace('Sample ', '')"
+              :aria-pressed="i === active" :aria-label="p.name"
               @click="active = i"
             >
-              <NuxtImg :src="p.images[0]" alt="" fit="inside" format="webp" width="180" height="150" class="max-h-full w-auto object-contain" />
+              <NuxtImg :src="p.images[0]" alt="" fit="inside" format="webp" width="180" height="150" loading="lazy" class="max-h-full w-auto object-contain" />
             </button>
           </div>
         </div>
       </div>
 
       <div data-aos="fade-up" class="mt-14 grid gap-6 border-t border-ink/30 pt-8 text-sm md:grid-cols-[1fr_1fr_2fr]">
-        <p class="font-medium">Mix any {{ PRICING.mixBundleThreshold }},<br>save {{ PRICING.mixBundleDiscount * 100 }}%.</p>
-        <p class="font-medium">Subscribe &<br>save {{ PRICING.subscribeDiscount * 100 }}%.</p>
+        <p class="font-medium">Bundles: save<br>up to {{ maxSavingPct(products) }}%.</p>
+        <p class="font-medium">Subscribe and<br>save {{ pct(PRICING.subscribeDiscount) }}%.</p>
         <p class="font-display text-lg leading-snug font-semibold normal-case md:text-xl">Steeped slow, sweetened light and delivered cold. Zobo the way it’s meant to taste.</p>
       </div>
     </div>

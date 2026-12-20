@@ -43,7 +43,7 @@ function check() {
         <UIcon name="i-lucide-map-pin-off" class="size-4" aria-hidden="true" /> Outside our delivery area for now. Choose pickup in Nisku.
       </span>
       <span v-else-if="result?.status === 'invalid'" class="text-error">Enter a valid Canadian postal code (A1A 1A1).</span>
-      <span v-else class="text-xs text-muted">Demo zones: Edmonton (T5/T6), Nisku & Leduc (T9E), Beaumont, Sherwood Park, St. Albert, Spruce Grove, Fort Sask.</span>
+      <span v-else class="text-xs text-muted">We deliver to Edmonton (T5/T6), Nisku & Leduc (T9E), Beaumont, Sherwood Park, St. Albert, Spruce Grove, Fort Sask.</span>
     </p>
   </form>
 </template>

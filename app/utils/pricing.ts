@@ -3,7 +3,7 @@
  * server to re-validate totals. All amounts in CAD cents.
  * TODO(client): confirm discount levels, delivery fees and thresholds.
  */
-import type { CartLine, Fulfilment } from '~/types'
+import type { CartLine, Fulfilment, Product, ProductSize } from '~/types'
 
 export const PRICING = {
   subscribeDiscount: 0.1, // 10% off subscription lines
@@ -14,11 +14,29 @@ export const PRICING = {
   gstRate: 0.05, // Alberta: GST only
 } as const
 
+/** Whole-percent saving of a size vs its "was" price (0 if none). */
+export const savingPct = (s: Pick<ProductSize, 'price' | 'compareAt'>) =>
+  s.compareAt && s.compareAt > s.price ? Math.round((1 - s.price / s.compareAt) * 100) : 0
+
+/** Best saving across a catalogue, e.g. for "Save up to 29% on bundles". */
+export const maxSavingPct = (list: Product[]) => Math.max(0, ...list.flatMap(p => p.sizes.map(savingPct)))
+
+/** Badge shown on cards / product stage: a real computed saving beats a text badge. */
+export function productBadge(p: Product) {
+  const pct = savingPct(p.sizes[0]!)
+  return pct ? `Save ${pct}%` : p.badge
+}
+
+/** Whole-number percent for labels, e.g. 0.1 → 10. */
+export const pct = (rate: number) => Math.round(rate * 100)
+
 export interface CartTotals {
   subtotal: number
   subscribeDiscount: number
   bundleDiscount: number
   delivery: number
+  /** Delivery chosen but no postal code yet: fee not added, shown as "calculated at checkout". */
+  deliveryPending: boolean
   gst: number
   total: number
   singleBottles: number
@@ -29,7 +47,11 @@ export interface CartTotals {
 
 export const lineTotal = (l: CartLine) => l.unitPrice * l.qty
 
-export function computeTotals(lines: CartLine[], fulfilment: Fulfilment): CartTotals {
+/**
+ * Single source of truth for every total on the site (drawer, cart page, checkout).
+ * `deliveryQuoted`: we know where it's going (postal code entered), so the fee can be added.
+ */
+export function computeTotals(lines: CartLine[], fulfilment: Fulfilment, deliveryQuoted = true): CartTotals {
   const subtotal = lines.reduce((s, l) => s + lineTotal(l), 0)
 
   const subscribeDiscount = Math.round(
@@ -46,7 +68,9 @@ export function computeTotals(lines: CartLine[], fulfilment: Fulfilment): CartTo
 
   const afterDiscounts = subtotal - subscribeDiscount - bundleDiscount
   const freeDelivery = afterDiscounts >= PRICING.freeDeliveryThreshold
-  const delivery = fulfilment === 'delivery' && lines.length && !freeDelivery ? PRICING.deliveryFee : 0
+  const feeDue = fulfilment === 'delivery' && lines.length > 0 && !freeDelivery
+  const deliveryPending = feeDue && !deliveryQuoted
+  const delivery = feeDue && deliveryQuoted ? PRICING.deliveryFee : 0
   const gst = Math.round((afterDiscounts + delivery) * PRICING.gstRate)
 
   return {
@@ -54,6 +78,7 @@ export function computeTotals(lines: CartLine[], fulfilment: Fulfilment): CartTo
     subscribeDiscount,
     bundleDiscount,
     delivery,
+    deliveryPending,
     gst,
     total: afterDiscounts + delivery + gst,
     singleBottles,

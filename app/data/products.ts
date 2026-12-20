@@ -1,6 +1,5 @@
 /**
- * DEMO CATALOGUE — every name, price, description and image here is a
- * placeholder for the mockup.
+ * DEMO CATALOGUE — names, prices, copy and images are mockup content.
  * TODO(client): replace with real products, prices (CAD), ingredients,
  * nutrition/allergen info and photography before launch.
  *
@@ -18,16 +17,20 @@ const mixed: ProductFlavour[] = [
   ...core,
 ]
 
-const STORAGE_FRESH = 'Keep refrigerated (0–4 °C). Shake well before serving. Best enjoyed within 7 days of opening. (Placeholder — confirm shelf life with client.)'
+/** Regular 500 ml single-bottle price (cents). Bundle "was" prices are built from it. */
+export const SINGLE_BOTTLE_PRICE = 700
+const perBottle = (n: number) => n * SINGLE_BOTTLE_PRICE
+
+const STORAGE_FRESH = 'Keep refrigerated (0–4 °C). Shake well before serving. Best enjoyed within 7 days of opening.'
 
 export const products: Product[] = [
   {
     id: 'p-classic',
-    slug: 'sample-classic-zobo',
-    name: 'Sample Classic Zobo',
-    tagline: 'Our placeholder flagship blend',
+    slug: 'classic-zobo',
+    name: 'Classic Zobo',
+    tagline: 'The signature hibiscus blend',
     description:
-      'Placeholder description. Deep-red hibiscus steeped slowly and lightly sweetened, with a whisper of ginger. Replace with the owner’s own words about their signature recipe.',
+      'Small-batch zobo, brewed with hibiscus, ginger and spice. Deep ruby, lightly sweet and best served ice cold.',
     category: 'single',
     sizes: [
       { id: '500ml', label: '500 ml', price: 650, bottles: 1 },
@@ -39,16 +42,16 @@ export const products: Product[] = [
     storage: STORAGE_FRESH,
     subscribable: true,
     bestSeller: true,
-    badge: 'Best seller',
+    badge: 'Signature',
     tint: '#8b1c3e',
   },
   {
     id: 'p-ginger',
-    slug: 'sample-ginger-kick',
-    name: 'Sample Ginger Kick',
-    tagline: 'Placeholder — extra fresh ginger heat',
+    slug: 'ginger-kick',
+    name: 'Ginger Kick',
+    tagline: 'Hibiscus with extra ginger heat',
     description:
-      'Placeholder description. Hibiscus with a bold, warming ginger finish. Replace with real tasting notes.',
+      'Small-batch zobo with a bold, warming ginger finish. Brewed with hibiscus and spice, served chilled.',
     category: 'single',
     sizes: [
       { id: '500ml', label: '500 ml', price: 700, bottles: 1 },
@@ -64,11 +67,11 @@ export const products: Product[] = [
   },
   {
     id: 'p-pineapple',
-    slug: 'sample-pineapple-zobo',
-    name: 'Sample Pineapple Zobo',
-    tagline: 'Placeholder — tropical and bright',
+    slug: 'pineapple-zobo',
+    name: 'Pineapple Zobo',
+    tagline: 'Tropical and bright',
     description:
-      'Placeholder description. Hibiscus infused with pineapple for a softer, fruitier sip. Replace with real copy.',
+      'Hibiscus brewed with pineapple for a softer, fruitier sip. Served chilled.',
     category: 'single',
     sizes: [
       { id: '500ml', label: '500 ml', price: 700, bottles: 1 },
@@ -84,10 +87,10 @@ export const products: Product[] = [
   },
   {
     id: 'p-mint',
-    slug: 'sample-mint-lime-cooler',
-    name: 'Sample Mint & Lime Cooler',
-    tagline: 'Placeholder — light summer serve',
-    description: 'Placeholder description. A lighter hibiscus with mint and lime. Replace with real copy.',
+    slug: 'mint-lime-cooler',
+    name: 'Mint & Lime Cooler',
+    tagline: 'A light, refreshing serve',
+    description: 'A lighter hibiscus brew with fresh mint and lime. Served chilled.',
     category: 'single',
     sizes: [
       { id: '500ml', label: '500 ml', price: 700, bottles: 1 },
@@ -102,46 +105,44 @@ export const products: Product[] = [
   },
   {
     id: 'p-starter-6',
-    slug: 'sample-starter-6-pack',
-    name: 'Sample Starter 6-Pack',
-    tagline: 'Placeholder bundle — mix your favourites',
+    slug: 'starter-6-pack',
+    name: 'Starter 6-Pack',
+    tagline: 'Mix your favourites',
     description:
-      'Placeholder description. Six 500 ml bottles in your choice of flavours. Perfect for the fridge at home.',
+      'Six 500 ml bottles in your choice of flavours. Made for the fridge at home.',
     category: 'bundle',
-    sizes: [{ id: '6x500', label: '6 × 500 ml', price: 3600, compareAt: 4200, bottles: 6 }],
+    sizes: [{ id: '6x500', label: '6 × 500 ml', price: 3600, compareAt: perBottle(6), bottles: 6 }],
     flavours: mixed,
     images: ['/images/concept/bundle6.webp'],
     ingredients: ['See individual flavours'],
     storage: STORAGE_FRESH,
     subscribable: true,
     bestSeller: true,
-    badge: 'Save $6',
     tint: '#8b1c3e',
   },
   {
     id: 'p-family-12',
-    slug: 'sample-family-12-pack',
-    name: 'Sample Family 12-Pack',
-    tagline: 'Placeholder bundle — best value for households',
-    description: 'Placeholder description. Twelve 500 ml bottles, mixed or single flavour.',
+    slug: 'family-12-pack',
+    name: 'Family 12-Pack',
+    tagline: 'Stock up for the household',
+    description: 'Twelve 500 ml bottles, mixed or single flavour.',
     category: 'bundle',
-    sizes: [{ id: '12x500', label: '12 × 500 ml', price: 6600, compareAt: 8400, bottles: 12 }],
+    sizes: [{ id: '12x500', label: '12 × 500 ml', price: 6600, compareAt: perBottle(12), bottles: 12 }],
     flavours: mixed,
     images: ['/images/concept/bundle12.webp'],
     ingredients: ['See individual flavours'],
     storage: STORAGE_FRESH,
     subscribable: true,
-    badge: 'Save $18',
     tint: '#6e1833',
   },
   {
     id: 'p-sampler',
-    slug: 'sample-tasting-sampler',
-    name: 'Sample Tasting Sampler',
-    tagline: 'Placeholder bundle — try every flavour',
-    description: 'Placeholder description. One 500 ml bottle of each core flavour. A great first order or gift.',
+    slug: 'tasting-sampler',
+    name: 'Tasting Sampler',
+    tagline: 'Try every flavour',
+    description: 'One 500 ml bottle of each flavour. A great first order or gift.',
     category: 'bundle',
-    sizes: [{ id: '4x500', label: '4 × 500 ml', price: 2500, compareAt: 2750, bottles: 4 }],
+    sizes: [{ id: '4x500', label: '4 × 500 ml', price: 2500, compareAt: 0 /* set below */, bottles: 4 }],
     flavours: [{ id: 'one-of-each', label: 'One of each' }],
     images: ['/images/concept/sampler.webp'],
     ingredients: ['See individual flavours'],
@@ -151,28 +152,27 @@ export const products: Product[] = [
   },
   {
     id: 'p-party-24',
-    slug: 'sample-party-pack-24',
-    name: 'Sample Party Pack (24)',
-    tagline: 'Placeholder — birthdays, owambe, game nights',
+    slug: 'party-pack-24',
+    name: 'Party Pack (24)',
+    tagline: 'Birthdays, owambe, game nights',
     description:
-      'Placeholder description. Twenty-four chilled 500 ml bottles for gatherings. Mix flavours as you like.',
+      'Twenty-four chilled 500 ml bottles for gatherings. Mix flavours as you like.',
     category: 'party',
-    sizes: [{ id: '24x500', label: '24 × 500 ml', price: 12000, compareAt: 16800, bottles: 24 }],
+    sizes: [{ id: '24x500', label: '24 × 500 ml', price: 12000, compareAt: perBottle(24), bottles: 24 }],
     flavours: mixed,
     images: ['/images/concept/party24.webp'],
     ingredients: ['See individual flavours'],
     storage: STORAGE_FRESH,
     subscribable: false,
-    badge: 'Party favourite',
     tint: '#9a1d43',
   },
   {
     id: 'p-dispenser',
-    slug: 'sample-event-dispenser',
-    name: 'Sample Event Dispenser',
-    tagline: 'Placeholder — big-batch zobo for events',
+    slug: 'event-dispenser',
+    name: 'Event Dispenser',
+    tagline: 'Big-batch zobo for events',
     description:
-      'Placeholder description. A large dispenser of zobo for weddings, church events and parties. Ask about cups and ice.',
+      'A large dispenser of zobo for weddings, church events and parties. Ask about cups and ice.',
     category: 'party',
     sizes: [
       { id: '5l', label: '5 L', price: 4500, bottles: 10 },
@@ -181,11 +181,18 @@ export const products: Product[] = [
     flavours: core,
     images: ['/images/concept/dispenser.webp'],
     ingredients: ['See individual flavours'],
-    storage: 'Keep chilled. Serve within 48 hours of delivery. (Placeholder — confirm with client.)',
+    storage: 'Keep chilled. Serve within 48 hours of delivery.',
     subscribable: false,
     tint: '#653717',
   },
 ]
+
+// Sampler = one of each single flavour, so its "was" price is what those four bottles cost on their own.
+const sampler = products.find(p => p.id === 'p-sampler')!
+sampler.sizes[0]!.compareAt = products.filter(p => p.category === 'single').reduce((s, p) => s + p.sizes[0]!.price, 0)
+
+/** Old URLs (pre-launch slugs) → current slug. Used by the product page and the Worker for 301s. */
+export const LEGACY_SLUG_PREFIX = 'sample-'
 
 export const categoryLabels: Record<Product['category'], string> = {
   single: 'Single bottles',

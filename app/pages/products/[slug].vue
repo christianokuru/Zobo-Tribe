@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { LEGACY_SLUG_PREFIX } from '~/data/products'
 import type { PurchaseType, SubscriptionFrequency } from '~/types'
 
 const route = useRoute()
 const { getBySlug, related, categoryLabels } = useProducts()
-const product = getBySlug(String(route.params.slug))
+const slug = String(route.params.slug)
+// Old pre-launch URLs (/products/sample-…) → clean slug. The Worker also answers these with a 301.
+const legacy = slug.startsWith(LEGACY_SLUG_PREFIX) ? getBySlug(slug.slice(LEGACY_SLUG_PREFIX.length)) : undefined
+if (legacy) await navigateTo(`/products/${legacy.slug}`, { redirectCode: 301, replace: true })
+const product = legacy ?? getBySlug(slug)
 if (!product) throw createError({ statusCode: 404, statusMessage: 'Product not found', fatal: true })
 
 const sizeId = ref(product.sizes[0]!.id)
@@ -19,7 +24,8 @@ const linePrice = computed(() =>
 )
 const relatedProducts = related(product)
 const addToCart = useAddToCart()
-const displayName = product.name.replace('Sample ', '')
+const displayName = product.name
+const badge = productBadge(product)
 const subUnit = computed(() => Math.round(unitPrice.value * (1 - PRICING.subscribeDiscount)))
 
 // Native share sheet on phones; copy link elsewhere.
@@ -75,8 +81,7 @@ useHead({
             <ProductFavouriteButton :product-id="product.id" :name="displayName" />
           </div>
           <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-            <span v-if="product.badge" class="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-white">{{ product.badge }}</span>
-            <span class="rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-medium backdrop-blur">Sample product</span>
+            <span v-if="badge" class="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-white">{{ badge }}</span>
           </div>
         </ProductGallery>
 
@@ -88,6 +93,7 @@ useHead({
               <p class="shrink-0 pt-1 text-right">
                 <span class="block font-display text-xl font-bold sm:text-2xl">{{ formatCAD(unitPrice) }}</span>
                 <s v-if="size.compareAt" class="text-xs text-slate"><span class="sr-only">Was</span>{{ formatCAD(size.compareAt) }}</s>
+                <span v-if="savingPct(size)" class="block text-xs font-semibold text-pop-strong">Save {{ savingPct(size) }}%</span>
               </p>
             </div>
             <p class="mt-1 text-sm text-slate sm:text-base">{{ product.tagline }}</p>
@@ -133,7 +139,6 @@ useHead({
           >
             <template #ingredients-body>
               <p>{{ product.ingredients.join(', ') }}.</p>
-              <p class="mt-2 text-xs text-muted">Sample ingredient list. Final ingredients, allergens and nutrition facts to be supplied by ZoboTribe.</p>
             </template>
           </UAccordion>
         </div>

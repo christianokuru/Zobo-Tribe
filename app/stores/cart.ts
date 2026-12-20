@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { products } from '~/data/products'
 import type { CartLine, Fulfilment, Product, PurchaseType, SubscriptionFrequency } from '~/types'
 
 export interface AddToCartInput {
@@ -19,7 +20,8 @@ export const useCartStore = defineStore('cart', () => {
   const drawerOpen = ref(false)
 
   const count = computed(() => lines.value.reduce((s, l) => s + l.qty, 0))
-  const totals = computed(() => computeTotals(lines.value, fulfilment.value))
+  // Delivery fee is only added once we know where it's going (postal code checked or entered at checkout).
+  const totals = computed(() => computeTotals(lines.value, fulfilment.value, !!postalCode.value))
   const hasSubscription = computed(() => lines.value.some(l => l.purchase === 'subscribe'))
 
   function add({ product, sizeId, flavourId, qty = 1, purchase = 'once', frequency }: AddToCartInput) {
@@ -71,5 +73,15 @@ export const useCartStore = defineStore('cart', () => {
 
   return { lines, fulfilment, postalCode, drawerOpen, count, totals, hasSubscription, add, setQty, remove, clear }
 }, {
-  persist: { pick: ['lines', 'fulfilment', 'postalCode'] },
+  persist: {
+    pick: ['lines', 'fulfilment', 'postalCode'],
+    // Saved carts keep a copy of name/slug/image: refresh them from the catalogue and drop
+    // products that no longer exist (e.g. after the "Sample …" names and slugs were retired).
+    afterHydrate: ({ store }) => {
+      store.lines = (store.lines as CartLine[]).flatMap((l) => {
+        const p = products.find(x => x.id === l.productId)
+        return p ? [{ ...l, name: p.name, slug: p.slug, image: p.images[0]! }] : []
+      })
+    },
+  },
 })

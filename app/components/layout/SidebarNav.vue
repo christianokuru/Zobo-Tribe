@@ -28,7 +28,7 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
       <p class="px-4 text-xs text-slate">Quick actions</p>
       <ul class="mt-2 space-y-1 text-sm">
         <li>
-          <NuxtLink to="/products/sample-classic-zobo" class="flex items-center gap-3 rounded-full px-4 py-2 hover:bg-mist">
+          <NuxtLink to="/products/classic-zobo" class="flex items-center gap-3 rounded-full px-4 py-2 hover:bg-mist">
             <span class="grid size-6 place-items-center rounded-full ring-1 ring-control"><UIcon name="i-lucide-plus" class="size-3.5" aria-hidden="true" /></span>
             Start a subscription
           </NuxtLink>
@@ -49,7 +49,7 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
           <span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-mist">
             <NuxtImg fit="inside" :src="l.image" alt="" width="160" height="200" format="webp" class="h-8 w-auto object-contain" />
           </span>
-          <span class="min-w-0 flex-1 truncate">{{ l.name.replace('Sample ', '') }}</span>
+          <span class="min-w-0 flex-1 truncate">{{ l.name }}</span>
           <button type="button" class="text-xs text-link hover:underline" @click="cart.drawerOpen = true">view</button>
         </li>
       </ul>

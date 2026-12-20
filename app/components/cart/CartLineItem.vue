@@ -22,7 +22,7 @@ const total = computed(() => lineTotal(props.line))
       </div>
       <p class="text-sm text-muted">{{ line.sizeLabel }} · {{ line.flavourLabel }}</p>
       <p v-if="line.purchase === 'subscribe'" class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink">
-        <UIcon name="i-lucide-repeat" class="size-3.5" aria-hidden="true" /> Every {{ line.frequency }} week{{ line.frequency === 1 ? '' : 's' }} · {{ PRICING.subscribeDiscount * 100 }}% off
+        <UIcon name="i-lucide-repeat" class="size-3.5" aria-hidden="true" /> Every {{ line.frequency }} week{{ line.frequency === 1 ? '' : 's' }} · {{ pct(PRICING.subscribeDiscount) }}% off
       </p>
       <div class="mt-auto flex items-center justify-between gap-2 pt-2">
         <UInputNumber v-model="qty" :min="0" :max="50" class="w-32" :ui="{ base: 'text-base', increment: 'min-w-10 justify-center', decrement: 'min-w-10 justify-center' }" :aria-label="`Quantity of ${line.name}`" />

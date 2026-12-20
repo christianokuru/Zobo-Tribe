@@ -16,6 +16,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   let lenis: Lenis | undefined
   let refresh = () => {}
+  const REVEAL_EARLY = 120
 
   const idle = (cb: () => void) =>
     'requestIdleCallback' in window ? window.requestIdleCallback(cb, { timeout: 1000 }) : setTimeout(cb, 0)
@@ -50,13 +51,18 @@ export default defineNuxtPlugin((nuxtApp) => {
       else lenis?.start()
     }).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] })
 
-    // Anything already on screen counts as revealed, so nothing blinks when motion switches on.
-    document.querySelectorAll<HTMLElement>('[data-aos]').forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('aos-animate')
+    // Anything on (or just below) the screen counts as revealed, so nothing blinks when motion switches on.
+    const reveal = () => document.querySelectorAll<HTMLElement>('[data-aos]').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight + REVEAL_EARLY) el.classList.add('aos-animate')
     })
+    reveal()
     document.documentElement.classList.add('aos-ready')
-    AOS.init({ once: true, duration: 650, easing: 'ease-out-cubic', offset: 40, anchorPlacement: 'top-bottom' })
-    refresh = () => AOS.refreshHard()
+    // Negative offset = start ~120px before the element enters the viewport; short, once-only.
+    AOS.init({ once: true, duration: 350, easing: 'ease-out-cubic', offset: -REVEAL_EARLY, throttleDelay: 50, anchorPlacement: 'top-bottom' })
+    // Lenis drives the native window scroll, so AOS's scroll listener fires every Lenis frame;
+    // refresh once Lenis has taken over so positions match its layout.
+    requestAnimationFrame(() => AOS.refresh())
+    refresh = () => { reveal(); AOS.refreshHard() }
   }
 
   // New page: jump to top instantly (no smooth scroll across routes) and pick up new [data-aos] nodes.

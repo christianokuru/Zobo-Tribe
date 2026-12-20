@@ -2,10 +2,10 @@
 usePageSeo({ title: 'Our story', description: 'The story behind ZoboTribe — hibiscus drinks with African roots, made in Nisku, Alberta.' })
 
 const values = [
-  { icon: 'i-lucide-flower-2', title: 'Rooted in tradition', text: 'Placeholder — how the recipe honours the zobo our families made.' },
-  { icon: 'i-lucide-hand-heart', title: 'Small batch', text: 'Placeholder — why batches stay small and hands-on.' },
-  { icon: 'i-lucide-map-pin', title: 'Proudly local', text: 'Placeholder — made in Nisku, for neighbours across the Edmonton area.' },
-  { icon: 'i-lucide-users', title: 'Built for community', text: 'Placeholder — events, churches, weddings and the wider tribe.' },
+  { icon: 'i-lucide-flower-2', title: 'Rooted in tradition', text: 'Zobo the way it’s served at West African tables: hibiscus, ginger and spice.' },
+  { icon: 'i-lucide-hand-heart', title: 'Small batch', text: 'Brewed in small batches so every bottle tastes the way it should.' },
+  { icon: 'i-lucide-map-pin', title: 'Proudly local', text: 'Made in Nisku, for neighbours across the Edmonton area.' },
+  { icon: 'i-lucide-users', title: 'Built for community', text: 'For family dinners, parties, church events and weddings.' },
 ]
 </script>
 
@@ -14,11 +14,11 @@ const values = [
     <section class="container-page page-top grid items-center gap-10 md:grid-cols-2">
       <div>
         <UiSectionHeading as="h1" eyebrow="Our story" title="A taste of home, brewed in Alberta" />
-        <div class="mt-4"><UiPlaceholderNote label="Placeholder — owner’s story to come" /></div>
-        <div class="mt-6 space-y-4 text-lg text-muted">
-          <p>This is where ZoboTribe’s founding story goes: who started it, where the recipe comes from, and why it matters to bring real zobo to Alberta.</p>
-          <p>Use this space for a personal note from the founder, ideally with a photo. Customers buy from people — this section builds that trust.</p>
+        <div class="mt-6 space-y-4 text-base text-muted sm:text-lg">
+          <p>ZoboTribe is a small-batch zobo brand. We brew deep-red hibiscus with ginger and spice, bottle it fresh and keep it cold.</p>
+          <p>It’s the drink of Nigerian parties, Sunday lunches and hot afternoons, made here in Alberta to share with everyone.</p>
         </div>
+        <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-dashed border-hairline px-3 py-1 text-xs text-slate"><UIcon name="i-lucide-pen-line" class="size-3.5" aria-hidden="true" />Your story here</p>
       </div>
       <NuxtImg format="webp" src="/images/concept/lifestyle.webp" alt="ZoboTribe bottles and iced zobo on a linen table" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="aspect-[7/5] w-full rounded-(--radius-card) object-cover" />
     </section>
@@ -28,9 +28,8 @@ const values = [
         <NuxtImg format="webp" src="/images/concept/flatlay.webp" alt="Dried hibiscus, ginger, cloves, pineapple, mint and lime beside a ZoboTribe bottle" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-(--radius-card) object-cover md:order-1" />
         <div class="order-1 md:order-2">
           <UiSectionHeading id="sourcing-title" eyebrow="Sourcing" title="What goes in the bottle" />
-          <div class="mt-4"><UiPlaceholderNote label="Placeholder — confirm sourcing details" /></div>
-          <p class="mt-6 text-lg text-muted">
-            Describe where the hibiscus petals, ginger and fruit come from, and anything special about the process. Only include claims the business can stand behind (e.g. certifications, suppliers).
+          <p class="mt-6 text-base text-muted sm:text-lg">
+            Dried hibiscus petals, fresh ginger and whole spices, with fruit and herbs for each flavour. Steeped slowly, lightly sweetened and chilled before it reaches you.
           </p>
         </div>
       </div>

@@ -4,12 +4,12 @@ usePageSeo({ title: 'Contact & FAQ', description: 'Questions about delivery, sub
 // TODO(client): confirm every answer below.
 const faqs = [
   { label: 'What is zobo?', content: 'Zobo is a popular West African drink made from dried hibiscus (roselle) petals, often spiced with ginger and fruit. It’s also known as sobolo, bissap or roselle drink.' },
-  { label: 'Where do you deliver?', content: `Placeholder: ${DELIVERY_AREAS.join(', ')}. Use the postal code checker in your cart to confirm.` },
-  { label: 'How much is delivery?', content: `Placeholder: ${formatCAD(PRICING.deliveryFee)} flat, free over ${formatCAD(PRICING.freeDeliveryThreshold)}. Pickup in Nisku is free.` },
-  { label: 'How does Subscribe & save work?', content: `Placeholder: choose delivery every 1, 2 or 4 weeks and save ${PRICING.subscribeDiscount * 100}%. Skip, pause or cancel anytime from your account.` },
-  { label: 'How long does zobo keep?', content: 'Placeholder: keep refrigerated and enjoy within the date on the bottle. Shake before serving.' },
+  { label: 'Where do you deliver?', content: `${DELIVERY_AREAS.join(', ')}. Use the postal code checker in your cart to confirm.` },
+  { label: 'How much is delivery?', content: `${formatCAD(PRICING.deliveryFee)} flat, free over ${formatCAD(PRICING.freeDeliveryThreshold)}. Pickup in Nisku is free.` },
+  { label: 'How does Subscribe and save work?', content: `Choose delivery every 1, 2 or 4 weeks and save ${pct(PRICING.subscribeDiscount)}% on every subscribed bottle. Skip, pause or cancel anytime from your account.` },
+  { label: 'How long does zobo keep?', content: 'Keep refrigerated and enjoy within the date on the bottle. Shake before serving.' },
   { label: 'Do you cater weddings and events?', content: 'Yes — see the Wholesale & events page to request a quote.' },
-  { label: 'Are your drinks suitable for allergies or diets?', content: 'Placeholder: full ingredient and allergen information to be provided by ZoboTribe.' },
+  { label: 'Are your drinks suitable for allergies or diets?', content: 'Each product page lists its ingredients. For allergy questions, send us a message and we’ll get back to you.' },
 ]
 
 const form = reactive({ name: '', email: '', message: '' })
@@ -49,7 +49,7 @@ function submit() {
       <section data-aos="fade-up" data-aos-delay="100" aria-labelledby="msg-title" class="space-y-6">
         <div class="rounded-(--radius-card) bg-white p-6">
           <h2 id="msg-title" class="text-display-md font-semibold text-highlighted">Send a message</h2>
-          <p v-if="sent" class="mt-4 rounded-xl bg-mist p-4 text-sm" role="status">Thanks! (Demo — no message was sent.)</p>
+          <p v-if="sent" class="mt-4 rounded-xl bg-mist p-4 text-sm" role="status">Thanks! Your message is on its way. (Demo: nothing was sent.)</p>
           <form v-else id="contact-form" class="mt-4 space-y-4" novalidate @submit.prevent="submit">
             <UFormField label="Name" name="name" :error="errors.name" required><UInput v-model="form.name" autocomplete="name" size="xl" /></UFormField>
             <UFormField label="Email" name="email" :error="errors.email" required><UInput v-model="form.email" type="email" autocomplete="email" size="xl" /></UFormField>
@@ -58,9 +58,8 @@ function submit() {
           </form>
         </div>
         <ul class="space-y-3 text-sm">
-          <li class="flex items-center gap-3"><UIcon name="i-lucide-map-pin" class="size-5 text-ink" aria-hidden="true" /> Nisku, Alberta (pickup address: placeholder)</li>
-          <li class="flex items-center gap-3"><UIcon name="i-lucide-mail" class="size-5 text-ink" aria-hidden="true" /> hello@example.com (placeholder)</li>
-          <li class="flex items-center gap-3"><UIcon name="i-simple-icons-whatsapp" class="size-5 text-ink" aria-hidden="true" /> WhatsApp: placeholder number</li>
+          <li class="flex items-center gap-3"><UIcon name="i-lucide-map-pin" class="size-5 text-ink" aria-hidden="true" /> Nisku, Alberta · pickup and local delivery</li>
+          <li class="flex items-center gap-3"><UIcon name="i-lucide-message-circle" class="size-5 text-ink" aria-hidden="true" /> Use the form and we’ll reply by email.</li>
         </ul>
       </section>
     </div>

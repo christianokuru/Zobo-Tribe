@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// TODO(client): swap for a live Instagram feed + real handle
+// Static gallery for now. TODO(client): live Instagram feed + handle (link the heading once real).
 const tiles = [
   { src: '/images/concept/lifestyle.webp', alt: 'Iced zobo on a linen table', bg: 'bg-white', cover: true, cls: 'md:col-start-1 md:row-start-2 md:row-span-2 md:self-center md:aspect-[4/5]' },
   { src: '/images/concept/classic.webp', alt: 'Classic hibiscus zobo bottle', bg: 'bg-tint-rose', cover: false, cls: 'md:col-start-2 md:col-span-2 md:row-start-2 md:row-span-3' },
@@ -17,7 +17,7 @@ const tiles = [
         <p class="eyebrow">Follow us on</p>
         <h2 id="ig-title" class="mt-2 flex items-center gap-2 text-xl normal-case sm:text-2xl"><UIcon name="i-simple-icons-instagram" class="size-6" aria-hidden="true" /> ZoboTribe</h2>
       </div>
-      <ul class="col-span-full grid grid-flow-dense grid-cols-3 gap-3 md:contents" aria-label="Instagram posts (placeholders)">
+      <ul class="col-span-full grid grid-flow-dense grid-cols-3 gap-3 md:contents" aria-label="Instagram posts">
         <li v-for="(t, i) in tiles" :key="t.src" data-aos="zoom-in" :data-aos-delay="(i % 6) * 50" class="overflow-hidden rounded-2xl ring-1 ring-ink/70 max-md:aspect-square" :class="[t.bg, t.cls]">
           <NuxtImg :src="t.src" :alt="t.alt" format="webp" width="420" height="420" :fit="t.cover ? 'cover' : 'inside'" sizes="33vw md:25vw" loading="lazy" class="size-full" :class="t.cover ? 'object-cover' : 'object-contain p-2'" />
         </li>

@@ -27,13 +27,7 @@ watch(() => route.fullPath, () => { cart.drawerOpen = false })
     </template>
     <template v-if="cart.lines.length" #footer>
       <div class="w-full space-y-3">
-        <div class="flex justify-between font-semibold text-highlighted">
-          <span>Estimated total</span>
-          <span>{{ formatCAD(cart.totals.total) }}</span>
-        </div>
-        <p v-if="cart.totals.bundleDiscount || cart.totals.subscribeDiscount" class="text-sm text-success">
-          You’re saving {{ formatCAD(cart.totals.bundleDiscount + cart.totals.subscribeDiscount) }}
-        </p>
+        <CartSummary />
         <div class="grid grid-cols-2 gap-2">
           <UButton to="/cart" color="neutral" variant="outline" block>View cart</UButton>
           <UButton to="/checkout" block trailing-icon="i-lucide-arrow-right">Checkout</UButton>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { DeliverySlot } from '~/types'
 
-usePageSeo({ title: 'Checkout (demo)', description: 'Demo checkout — no payment is taken.' })
+usePageSeo({ title: 'Checkout', description: 'Demo checkout — no payment is taken.' })
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 const cart = useCartStore()
 const orders = useOrderStore()
-const { dates, windowsFor } = useDeliverySlots()
+const { dates, windowsFor, isOpenDate, now } = useDeliverySlots()
 
 const form = reactive({
   name: '',
@@ -26,8 +26,11 @@ const submitted = ref(false)
 const placing = ref(false)
 
 const zone = computed(() => checkPostalCode(form.postal))
-const windows = computed(() => windowsFor(cart.fulfilment))
-watch(() => cart.fulfilment, () => { form.window = '' })
+const windows = computed(() => windowsFor(cart.fulfilment, form.date || undefined))
+// Changing method or date can make the chosen window unavailable.
+watch([() => cart.fulfilment, () => form.date], () => {
+  if (!windows.value.some(w => w.label === form.window && !w.disabled)) form.window = ''
+})
 watch(() => form.postal, (v) => { if (checkPostalCode(v).status !== 'invalid') cart.postalCode = normalizePostal(v) })
 
 function validate() {
@@ -40,7 +43,9 @@ function validate() {
     if (zone.value.status === 'invalid') e.postal = 'Enter a valid postal code.'
     else if (zone.value.status === 'out-of-zone') e.postal = 'Outside our delivery area — choose pickup instead.'
   }
+  now.value = new Date() // re-check against the clock at submit time
   if (!form.date || !form.window) e.slot = 'Choose a date and time window.'
+  else if (!isOpenDate(form.date) || windows.value.find(w => w.label === form.window)?.disabled) e.slot = 'That slot is no longer available. Please pick another.'
   errors.value = e
   return Object.keys(e).length === 0
 }
@@ -105,7 +110,7 @@ async function placeOrder() {
                 <UInput v-model="form.phone" type="tel" autocomplete="tel" inputmode="tel" size="xl" />
               </UFormField>
             </div>
-            <UCheckbox v-model="form.marketing" label="Email me new flavours and offers (demo)" />
+            <UCheckbox v-model="form.marketing" label="Email me new flavours and offers" />
           </section>
 
           <section class="space-y-4 rounded-(--radius-card) bg-white p-6" aria-labelledby="ship-h">
@@ -148,7 +153,7 @@ async function placeOrder() {
               </UFormField>
             </div>
             <p v-else class="rounded-xl bg-mist p-4 text-sm">
-              <strong>Pickup:</strong> Nisku, AB — exact address & hours shared after ordering (placeholder).
+              <strong>Pickup:</strong> Nisku, AB. The pickup address and hours come with your order confirmation.
             </p>
           </section>
 
@@ -160,25 +165,27 @@ async function placeOrder() {
                 <label
                   v-for="d in dates"
                   :key="d.iso"
-                  class="relative flex w-20 shrink-0 cursor-pointer flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
-                  :class="form.date === d.iso ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
+                  class="relative flex w-20 shrink-0 flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  :class="d.closed ? 'cursor-not-allowed border-dashed border-hairline text-slate/70' : form.date === d.iso ? 'cursor-pointer border-ink bg-ink text-white' : 'cursor-pointer border-hairline bg-white'"
+                  :title="d.closed"
                 >
-                  <input v-model="form.date" type="radio" name="date" :value="d.iso" class="sr-only">
+                  <input v-model="form.date" type="radio" name="date" :value="d.iso" :disabled="!!d.closed" class="sr-only">
                   <span class="text-xs uppercase opacity-80">{{ d.day }}</span>
                   <span class="font-semibold">{{ d.date }}</span>
+                  <span v-if="d.closed" class="text-[10px] leading-none">Closed</span>
                 </label>
               </div>
             </fieldset>
             <fieldset class="min-w-0">
-              <legend class="mb-2 text-sm font-semibold">Time window</legend>
+              <legend class="mb-2 text-sm font-semibold">Time window <span class="font-normal text-muted">(Edmonton time)</span></legend>
               <div class="flex flex-wrap gap-2">
                 <label
                   v-for="w in windows"
-                  :key="w"
-                  class="relative inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium sm:min-h-11 sm:px-4 sm:text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
-                  :class="form.window === w ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
+                  :key="w.label"
+                  class="relative inline-flex min-h-10 items-center rounded-full border px-3.5 text-[13px] font-medium sm:min-h-11 sm:px-4 sm:text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  :class="w.disabled ? 'cursor-not-allowed border-dashed border-hairline text-slate/60 line-through' : form.window === w.label ? 'cursor-pointer border-ink bg-ink text-white' : 'cursor-pointer border-hairline bg-white'"
                 >
-                  <input v-model="form.window" type="radio" name="window" :value="w" class="sr-only">{{ w }}
+                  <input v-model="form.window" type="radio" name="window" :value="w.label" :disabled="w.disabled" class="sr-only">{{ w.label }}
                 </label>
               </div>
             </fieldset>
@@ -206,7 +213,7 @@ async function placeOrder() {
               <p class="font-medium">{{ formatCAD(lineTotal(l)) }}</p>
             </li>
           </ul>
-          <CartSummary />
+          <CartSummary pending-label="Add your postal code" />
           <UButton type="submit" block size="xl" :loading="placing" icon="i-lucide-lock">Place order (demo)</UButton>
           <p class="text-center text-xs text-muted">Demo only, no payment taken.</p>
         </aside>

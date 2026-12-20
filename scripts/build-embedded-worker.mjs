@@ -91,7 +91,12 @@ async function media(req, env, ctx, path) {
 export default {
   async fetch(req, env, ctx) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 })
-    let path = decodeURIComponent(new URL(req.url).pathname)
+    const url = new URL(req.url)
+    let path = decodeURIComponent(url.pathname)
+    // Pre-launch product URLs (/products/sample-…) moved permanently to the clean slugs.
+    if (path.startsWith('/products/sample-')) {
+      return Response.redirect(new URL(path.replace('/products/sample-', '/products/') + url.search, url).toString(), 301)
+    }
     if (MEDIA.some(p => path.startsWith(p))) {
       const res = await media(req, env, ctx, path)
       if (res) return res

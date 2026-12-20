@@ -7,7 +7,6 @@
       <HomeRotatingBadge text="Brand film coming soon · " class="absolute top-1/2 left-1/2 -translate-1/2 text-white" :size="120">
         <span class="grid size-12 place-items-center rounded-full bg-white/90 text-ink"><UIcon name="i-lucide-play" class="size-5" /></span>
       </HomeRotatingBadge>
-      <UiPlaceholderNote class="absolute bottom-4 left-4" label="Video slot" />
     </div>
   </section>
 </template>

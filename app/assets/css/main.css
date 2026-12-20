@@ -140,23 +140,28 @@ html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 
-html.aos-ready [data-aos] {
+/* Hidden only while AOS has registered the element (.aos-init) and it hasn't revealed yet.
+ * AOS adds .aos-init and .aos-animate in the same tick for anything already in view, so
+ * visible content is never blanked; below-the-fold items start revealing ~120px early. */
+html.aos-ready [data-aos].aos-init {
   transition-property: opacity, transform;
-  transition-duration: 650ms;
+  transition-duration: 350ms;
   transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
-html.aos-ready [data-aos^="fade"], html.aos-ready [data-aos^="zoom"] { opacity: 0; }
-html.aos-ready [data-aos="fade-up"] { transform: translate3d(0, 28px, 0); }
-html.aos-ready [data-aos="fade-left"] { transform: translate3d(28px, 0, 0); }
-html.aos-ready [data-aos="fade-right"] { transform: translate3d(-28px, 0, 0); }
-html.aos-ready [data-aos="zoom-in"] { transform: scale(0.94); }
-html.aos-ready [data-aos].aos-animate { opacity: 1; transform: none; }
-html.aos-ready [data-aos][data-aos-delay="50"].aos-animate { transition-delay: 50ms; }
-html.aos-ready [data-aos][data-aos-delay="100"].aos-animate { transition-delay: 100ms; }
-html.aos-ready [data-aos][data-aos-delay="150"].aos-animate { transition-delay: 150ms; }
-html.aos-ready [data-aos][data-aos-delay="200"].aos-animate { transition-delay: 200ms; }
-html.aos-ready [data-aos][data-aos-delay="250"].aos-animate { transition-delay: 250ms; }
-html.aos-ready [data-aos][data-aos-delay="300"].aos-animate { transition-delay: 300ms; }
+html.aos-ready [data-aos].aos-init:not(.aos-animate) { opacity: 0; }
+html.aos-ready [data-aos="fade-up"].aos-init:not(.aos-animate) { transform: translate3d(0, 16px, 0); }
+html.aos-ready [data-aos="fade-left"].aos-init:not(.aos-animate) { transform: translate3d(16px, 0, 0); }
+html.aos-ready [data-aos="fade-right"].aos-init:not(.aos-animate) { transform: translate3d(-16px, 0, 0); }
+html.aos-ready [data-aos="zoom-in"].aos-init:not(.aos-animate) { transform: scale(0.97); }
+html.aos-ready [data-aos][data-aos-delay="50"].aos-animate { transition-delay: 40ms; }
+html.aos-ready [data-aos][data-aos-delay="100"].aos-animate { transition-delay: 80ms; }
+html.aos-ready [data-aos][data-aos-delay="150"].aos-animate { transition-delay: 120ms; }
+html.aos-ready [data-aos][data-aos-delay="200"].aos-animate { transition-delay: 150ms; }
+html.aos-ready [data-aos][data-aos-delay="250"].aos-animate { transition-delay: 180ms; }
+html.aos-ready [data-aos][data-aos-delay="300"].aos-animate { transition-delay: 200ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.aos-ready [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 
 /* Route transitions: short cross-fade (out-in keeps it to ~240ms total) */
 .page-enter-active, .page-leave-active { transition: opacity 120ms ease, transform 120ms ease; }

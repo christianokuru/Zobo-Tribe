@@ -11,8 +11,7 @@ const cols = [
     { label: 'Help & FAQ', to: '/contact' },
   ] },
 ]
-// TODO(client): real social profiles
-const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
+const socials = socialLinks.filter(s => s.href)
 </script>
 
 <template>
@@ -31,7 +30,7 @@ const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
         </div>
         <div>
           <h2 class="font-sans text-sm font-semibold normal-case">Pickup</h2>
-          <address class="mt-2 text-slate not-italic">Nisku, Alberta<br>Address & hours TBC</address>
+          <address class="mt-2 text-slate not-italic">Nisku, Alberta<br>Details sent with your order</address>
         </div>
       </div>
       <div class="hidden bg-hairline lg:block" aria-hidden="true" />
@@ -41,15 +40,15 @@ const socials = ['Instagram', 'TikTok', 'Facebook', 'WhatsApp']
       </div>
     </div>
 
-    <ul class="mx-auto grid max-w-6xl grid-cols-2 px-(--spacing-gutter) md:grid-cols-4 lg:px-12" aria-label="Social (placeholder links)">
-      <li v-for="(s, i) in socials" :key="s" class="ring-1 ring-ink/70" :class="[i === 0 && 'rounded-tl-2xl', i === 1 && 'max-md:rounded-tr-2xl', i === 3 && 'md:rounded-tr-2xl']">
-        <a href="#" class="flex min-h-14 items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase hover:bg-pop" @click.prevent>{{ s }} <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" /></a>
+    <ul v-if="socials.length" class="mx-auto grid max-w-6xl grid-cols-2 px-(--spacing-gutter) md:grid-cols-4 lg:px-12" aria-label="ZoboTribe on social media">
+      <li v-for="(s, i) in socials" :key="s.label" class="ring-1 ring-ink/70" :class="[i === 0 && 'rounded-tl-2xl', i === 1 && 'max-md:rounded-tr-2xl', i === 3 && 'md:rounded-tr-2xl']">
+        <a :href="s.href" target="_blank" rel="noopener" class="flex min-h-14 items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase hover:bg-pop">{{ s.label }} <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" /></a>
       </li>
     </ul>
     <div class="bg-pop">
       <p class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-(--spacing-gutter) py-3 text-xs lg:px-12">
-        <span>© {{ new Date().getFullYear() }} ZoboTribe · Design mockup, demo only. No real orders or payments.</span>
-        <span>Privacy · Refunds · Shipping · Terms (policies TBC)</span>
+        <span>© {{ new Date().getFullYear() }} ZoboTribe · Nisku, Alberta</span>
+        <span>Demo store: no real orders or payments.</span>
       </p>
     </div>
   </footer>

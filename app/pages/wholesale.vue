@@ -63,14 +63,14 @@ async function submit() {
             <p class="text-muted">{{ p.text }}</p>
           </div>
         </div>
-        <p class="text-sm text-muted">Minimums, pricing tiers and lead times: placeholder — to be confirmed by ZoboTribe.</p>
+        <p class="text-sm text-muted">Wholesale pricing on request. Tell us your quantities and dates and we’ll send a quote.</p>
       </div>
 
       <div data-aos="fade-up" data-aos-delay="100" class="rounded-(--radius-card) bg-white p-6 md:p-8">
         <div v-if="sent" class="py-10 text-center" role="status">
           <UIcon name="i-lucide-mail-check" class="size-12 text-ink" aria-hidden="true" />
           <h2 class="mt-4 text-display-md font-semibold">Thanks — request received!</h2>
-          <p class="mt-2 text-muted">Demo only: nothing was sent. In the live site this goes to the owner’s inbox.</p>
+          <p class="mt-2 text-muted">We’ll be in touch with a quote. (Demo: nothing was sent.)</p>
           <UButton class="mt-6" color="neutral" variant="outline" @click="sent = false">Send another</UButton>
         </div>
         <form v-else class="space-y-4" novalidate @submit.prevent="submit">
