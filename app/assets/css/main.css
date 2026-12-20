@@ -1,87 +1,105 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* ───────────── Design tokens ───────────── */
+/*
+ * UI v2 — "Studio bento"
+ * Tokens follow the supplied DESIGN.md (Apple product-page system):
+ * white + Studio Mist surfaces, 28px radii, no blur shadows, SF Pro type,
+ * blue reserved for price pills & links. Brand hibiscus lives in the logo,
+ * imagery and three flat bento tints (no gradients).
+ */
 @theme static {
-  /* Type */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Type — SF Pro on Apple devices, Inter elsewhere (SF Pro isn't licensed for web embedding) */
+  --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
 
-  --text-display-2xl: clamp(2.75rem, 6vw + 1rem, 5.25rem);
-  --text-display-2xl--line-height: 1.02;
-  --text-display-xl: clamp(2.25rem, 4vw + 1rem, 3.75rem);
-  --text-display-xl--line-height: 1.05;
-  --text-display-lg: clamp(1.875rem, 2.5vw + 1rem, 2.75rem);
+  --text-display-2xl: clamp(2.75rem, 5vw + 1rem, 5rem);   /* hero 80/84 */
+  --text-display-2xl--line-height: 1.05;
+  --text-display-2xl--letter-spacing: -0.015em;
+  --text-display-xl: clamp(2.25rem, 3vw + 1rem, 3rem);     /* 48 */
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.01em;
+  --text-display-lg: clamp(1.75rem, 2vw + 1rem, 2.5rem);   /* feature 40 */
   --text-display-lg--line-height: 1.1;
-  --text-display-md: clamp(1.5rem, 1.2vw + 1rem, 1.875rem);
-  --text-display-md--line-height: 1.2;
+  --text-display-md: 1.5rem;                                /* 24 */
+  --text-display-md--line-height: 1.17;
+  --text-kicker: 1.3125rem;                                 /* 21 */
+  --text-kicker--line-height: 1.19;
+  --text-kicker--letter-spacing: 0.011em;
+  --text-body: 1.0625rem;                                   /* 17 */
+  --text-body--line-height: 1.47;
+  --text-body--letter-spacing: -0.022em;
+  --text-compact: 0.75rem;                                  /* 12 */
+  --text-compact--line-height: 1.33;
+  --text-compact--letter-spacing: -0.01em;
 
-  /* Hibiscus — primary (deep red / burgundy) */
-  --color-hibiscus-50: #fdf3f5;
-  --color-hibiscus-100: #fbe4e9;
-  --color-hibiscus-200: #f6cbd5;
-  --color-hibiscus-300: #eea2b4;
-  --color-hibiscus-400: #e26f8b;
-  --color-hibiscus-500: #d04468;
-  --color-hibiscus-600: #b5284f;
-  --color-hibiscus-700: #9a1d43;
-  --color-hibiscus-800: #8b1c3e;
-  --color-hibiscus-900: #6e1833;
-  --color-hibiscus-950: #3f0819;
+  /* Surfaces & ink (DESIGN.md) */
+  --color-gallery: #ffffff;
+  --color-mist: #f5f5f7;
+  --color-frost: #fafafc;
+  --color-hairline: #d6d6d6;
+  --color-control: #e6e6e8;
+  --color-ink: #1d1d1f;
+  --color-slate: #6e6e73;      /* DESIGN #707070, nudged for AA on #f5f5f7 */
+  --color-steel: #86868b;
+  --color-link: #0066cc;
+  --color-action: #0071e3;
+  --color-launch: #b64400;
 
-  /* Gold — accent */
-  --color-gold-50: #fdf9ec;
-  --color-gold-100: #faefc9;
-  --color-gold-200: #f4de8f;
-  --color-gold-300: #eec756;
-  --color-gold-400: #e7b230;
-  --color-gold-500: #d4941a;
-  --color-gold-600: #b77213;
-  --color-gold-700: #925214;
-  --color-gold-800: #784217;
-  --color-gold-900: #653717;
-  --color-gold-950: #3a1b08;
+  /* Brand + flat bento tints (no gradients) */
+  --color-brand: #8b1c3e;
+  --color-tint-rose: #fbe4e9;
+  --color-tint-butter: #fbf0c6;
+  --color-tint-mint: #dff1e4;
 
-  /* Cream — surfaces */
-  --color-cream-50: #fdfaf5;
-  --color-cream-100: #f9f2e6;
-  --color-cream-200: #f2e5cd;
-  --color-cream-300: #e8d2ac;
+  /* Nuxt UI primary = Apple action blue */
+  --color-azure-50: #eef6ff;
+  --color-azure-100: #d9eaff;
+  --color-azure-200: #bcdbff;
+  --color-azure-300: #8ec4ff;
+  --color-azure-400: #59a3ff;
+  --color-azure-500: #0071e3;
+  --color-azure-600: #0066cc;
+  --color-azure-700: #0055ad;
+  --color-azure-800: #00468f;
+  --color-azure-900: #003a75;
+  --color-azure-950: #00244a;
 
-  /* Radius */
-  --radius-card: 1.25rem;
-  --radius-pill: 9999px;
+  /* Shape & spacing */
+  --radius-card: 28px;
+  --radius-nav: 20px;
+  --radius-link: 10px;
+  --spacing-section: 90px;
+  --spacing-gutter: clamp(1rem, 3vw, 1.75rem);
+  --spacing-card: 28px;
+  --spacing-element: 20px;
 
-  /* Spacing */
-  --spacing-section: clamp(4rem, 8vw, 7rem);
-  --spacing-gutter: clamp(1rem, 4vw, 2rem);
-
-  /* Elevation */
-  --shadow-soft: 0 1px 2px rgb(63 8 25 / 0.04), 0 8px 24px -8px rgb(63 8 25 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(63 8 25 / 0.06), 0 20px 40px -12px rgb(63 8 25 / 0.22);
+  /* Only 1px rings — no blur shadows */
+  --shadow-ring: 0 0 0 1px #e6e6e8;
+  --shadow-ring-strong: 0 0 0 1px #86868b;
 }
 
-/* Map tokens to Nuxt UI semantic variables */
 :root {
-  --ui-primary: var(--ui-color-primary-800);
-  --ui-secondary: var(--ui-color-secondary-500);
-  --ui-bg: var(--color-cream-50);
-  --ui-bg-muted: var(--color-cream-100);
+  --ui-primary: var(--color-action);
+  --ui-bg: var(--color-gallery);
+  --ui-bg-muted: var(--color-mist);
   --ui-bg-elevated: #ffffff;
-  --ui-bg-accented: var(--color-cream-200);
-  --ui-border: var(--color-cream-200);
-  --ui-text: var(--ui-color-neutral-800);
-  --ui-text-highlighted: var(--color-hibiscus-950);
-  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-bg-accented: var(--color-control);
+  --ui-border: var(--color-control);
+  --ui-border-accented: var(--color-hairline);
+  --ui-text: var(--color-ink);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-muted: var(--color-slate);
+  --ui-text-dimmed: var(--color-steel);
   --ui-radius: 0.625rem;
-  --ui-header-height: 4rem;
+  --ui-header-height: 3.5rem;
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-default text-default font-sans antialiased; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.015em; }
-  :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+  body { @apply bg-mist text-ink font-sans antialiased; font-size: 17px; letter-spacing: -0.022em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -89,14 +107,12 @@
 }
 
 @layer components {
-  .container-page { @apply mx-auto w-full max-w-7xl px-(--spacing-gutter); }
+  .container-page { @apply mx-auto w-full px-(--spacing-gutter) lg:px-0; }
   .section { @apply py-(--spacing-section); }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-700; }
-  .pattern-adire {
-    background-image:
-      radial-gradient(circle at 1px 1px, rgb(212 148 26 / 0.22) 1px, transparent 0),
-      radial-gradient(circle at 11px 11px, rgb(139 28 62 / 0.08) 1.5px, transparent 0);
-    background-size: 20px 20px;
-  }
+  /* Launch-status label: 12/600, orange, no pill */
+  .eyebrow { @apply text-xs font-semibold tracking-[-0.01em] text-launch; }
+  .bento { @apply relative overflow-hidden rounded-(--radius-card); }
+  .pill-outline { @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-ink ring-1 ring-steel transition hover:bg-control; }
+  .pill-price { @apply inline-flex items-center rounded-full bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-link; }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }

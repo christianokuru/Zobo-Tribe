@@ -44,18 +44,18 @@ async function submit() {
 
 <template>
   <div>
-    <section class="bg-hibiscus-800 text-white">
-      <div class="container-page py-14 md:py-20">
-        <p class="eyebrow !text-gold-300">Wholesale & events</p>
+    <section class="container-page pt-4">
+      <div class="bento bg-ink px-6 py-14 text-white md:px-12 md:py-20">
+        <p class="eyebrow !text-[#ffb27a]">Wholesale & events</p>
         <h1 class="mt-3 max-w-3xl text-display-xl font-semibold">Zobo for your café, menu or celebration</h1>
-        <p class="mt-4 max-w-xl text-lg text-cream-100/85">Tell us what you need and we’ll come back with a quote. Bottles, dispensers and custom quantities.</p>
+        <p class="mt-4 max-w-xl text-lg text-white/75">Tell us what you need and we’ll come back with a quote. Bottles, dispensers and custom quantities.</p>
       </div>
     </section>
 
     <div class="container-page section grid gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div class="space-y-6">
         <div v-for="p in perks" :key="p.title" class="flex gap-4">
-          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white text-hibiscus-800 shadow-(--shadow-soft)">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white text-ink">
             <UIcon :name="p.icon" class="size-6" aria-hidden="true" />
           </span>
           <div>
@@ -66,9 +66,9 @@ async function submit() {
         <p class="text-sm text-muted">Minimums, pricing tiers and lead times: placeholder — to be confirmed by ZoboTribe.</p>
       </div>
 
-      <div class="rounded-(--radius-card) bg-white p-6 shadow-(--shadow-soft) md:p-8">
+      <div class="rounded-(--radius-card) bg-white p-6 md:p-8">
         <div v-if="sent" class="py-10 text-center" role="status">
-          <UIcon name="i-lucide-mail-check" class="size-12 text-hibiscus-800" aria-hidden="true" />
+          <UIcon name="i-lucide-mail-check" class="size-12 text-ink" aria-hidden="true" />
           <h2 class="mt-4 text-display-md font-semibold">Thanks — request received!</h2>
           <p class="mt-2 text-muted">Demo only: nothing was sent. In the live site this goes to the owner’s inbox.</p>
           <UButton class="mt-6" color="neutral" variant="outline" @click="sent = false">Send another</UButton>

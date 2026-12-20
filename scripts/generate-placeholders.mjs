@@ -76,14 +76,14 @@ function bottle(x, y, h, liquid, label, name, uid) {
   <text x="${x}" y="${y - h * 0.28}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="${fs * 0.62}" letter-spacing="${fs * 0.08}" fill="${label}">${name.toUpperCase().replace(/&/g, "&amp;")}</text>`
 }
 
-function frame(w, h, inner, { bg = C.cream, blob = C.cream2, watermark = true } = {}) {
+function frame(w, h, inner, { bg = C.cream, blob = C.cream2, watermark = true, transparent = false } = {}) {
   const wm = watermark
     ? `<rect x="${w / 2 - 170}" y="${h - 58}" width="340" height="34" rx="17" fill="${C.hibDark}" opacity="0.72"/>
        <text x="${w / 2}" y="${h - 35}" text-anchor="middle" font-family="${SANS}" font-size="15" font-weight="600" letter-spacing="2" fill="#fff">PLACEHOLDER · REAL PHOTO TBC</text>`
     : ''
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <rect width="${w}" height="${h}" fill="${bg}"/>
-  <circle cx="${w * 0.5}" cy="${h * 0.47}" r="${Math.min(w, h) * 0.38}" fill="${blob}"/>
+  ${transparent ? '' : `<rect width="${w}" height="${h}" fill="${bg}"/>
+  <circle cx="${w * 0.5}" cy="${h * 0.47}" r="${Math.min(w, h) * 0.38}" fill="${blob}"/>`}
   ${inner}
   ${wm}
 </svg>`
@@ -105,6 +105,8 @@ const flavours = {
 
 const W = 1200
 const H = 1500
+/** UI v2: product imagery as transparent cut-outs that sit on bento card colours. */
+const STUDIO = true
 
 function singleShot(f, variant) {
   const inner =
@@ -118,7 +120,7 @@ function singleShot(f, variant) {
           bottle(W / 2, H * 0.88, H * 0.62, f.liquid, f.label, f.name, 'a') +
           flower(W * 0.2, H * 0.84, W * 0.06, '#e26f8b', 5) +
           flower(W * 0.78, H * 0.86, W * 0.05, '#e26f8b', 50)
-  return frame(W, H, inner, { bg: f.bg, blob: f.blob })
+  return frame(W, H, inner, { bg: f.bg, blob: f.blob, transparent: STUDIO })
 }
 
 function rowOfBottles(count, cols, h, list, yStart, w = W) {
@@ -152,6 +154,7 @@ function bundleShot(count, variant, badge) {
   return frame(W, H, rowOfBottles(count, cols, h, all, yStart) + crate + tag, {
     bg: variant === 2 ? '#f9f2e6' : '#fdfaf5',
     blob: variant === 2 ? '#f6cbd5' : '#f2e5cd',
+    transparent: STUDIO,
   })
 }
 
@@ -170,7 +173,7 @@ function dispenserShot(variant) {
     <text x="${x}" y="${y - h * 0.39}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="24" letter-spacing="4" fill="${C.gold}">EVENT DISPENSER</text>
     <rect x="${W * 0.12}" y="${y + 20}" width="${W * 0.76}" height="16" rx="8" fill="${C.hibDark}" opacity="0.12"/>
     ${flower(W * 0.17, H * 0.2, 70, '#e26f8b', 0)}${flower(W * 0.85, H * 0.32, 52, C.gold, 30, 0.8)}`
-  return frame(W, H, inner, { bg: '#f9f2e6', blob: '#f6cbd5' })
+  return frame(W, H, inner, { bg: '#f9f2e6', blob: '#f6cbd5', transparent: STUDIO })
 }
 
 function heroShot() {
@@ -183,7 +186,7 @@ function heroShot() {
     bottle(S * 0.3, S * 0.9, S * 0.55, flavours.ginger.liquid, flavours.ginger.label, 'Ginger Kick', 'h1') +
     bottle(S * 0.7, S * 0.9, S * 0.55, flavours.pineapple.liquid, flavours.pineapple.label, 'Pineapple', 'h2') +
     bottle(S * 0.5, S * 0.93, S * 0.7, flavours.classic.liquid, flavours.classic.label, 'Classic', 'h3')
-  return frame(S, S, inner, { bg: '#f9f2e6', blob: '#f6cbd5' }).replace(`width="${W}"`, '')
+  return frame(S, S, inner, { bg: '#f9f2e6', blob: '#f6cbd5', transparent: STUDIO })
 }
 
 function galleryTile(i) {
@@ -252,26 +255,26 @@ async function out(path, svg, opts = {}) {
 }
 
 const jobs = [
-  ['images/products/classic-1.jpg', singleShot(flavours.classic, 1)],
-  ['images/products/classic-2.jpg', singleShot(flavours.classic, 2)],
-  ['images/products/classic-3.jpg', singleShot(flavours.classic, 3)],
-  ['images/products/ginger-1.jpg', singleShot(flavours.ginger, 1)],
-  ['images/products/ginger-2.jpg', singleShot(flavours.ginger, 3)],
-  ['images/products/pineapple-1.jpg', singleShot(flavours.pineapple, 1)],
-  ['images/products/pineapple-2.jpg', singleShot(flavours.pineapple, 2)],
-  ['images/products/mint-1.jpg', singleShot(flavours.mint, 1)],
-  ['images/products/mint-2.jpg', singleShot(flavours.mint, 3)],
-  ['images/products/bundle6-1.jpg', bundleShot(6, 1, '6-pack')],
-  ['images/products/bundle6-2.jpg', bundleShot(6, 2, '6-pack')],
-  ['images/products/bundle12-1.jpg', bundleShot(12, 1, '12-pack')],
-  ['images/products/bundle12-2.jpg', bundleShot(12, 2, '12-pack')],
-  ['images/products/sampler-1.jpg', bundleShot(4, 1, 'Sampler')],
-  ['images/products/sampler-2.jpg', bundleShot(4, 2, 'Sampler')],
-  ['images/products/party24-1.jpg', bundleShot(24, 1, '24-pack')],
-  ['images/products/party24-2.jpg', bundleShot(24, 2, '24-pack')],
-  ['images/products/dispenser-1.jpg', dispenserShot(1)],
-  ['images/products/dispenser-2.jpg', dispenserShot(2)],
-  ['images/site/hero.jpg', heroShot()],
+  ['images/products/classic-1.png', singleShot(flavours.classic, 1)],
+  ['images/products/classic-2.png', singleShot(flavours.classic, 2)],
+  ['images/products/classic-3.png', singleShot(flavours.classic, 3)],
+  ['images/products/ginger-1.png', singleShot(flavours.ginger, 1)],
+  ['images/products/ginger-2.png', singleShot(flavours.ginger, 3)],
+  ['images/products/pineapple-1.png', singleShot(flavours.pineapple, 1)],
+  ['images/products/pineapple-2.png', singleShot(flavours.pineapple, 2)],
+  ['images/products/mint-1.png', singleShot(flavours.mint, 1)],
+  ['images/products/mint-2.png', singleShot(flavours.mint, 3)],
+  ['images/products/bundle6-1.png', bundleShot(6, 1, '6-pack')],
+  ['images/products/bundle6-2.png', bundleShot(6, 2, '6-pack')],
+  ['images/products/bundle12-1.png', bundleShot(12, 1, '12-pack')],
+  ['images/products/bundle12-2.png', bundleShot(12, 2, '12-pack')],
+  ['images/products/sampler-1.png', bundleShot(4, 1, 'Sampler')],
+  ['images/products/sampler-2.png', bundleShot(4, 2, 'Sampler')],
+  ['images/products/party24-1.png', bundleShot(24, 1, '24-pack')],
+  ['images/products/party24-2.png', bundleShot(24, 2, '24-pack')],
+  ['images/products/dispenser-1.png', dispenserShot(1)],
+  ['images/products/dispenser-2.png', dispenserShot(2)],
+  ['images/site/hero.png', heroShot()],
   ['images/site/about-story.jpg', aboutShot('story')],
   ['images/site/about-range.jpg', aboutShot('range')],
   ...Array.from({ length: 6 }, (_, i) => [`images/site/gallery-${i + 1}.jpg`, galleryTile(i)]),

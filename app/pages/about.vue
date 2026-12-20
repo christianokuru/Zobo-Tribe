@@ -20,14 +20,14 @@ const values = [
           <p>Use this space for a personal note from the founder, ideally with a photo. Customers buy from people — this section builds that trust.</p>
         </div>
       </div>
-      <NuxtImg format="webp" src="/images/site/about-story.jpg" alt="Placeholder for founder or kitchen photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="aspect-[7/5] w-full rounded-[2rem] object-cover" />
+      <NuxtImg format="webp" src="/images/site/about-story.jpg" alt="Placeholder for founder or kitchen photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="aspect-[7/5] w-full rounded-(--radius-card) object-cover" />
     </section>
 
-    <section class="section bg-white" aria-labelledby="sourcing-title">
-      <div class="container-page grid items-center gap-10 md:grid-cols-2">
-        <NuxtImg format="webp" src="/images/site/about-range.jpg" alt="Placeholder for ingredients or sourcing photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-[2rem] object-cover md:order-1" />
+    <section class="container-page" aria-labelledby="sourcing-title">
+      <div class="bento grid items-center gap-10 bg-white p-6 md:grid-cols-2 md:p-12">
+        <NuxtImg format="webp" src="/images/site/about-range.jpg" alt="Placeholder for ingredients or sourcing photo" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-(--radius-card) object-cover md:order-1" />
         <div class="order-1 md:order-2">
-          <UiSectionHeading eyebrow="Sourcing" title="What goes in the bottle" />
+          <UiSectionHeading id="sourcing-title" eyebrow="Sourcing" title="What goes in the bottle" />
           <div class="mt-4"><UiPlaceholderNote label="Placeholder — confirm sourcing details" /></div>
           <p class="mt-6 text-lg text-muted">
             Describe where the hibiscus petals, ginger and fruit come from, and anything special about the process. Only include claims the business can stand behind (e.g. certifications, suppliers).
@@ -37,10 +37,10 @@ const values = [
     </section>
 
     <section class="container-page section" aria-labelledby="values-title">
-      <UiSectionHeading eyebrow="Values" title="What the tribe stands for" align="center" />
+      <UiSectionHeading id="values-title" eyebrow="Values" title="What the tribe stands for" align="center" />
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="v in values" :key="v.title" class="rounded-(--radius-card) bg-white p-6 shadow-(--shadow-soft)">
-          <UIcon :name="v.icon" class="size-8 text-hibiscus-800" aria-hidden="true" />
+        <li v-for="v in values" :key="v.title" class="rounded-(--radius-card) bg-white p-6">
+          <UIcon :name="v.icon" class="size-8 text-ink" aria-hidden="true" />
           <h3 class="mt-4 text-xl font-semibold text-highlighted">{{ v.title }}</h3>
           <p class="mt-2 text-sm text-muted">{{ v.text }}</p>
         </li>

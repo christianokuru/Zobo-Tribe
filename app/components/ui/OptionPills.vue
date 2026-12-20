@@ -11,8 +11,8 @@ const model = defineModel<string>({ required: true })
       <label
         v-for="o in options"
         :key="o.id"
-        class="cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-        :class="model === o.id ? 'border-hibiscus-800 bg-hibiscus-800 text-white' : 'border-cream-300 bg-white text-default hover:border-hibiscus-400'"
+        class="cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+        :class="model === o.id ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-default hover:border-steel'"
       >
         <input v-model="model" type="radio" :name="name" :value="o.id" class="sr-only">
         <slot :option="o">{{ o.label }}</slot>

@@ -6,7 +6,7 @@ watch(() => props.images, () => { active.value = 0 })
 
 <template>
   <div class="flex min-w-0 flex-col gap-3 md:flex-row-reverse md:items-start">
-    <div class="relative aspect-[4/5] w-full min-w-0 flex-1 overflow-hidden rounded-(--radius-card) bg-cream-100">
+    <div class="relative aspect-[4/5] w-full min-w-0 flex-1 overflow-hidden rounded-(--radius-card) bg-white">
       <NuxtImg
         format="webp"
         :key="images[active]"
@@ -17,7 +17,7 @@ watch(() => props.images, () => { active.value = 0 })
         sizes="100vw md:50vw"
         loading="eager"
         fetchpriority="high"
-        class="size-full object-cover"
+        class="size-full object-contain p-6"
       />
     </div>
     <div v-if="images.length > 1" role="group" aria-label="Product images" class="flex gap-3 md:flex-col">
@@ -25,13 +25,13 @@ watch(() => props.images, () => { active.value = 0 })
         v-for="(img, i) in images"
         :key="img"
         type="button"
-        class="aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 transition md:w-20"
-        :class="i === active ? 'border-hibiscus-800' : 'border-transparent opacity-70 hover:opacity-100'"
+        class="aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition md:w-20"
+        :class="i === active ? 'border-ink' : 'border-transparent opacity-70 hover:opacity-100'"
         :aria-label="`Show image ${i + 1}`"
         :aria-pressed="i === active"
         @click="active = i"
       >
-        <NuxtImg format="webp" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full object-cover" />
+        <NuxtImg format="webp" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full object-contain p-6" />
       </button>
     </div>
   </div>

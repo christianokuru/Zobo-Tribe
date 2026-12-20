@@ -55,7 +55,7 @@ useHead({
         <div class="space-y-6">
           <div>
             <div class="mb-3 flex flex-wrap gap-2">
-              <UBadge v-if="product.badge" color="secondary" class="text-hibiscus-950">{{ product.badge }}</UBadge>
+              <UBadge v-if="product.badge" color="neutral" variant="subtle">{{ product.badge }}</UBadge>
               <UBadge color="neutral" variant="outline">Sample product</UBadge>
             </div>
             <h1 class="text-display-xl font-semibold text-highlighted">{{ product.name }}</h1>
@@ -80,9 +80,9 @@ useHead({
           </div>
 
           <ul class="grid grid-cols-3 gap-2 text-center text-xs text-muted">
-            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-truck" class="mx-auto mb-1 size-5 text-hibiscus-700" aria-hidden="true" />Local delivery</li>
-            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-store" class="mx-auto mb-1 size-5 text-hibiscus-700" aria-hidden="true" />Nisku pickup</li>
-            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-snowflake" class="mx-auto mb-1 size-5 text-hibiscus-700" aria-hidden="true" />Delivered chilled</li>
+            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-truck" class="mx-auto mb-1 size-5 text-ink" aria-hidden="true" />Local delivery</li>
+            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-store" class="mx-auto mb-1 size-5 text-ink" aria-hidden="true" />Nisku pickup</li>
+            <li class="rounded-xl bg-white p-3"><UIcon name="i-lucide-snowflake" class="mx-auto mb-1 size-5 text-ink" aria-hidden="true" />Delivered chilled</li>
           </ul>
 
           <UAccordion
@@ -102,9 +102,9 @@ useHead({
       </div>
     </div>
 
-    <section class="section bg-white" aria-labelledby="related-title">
-      <div class="container-page">
-        <UiSectionHeading title="You might also like" />
+    <section class="container-page pb-(--spacing-section)" aria-labelledby="related-title">
+      <div>
+        <h2 id="related-title" class="text-display-lg">You might also like</h2>
         <ProductGrid class="mt-8" :products="relatedProducts" />
       </div>
     </section>

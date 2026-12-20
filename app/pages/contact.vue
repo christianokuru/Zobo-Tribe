@@ -36,9 +36,9 @@ function submit() {
       </section>
 
       <section aria-labelledby="msg-title" class="space-y-6">
-        <div class="rounded-(--radius-card) bg-white p-6 shadow-(--shadow-soft)">
+        <div class="rounded-(--radius-card) bg-white p-6">
           <h2 id="msg-title" class="text-display-md font-semibold text-highlighted">Send a message</h2>
-          <p v-if="sent" class="mt-4 rounded-xl bg-hibiscus-50 p-4 text-sm" role="status">Thanks! (Demo — no message was sent.)</p>
+          <p v-if="sent" class="mt-4 rounded-xl bg-mist p-4 text-sm" role="status">Thanks! (Demo — no message was sent.)</p>
           <form v-else class="mt-4 space-y-4" novalidate @submit.prevent="submit">
             <UFormField label="Name" name="name" required><UInput v-model="form.name" autocomplete="name" size="lg" /></UFormField>
             <UFormField label="Email" name="email" required><UInput v-model="form.email" type="email" autocomplete="email" size="lg" /></UFormField>
@@ -48,9 +48,9 @@ function submit() {
           </form>
         </div>
         <ul class="space-y-3 text-sm">
-          <li class="flex items-center gap-3"><UIcon name="i-lucide-map-pin" class="size-5 text-hibiscus-800" aria-hidden="true" /> Nisku, Alberta (pickup address: placeholder)</li>
-          <li class="flex items-center gap-3"><UIcon name="i-lucide-mail" class="size-5 text-hibiscus-800" aria-hidden="true" /> hello@example.com (placeholder)</li>
-          <li class="flex items-center gap-3"><UIcon name="i-simple-icons-whatsapp" class="size-5 text-hibiscus-800" aria-hidden="true" /> WhatsApp: placeholder number</li>
+          <li class="flex items-center gap-3"><UIcon name="i-lucide-map-pin" class="size-5 text-ink" aria-hidden="true" /> Nisku, Alberta (pickup address: placeholder)</li>
+          <li class="flex items-center gap-3"><UIcon name="i-lucide-mail" class="size-5 text-ink" aria-hidden="true" /> hello@example.com (placeholder)</li>
+          <li class="flex items-center gap-3"><UIcon name="i-simple-icons-whatsapp" class="size-5 text-ink" aria-hidden="true" /> WhatsApp: placeholder number</li>
         </ul>
       </section>
     </div>

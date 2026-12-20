@@ -6,6 +6,15 @@ There's no backend, no real orders and no payments. Everything runs in the brows
 **Stack:** Nuxt 4 · Nuxt UI 4 · Tailwind CSS 4 · Pinia (persisted cart) · @nuxt/image · @vite-pwa/nuxt (installable PWA) · TypeScript. Prices are in CAD.
 Built mobile first and prerendered to static files, served by **Cloudflare Workers Static Assets**.
 
+## UI iterations
+
+| Version | Look | Live demo | Code |
+|---|---|---|---|
+| v1 "Warm hibiscus" | Cream, burgundy and gold, Fraunces serif, full-width sections | https://zobotribe-mockup.okuruchristian.workers.dev | commit `d544c2f` |
+| v2 "Studio bento" (current) | Apple-style tokens from the supplied DESIGN.md: white and #f5f5f7 surfaces, 28px bento cards, no shadows, SF Pro/Inter type, blue price pills, sidebar layout | https://zobotribe-v2.okuruchristian.workers.dev | this branch |
+
+To compare: `git checkout d544c2f` (v1) or deploy a version under its own Worker name with `wrangler deploy -c wrangler.embedded.jsonc --name zobotribe-vN`.
+
 ## Run
 
 ```bash
@@ -42,16 +51,16 @@ Security and cache headers live in `public/_headers`. `public/robots.txt` blocks
 
 ```
 app/
-  assets/css/main.css    Design tokens (@theme): colours, type scale, radius, spacing, shadows
-  app.config.ts          Maps tokens to Nuxt UI (primary=hibiscus, secondary=gold, neutral=stone)
+  assets/css/main.css    Design tokens (@theme): colours, type scale, radius, spacing, rings
+  app.config.ts          Maps tokens to Nuxt UI (primary=azure #0071e3)
   components/
-    layout/              Header, footer, announcement bar, mobile bottom bar, PWA install prompt
-    ui/                  BrandLogo, SectionHeading, PriceTag, OptionPills, PlaceholderNote
-    product/             ProductCard, ProductGrid, ProductGallery, PurchaseOptions
+    layout/              Sidebar (+ SidebarNav), header, footer, mobile bottom bar, PWA install prompt
+    ui/                  BentoTile, BrandLogo, SectionHeading, PriceTag, OptionPills, PlaceholderNote
+    product/             ProductCard, ProductGrid, ProductGallery, PurchaseOptions, CategoryPills, FavouriteButton
     cart/                CartDrawer, CartLineItem, CartSummary, BundleProgress, FulfilmentPicker, PostalCodeCheck
     home/                Home page sections
   composables/           useProducts, useAddToCart, useDeliveryZones, useDeliverySlots, usePageSeo, useHydrated
-  stores/                cart (persisted to localStorage), order (last demo order, sessionStorage)
+  stores/                cart and favourites (persisted to localStorage), order (last demo order, sessionStorage)
   data/products.ts       ALL demo products (placeholder names, prices, images)
   utils/pricing.ts       Pure pricing rules (subscribe %, mix-6 deal, delivery, GST), reusable server-side later
   pages/                 index, shop, products/[slug], cart, checkout/, about, wholesale, contact

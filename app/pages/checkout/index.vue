@@ -110,11 +110,11 @@ async function placeOrder() {
               <label
                 v-for="o in [{ v: 'delivery', l: 'Local delivery', i: 'i-lucide-truck' }, { v: 'pickup', l: 'Pickup in Nisku', i: 'i-lucide-store' }]"
                 :key="o.v"
-                class="flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-                :class="cart.fulfilment === o.v ? 'border-hibiscus-800 ring-1 ring-hibiscus-800' : 'border-cream-300'"
+                class="flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                :class="cart.fulfilment === o.v ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
               >
                 <input v-model="cart.fulfilment" type="radio" name="fulfilment" :value="o.v" class="sr-only">
-                <UIcon :name="o.i" class="size-5 text-hibiscus-800" aria-hidden="true" /> {{ o.l }}
+                <UIcon :name="o.i" class="size-5 text-ink" aria-hidden="true" /> {{ o.l }}
               </label>
             </fieldset>
 
@@ -142,7 +142,7 @@ async function placeOrder() {
                 <UTextarea v-model="form.notes" :rows="2" placeholder="Buzzer code, leave at side door…" />
               </UFormField>
             </div>
-            <p v-else class="rounded-xl bg-cream-100 p-4 text-sm">
+            <p v-else class="rounded-xl bg-mist p-4 text-sm">
               <strong>Pickup:</strong> Nisku, AB — exact address & hours shared after ordering (placeholder).
             </p>
           </section>
@@ -155,8 +155,8 @@ async function placeOrder() {
                 <label
                   v-for="d in dates"
                   :key="d.iso"
-                  class="flex w-20 shrink-0 cursor-pointer flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-                  :class="form.date === d.iso ? 'border-hibiscus-800 bg-hibiscus-800 text-white' : 'border-cream-300 bg-white'"
+                  class="flex w-20 shrink-0 cursor-pointer flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  :class="form.date === d.iso ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
                 >
                   <input v-model="form.date" type="radio" name="date" :value="d.iso" class="sr-only">
                   <span class="text-xs uppercase opacity-80">{{ d.day }}</span>
@@ -170,8 +170,8 @@ async function placeOrder() {
                 <label
                   v-for="w in windows"
                   :key="w"
-                  class="cursor-pointer rounded-full border px-4 py-2 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-                  :class="form.window === w ? 'border-hibiscus-800 bg-hibiscus-800 text-white' : 'border-cream-300 bg-white'"
+                  class="cursor-pointer rounded-full border px-4 py-2 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  :class="form.window === w ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
                 >
                   <input v-model="form.window" type="radio" name="window" :value="w" class="sr-only">{{ w }}
                 </label>
@@ -180,7 +180,7 @@ async function placeOrder() {
             <p v-if="errors.slot" class="text-sm text-error" role="alert">{{ errors.slot }}</p>
           </section>
 
-          <section class="space-y-3 rounded-(--radius-card) border-2 border-dashed border-cream-300 p-6" aria-labelledby="pay-h">
+          <section class="space-y-3 rounded-(--radius-card) border-2 border-dashed border-hairline p-6" aria-labelledby="pay-h">
             <h2 id="pay-h" class="text-display-md font-semibold">4. Payment</h2>
             <p class="text-sm text-muted">
               In the live store this is a secure Stripe payment step (cards, Apple Pay, Google Pay).
@@ -193,7 +193,7 @@ async function placeOrder() {
           <h2 class="text-display-md font-semibold">Order summary</h2>
           <ul class="divide-y divide-default">
             <li v-for="l in cart.lines" :key="l.key" class="flex gap-3 py-3 text-sm">
-              <NuxtImg format="webp" :src="l.image" alt="" width="160" height="200" class="aspect-[4/5] w-12 rounded-lg object-cover" loading="lazy" />
+              <NuxtImg format="webp" :src="l.image" alt="" width="160" height="200" class="aspect-[4/5] w-12 rounded-lg bg-mist object-contain" loading="lazy" />
               <div class="flex-1">
                 <p class="font-semibold">{{ l.qty }} × {{ l.name }}</p>
                 <p class="text-muted">{{ l.sizeLabel }} · {{ l.flavourLabel }}<template v-if="l.purchase === 'subscribe'"> · every {{ l.frequency }} wk</template></p>

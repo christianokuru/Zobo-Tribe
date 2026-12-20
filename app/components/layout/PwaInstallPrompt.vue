@@ -17,7 +17,7 @@ function useLocalStorageFlag(key: string) {
       v-if="show"
       role="dialog"
       aria-label="Install the ZoboTribe app"
-      class="fixed inset-x-3 bottom-20 z-50 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-(--shadow-lift) md:bottom-6 md:left-auto md:right-6 md:w-96"
+      class="fixed inset-x-3 bottom-20 z-50 flex items-center gap-3 rounded-2xl bg-white p-4 md:bottom-6 md:left-auto md:right-6 md:w-96"
     >
       <img src="/icons/pwa-192.png" alt="" class="size-11 rounded-xl" width="44" height="44">
       <div class="flex-1 text-sm">

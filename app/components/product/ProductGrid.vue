@@ -5,7 +5,7 @@ defineProps<{ products: Product[], priorityCount?: number }>()
 </script>
 
 <template>
-  <ul class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-4">
     <li v-for="(p, i) in products" :key="p.id">
       <ProductCard :product="p" :priority="i < (priorityCount ?? 0)" />
     </li>

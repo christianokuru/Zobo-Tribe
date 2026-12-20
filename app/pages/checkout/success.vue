@@ -8,14 +8,14 @@ const { formatSlot } = useDeliverySlots()
 <template>
   <div class="container-page section">
     <ClientOnly>
-      <div class="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center shadow-(--shadow-soft) md:p-12">
-        <span class="mx-auto grid size-16 place-items-center rounded-full bg-hibiscus-50 text-hibiscus-800">
+      <div class="mx-auto max-w-xl rounded-(--radius-card) bg-white p-8 text-center md:p-12">
+        <span class="mx-auto grid size-16 place-items-center rounded-full bg-mist text-ink">
           <UIcon name="i-lucide-party-popper" class="size-8" aria-hidden="true" />
         </span>
         <template v-if="orders.lastOrder">
           <h1 class="mt-6 text-display-lg font-semibold text-highlighted">Thank you, {{ orders.lastOrder.name }}!</h1>
           <p class="mt-3 text-muted">Your demo order <strong class="text-highlighted">{{ orders.lastOrder.number }}</strong> has been “placed”.</p>
-          <dl class="mt-8 space-y-3 rounded-2xl bg-cream-50 p-5 text-left text-sm">
+          <dl class="mt-8 space-y-3 rounded-2xl bg-mist p-5 text-left text-sm">
             <div class="flex justify-between gap-4"><dt class="text-muted">Items</dt><dd>{{ orders.lastOrder.itemCount }}</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">{{ orders.lastOrder.fulfilment === 'delivery' ? 'Delivery' : 'Pickup' }}</dt><dd class="text-right">{{ orders.lastOrder.slot ? formatSlot(orders.lastOrder.slot) : '—' }}</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">Confirmation to</dt><dd>{{ orders.lastOrder.email }}</dd></div>

@@ -14,11 +14,11 @@ const options = [
         <label
           v-for="o in options"
           :key="o.value"
-          class="flex cursor-pointer flex-col gap-1 rounded-2xl border bg-white p-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-          :class="cart.fulfilment === o.value ? 'border-hibiscus-800 ring-1 ring-hibiscus-800' : 'border-cream-300'"
+          class="flex cursor-pointer flex-col gap-1 rounded-2xl border bg-white p-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+          :class="cart.fulfilment === o.value ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
         >
           <input v-model="cart.fulfilment" type="radio" name="fulfilment" :value="o.value" class="sr-only">
-          <UIcon :name="o.icon" class="size-5 text-hibiscus-800" aria-hidden="true" />
+          <UIcon :name="o.icon" class="size-5 text-ink" aria-hidden="true" />
           <span class="font-semibold">{{ o.label }}</span>
           <span class="text-xs text-muted">{{ o.hint }}</span>
         </label>

@@ -1,76 +1,70 @@
 <script setup lang="ts">
-
 const cart = useCartStore()
 const hydrated = useHydrated()
-const menuOpen = ref(false)
 const route = useRoute()
+const menuOpen = ref(false)
 watch(() => route.fullPath, () => { menuOpen.value = false })
+
+const segment = computed(() => (route.path.startsWith('/wholesale') ? 'wholesale' : 'retail'))
+const thumbs = computed(() => (hydrated.value ? cart.lines.slice(0, 3) : []))
+const extra = computed(() => Math.max(0, (hydrated.value ? cart.lines.length : 0) - 3))
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-default bg-default/85 backdrop-blur-md">
-    <div class="container-page flex h-(--ui-header-height) items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <UButton
-          class="lg:hidden"
-          icon="i-lucide-menu"
-          color="neutral"
-          variant="ghost"
-          size="md"
-          aria-label="Open menu"
-          @click="menuOpen = true"
-        />
+  <header class="sticky top-0 z-40 bg-mist/80 backdrop-blur-xl lg:top-4 lg:mb-4 lg:rounded-(--radius-nav) lg:bg-white/90">
+    <div class="flex h-(--ui-header-height) items-center justify-between gap-3 px-(--spacing-gutter) lg:h-16 lg:px-5">
+      <!-- mobile -->
+      <div class="flex items-center gap-1 lg:hidden">
+        <UButton icon="i-lucide-menu" color="neutral" variant="ghost" size="md" aria-label="Open menu" @click="menuOpen = true" />
         <UiBrandLogo />
       </div>
 
-      <nav aria-label="Main" class="hidden lg:block">
-        <ul class="flex items-center gap-1">
-          <li v-for="item in mainNav" :key="item.to">
-            <NuxtLink
-              :to="item.to"
-              class="rounded-full px-4 py-2 text-sm font-medium text-default transition hover:bg-hibiscus-50 hover:text-hibiscus-800"
-              active-class="text-hibiscus-800"
-            >
-              {{ item.label }}
-            </NuxtLink>
-          </li>
-        </ul>
+      <!-- desktop: delivery promise -->
+      <div class="hidden items-center gap-3 lg:flex">
+        <span class="font-display text-[34px] leading-none font-semibold">$60</span>
+        <span class="text-xs leading-tight text-slate">Free delivery<br>over this amount</span>
+      </div>
+
+      <!-- segmented control (like Dashboard | Website) -->
+      <nav aria-label="Store type" class="hidden rounded-full bg-mist p-1 md:flex">
+        <NuxtLink
+          to="/"
+          class="rounded-full px-5 py-2 text-sm transition"
+          :class="segment === 'retail' ? 'bg-white font-medium text-ink ring-1 ring-control' : 'text-slate hover:text-ink'"
+        >Retail</NuxtLink>
+        <NuxtLink
+          to="/wholesale"
+          class="rounded-full px-5 py-2 text-sm transition"
+          :class="segment === 'wholesale' ? 'bg-white font-medium text-ink ring-1 ring-control' : 'text-slate hover:text-ink'"
+        >Wholesale & events</NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <UButton to="/shop" class="hidden sm:inline-flex" size="md">Shop now</UButton>
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="md"
-          icon="i-lucide-shopping-bag"
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          class="flex items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-sm font-medium ring-1 ring-control transition hover:ring-steel lg:bg-mist lg:ring-0"
           :aria-label="`Open cart, ${hydrated ? cart.count : 0} items`"
-          class="relative"
           @click="cart.drawerOpen = true"
         >
+          <UIcon name="i-lucide-shopping-bag" class="size-4" aria-hidden="true" />
+          <span class="hidden sm:inline">Cart</span>
+          <span v-if="thumbs.length" class="flex -space-x-2" aria-hidden="true">
+            <span v-for="l in thumbs" :key="l.key" class="grid size-7 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white">
+              <NuxtImg :src="l.image" alt="" width="160" height="200" format="webp" class="h-7 w-auto object-contain" />
+            </span>
+          </span>
           <span
-            v-if="hydrated && cart.count"
-            class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-hibiscus-950"
+            class="grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-semibold"
+            :class="hydrated && cart.count ? 'bg-action text-white' : 'bg-control text-slate'"
             aria-hidden="true"
-          >{{ cart.count }}</span>
-        </UButton>
+          >{{ extra ? `+${extra}` : (hydrated ? cart.count : 0) }}</span>
+        </button>
       </div>
     </div>
 
-    <USlideover v-model:open="menuOpen" side="left" title="Menu" description="Site navigation">
+    <USlideover v-model:open="menuOpen" side="left" title="ZoboTribe" description="Site navigation">
       <template #body>
-        <nav aria-label="Mobile">
-          <ul class="space-y-1">
-            <li v-for="item in [{ label: 'Home', to: '/' }, ...mainNav]" :key="item.to">
-              <NuxtLink :to="item.to" class="block rounded-xl px-4 py-3 text-lg font-medium hover:bg-hibiscus-50">
-                {{ item.label }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </nav>
-      </template>
-      <template #footer>
-        <UButton to="/shop" block>Shop now</UButton>
+        <LayoutSidebarNav />
       </template>
     </USlideover>
   </header>

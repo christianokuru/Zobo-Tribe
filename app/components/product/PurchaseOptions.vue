@@ -18,23 +18,23 @@ const frequencies = [
     <legend class="mb-2 text-sm font-semibold text-highlighted">How would you like it?</legend>
 
     <label
-      class="flex cursor-pointer items-center gap-3 rounded-2xl border bg-white p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-      :class="purchase === 'once' ? 'border-hibiscus-800 ring-1 ring-hibiscus-800' : 'border-cream-300'"
+      class="flex cursor-pointer items-center gap-3 rounded-2xl border bg-white p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+      :class="purchase === 'once' ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
     >
-      <input v-model="purchase" type="radio" name="purchase" value="once" class="size-4 accent-hibiscus-800">
+      <input v-model="purchase" type="radio" name="purchase" value="once" class="size-4 accent-ink">
       <span class="flex-1 font-medium">One-time purchase</span>
       <span class="font-semibold">{{ formatCAD(unitPrice) }}</span>
     </label>
 
     <div
-      class="rounded-2xl border bg-white p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500"
-      :class="purchase === 'subscribe' ? 'border-hibiscus-800 ring-1 ring-hibiscus-800' : 'border-cream-300'"
+      class="rounded-2xl border bg-white p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+      :class="purchase === 'subscribe' ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
     >
       <label class="flex cursor-pointer items-center gap-3">
-        <input v-model="purchase" type="radio" name="purchase" value="subscribe" class="size-4 accent-hibiscus-800">
+        <input v-model="purchase" type="radio" name="purchase" value="subscribe" class="size-4 accent-ink">
         <span class="flex-1">
           <span class="font-medium">Subscribe & save</span>
-          <UBadge color="secondary" size="sm" class="ml-2 text-hibiscus-950">-{{ pct }}%</UBadge>
+          <UBadge color="secondary" size="sm" class="ml-2 text-ink">-{{ pct }}%</UBadge>
           <span class="block text-sm text-muted">Skip, pause or cancel anytime (demo).</span>
         </span>
         <span class="text-right">

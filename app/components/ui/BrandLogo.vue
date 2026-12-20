@@ -1,12 +1,8 @@
-<script setup lang="ts">
-defineProps<{ light?: boolean }>()
-</script>
-
 <template>
   <NuxtLink to="/" class="inline-flex items-center gap-2 rounded-full" aria-label="ZoboTribe home">
-    <img src="/favicon.svg" alt="" width="32" height="32" class="size-8">
-    <span class="font-display text-xl font-bold tracking-tight" :class="light ? 'text-white' : 'text-hibiscus-800'">
-      Zobo<span :class="light ? 'text-gold-300' : 'text-gold-600'">Tribe</span>
+    <img src="/favicon.svg" alt="" width="28" height="28" class="size-7">
+    <span class="font-display text-[19px] font-semibold tracking-[0.01em] text-ink">
+      Zobo<span class="relative">Tribe<span class="absolute -bottom-1 left-0 h-0.5 w-5 rounded-full bg-action" aria-hidden="true" /></span>
     </span>
   </NuxtLink>
 </template>
