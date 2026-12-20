@@ -54,7 +54,7 @@ async function submit() {
 
     <div class="container-page section grid gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div class="space-y-6">
-        <div v-for="p in perks" :key="p.title" class="flex gap-4">
+        <div v-for="(p, i) in perks" :key="p.title" data-aos="fade-up" :data-aos-delay="i * 50" class="flex gap-4">
           <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white text-ink">
             <UIcon :name="p.icon" class="size-6" aria-hidden="true" />
           </span>
@@ -66,7 +66,7 @@ async function submit() {
         <p class="text-sm text-muted">Minimums, pricing tiers and lead times: placeholder — to be confirmed by ZoboTribe.</p>
       </div>
 
-      <div class="rounded-(--radius-card) bg-white p-6 md:p-8">
+      <div data-aos="fade-up" data-aos-delay="100" class="rounded-(--radius-card) bg-white p-6 md:p-8">
         <div v-if="sent" class="py-10 text-center" role="status">
           <UIcon name="i-lucide-mail-check" class="size-12 text-ink" aria-hidden="true" />
           <h2 class="mt-4 text-display-md font-semibold">Thanks — request received!</h2>

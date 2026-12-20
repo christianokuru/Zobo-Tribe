@@ -21,6 +21,7 @@ export default defineNuxtConfig({
   ui: { colorMode: false },
 
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'en-CA' },
       titleTemplate: `%s · ${SITE_NAME}`,

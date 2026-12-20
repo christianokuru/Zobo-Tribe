@@ -102,13 +102,12 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-tap-highlight-color: transparent; }
   body { @apply bg-mist text-ink font-sans antialiased; font-size: 15px; }
   @media (min-width: 640px) { body { font-size: 16px; } }
   h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
@@ -131,3 +130,35 @@
   .spin-slow { animation: spin 18s linear infinite; }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* ── Motion ─────────────────────────────────────────────────────────────
+ * Lenis base rules + a 1KB subset of AOS (only what we use, vs 26KB aos.css).
+ * Hidden states apply only after JS adds html.aos-ready, so no-JS/SSR is fully visible.
+ * Only opacity/transform are animated (GPU-composited, no layout).
+ */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+html.aos-ready [data-aos] {
+  transition-property: opacity, transform;
+  transition-duration: 650ms;
+  transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+html.aos-ready [data-aos^="fade"], html.aos-ready [data-aos^="zoom"] { opacity: 0; }
+html.aos-ready [data-aos="fade-up"] { transform: translate3d(0, 28px, 0); }
+html.aos-ready [data-aos="fade-left"] { transform: translate3d(28px, 0, 0); }
+html.aos-ready [data-aos="fade-right"] { transform: translate3d(-28px, 0, 0); }
+html.aos-ready [data-aos="zoom-in"] { transform: scale(0.94); }
+html.aos-ready [data-aos].aos-animate { opacity: 1; transform: none; }
+html.aos-ready [data-aos][data-aos-delay="50"].aos-animate { transition-delay: 50ms; }
+html.aos-ready [data-aos][data-aos-delay="100"].aos-animate { transition-delay: 100ms; }
+html.aos-ready [data-aos][data-aos-delay="150"].aos-animate { transition-delay: 150ms; }
+html.aos-ready [data-aos][data-aos-delay="200"].aos-animate { transition-delay: 200ms; }
+html.aos-ready [data-aos][data-aos-delay="250"].aos-animate { transition-delay: 250ms; }
+html.aos-ready [data-aos][data-aos-delay="300"].aos-animate { transition-delay: 300ms; }
+
+/* Route transitions: short cross-fade (out-in keeps it to ~240ms total) */
+.page-enter-active, .page-leave-active { transition: opacity 120ms ease, transform 120ms ease; }
+.page-enter-from { opacity: 0; transform: translate3d(0, 6px, 0); }
+.page-leave-to { opacity: 0; }

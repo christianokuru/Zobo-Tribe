@@ -1,6 +1,6 @@
 <template>
   <section class="bg-wine px-(--spacing-gutter) py-12 lg:py-16" aria-labelledby="promo-title">
-    <div class="relative mx-auto grid max-w-5xl items-center overflow-hidden rounded-[28px] bg-pop md:grid-cols-[1.3fr_1fr]">
+    <div data-aos="zoom-in" class="relative mx-auto grid max-w-5xl items-center overflow-hidden rounded-[28px] bg-pop md:grid-cols-[1.3fr_1fr]">
       <div class="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full border-[18px] border-white/25" aria-hidden="true" />
       <div class="pointer-events-none absolute -top-20 -right-10 size-80 rounded-full border-[18px] border-white/25" aria-hidden="true" />
       <div class="relative p-7 sm:p-10">

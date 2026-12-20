@@ -119,7 +119,7 @@ useHead({
             <li class="flex flex-col items-center gap-1.5 px-2 py-3"><UIcon name="i-lucide-snowflake" class="size-5" aria-hidden="true" />Delivered chilled</li>
           </ul>
 
-          <div>
+          <div data-aos="fade-up">
             <h2 class="text-base sm:text-lg">About this zobo</h2>
             <p class="mt-2 text-sm leading-relaxed">{{ product.description }}</p>
           </div>
@@ -144,7 +144,7 @@ useHead({
       <h2 id="related-title" class="text-xl sm:text-2xl lg:text-display-lg">You might also like</h2>
       <!-- Phones: swipe row; md+: grid -->
       <ul class="-mx-(--spacing-gutter) mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-(--spacing-gutter) px-(--spacing-gutter) pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 xl:grid-cols-4">
-        <li v-for="p in relatedProducts" :key="p.id" class="w-[46%] shrink-0 snap-start md:w-auto">
+        <li v-for="(p, i) in relatedProducts" :key="p.id" data-aos="fade-up" :data-aos-delay="i * 50" class="w-[46%] shrink-0 snap-start md:w-auto">
           <ProductCard :product="p" />
         </li>
       </ul>

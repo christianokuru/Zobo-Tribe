@@ -24,7 +24,7 @@ const values = [
     </section>
 
     <section class="container-page" aria-labelledby="sourcing-title">
-      <div class="bento grid items-center gap-10 bg-white p-6 md:grid-cols-2 md:p-12">
+      <div data-aos="fade-up" class="bento grid items-center gap-10 bg-white p-6 md:grid-cols-2 md:p-12">
         <NuxtImg format="webp" src="/images/concept/flatlay.webp" alt="Dried hibiscus, ginger, cloves, pineapple, mint and lime beside a ZoboTribe bottle" width="700" height="500" sizes="100vw md:50vw" loading="lazy" class="order-2 aspect-[7/5] w-full rounded-(--radius-card) object-cover md:order-1" />
         <div class="order-1 md:order-2">
           <UiSectionHeading id="sourcing-title" eyebrow="Sourcing" title="What goes in the bottle" />
@@ -37,9 +37,9 @@ const values = [
     </section>
 
     <section class="container-page section" aria-labelledby="values-title">
-      <UiSectionHeading id="values-title" eyebrow="Values" title="What the tribe stands for" align="center" />
+      <UiSectionHeading id="values-title" data-aos="fade-up" eyebrow="Values" title="What the tribe stands for" align="center" />
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="v in values" :key="v.title" class="rounded-(--radius-card) bg-white p-6">
+        <li v-for="(v, i) in values" :key="v.title" data-aos="fade-up" :data-aos-delay="(i % 4) * 50" class="rounded-(--radius-card) bg-white p-6">
           <UIcon :name="v.icon" class="size-8 text-ink" aria-hidden="true" />
           <h3 class="mt-4 text-base font-semibold text-highlighted sm:text-xl">{{ v.title }}</h3>
           <p class="mt-2 text-sm text-muted">{{ v.text }}</p>

@@ -41,12 +41,12 @@ function submit() {
     <UiSectionHeading as="h1" eyebrow="Contact & FAQ" title="We’re here to help" subtitle="Quick answers below, or send us a message." />
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-      <section aria-labelledby="faq-title">
+      <section data-aos="fade-up" aria-labelledby="faq-title">
         <h2 id="faq-title" class="text-display-md font-semibold text-highlighted">Frequently asked</h2>
         <UAccordion class="mt-4 rounded-(--radius-card) bg-white px-5" :items="faqs" :ui="{ trigger: 'text-base py-4', body: 'text-muted' }" />
       </section>
 
-      <section aria-labelledby="msg-title" class="space-y-6">
+      <section data-aos="fade-up" data-aos-delay="100" aria-labelledby="msg-title" class="space-y-6">
         <div class="rounded-(--radius-card) bg-white p-6">
           <h2 id="msg-title" class="text-display-md font-semibold text-highlighted">Send a message</h2>
           <p v-if="sent" class="mt-4 rounded-xl bg-mist p-4 text-sm" role="status">Thanks! (Demo — no message was sent.)</p>

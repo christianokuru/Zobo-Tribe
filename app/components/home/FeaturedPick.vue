@@ -13,11 +13,11 @@ const addToCart = useAddToCart()
     <div class="mx-auto max-w-6xl px-(--spacing-gutter) py-14 lg:px-12 lg:py-20">
       <div class="relative">
         <p class="text-outline pointer-events-none absolute -top-2 right-0 font-display text-[clamp(3rem,13vw,9rem)] leading-none font-bold select-none max-md:hidden" aria-hidden="true">ZOBO</p>
-        <h2 id="pick-title" class="relative max-w-md text-[clamp(1.25rem,3vw,2rem)] md:pt-6">One sip and you’ll get why we’re a tribe.</h2>
+        <h2 id="pick-title" data-aos="fade-up" class="relative max-w-md text-[clamp(1.25rem,3vw,2rem)] md:pt-6">One sip and you’ll get why we’re a tribe.</h2>
       </div>
 
       <div class="mt-10 grid items-center gap-8 md:grid-cols-2">
-        <div class="relative">
+        <div data-aos="fade-right" class="relative">
           <p class="text-outline pointer-events-none absolute -top-6 left-0 font-display text-[clamp(3rem,13vw,9rem)] leading-none font-bold select-none" aria-hidden="true">TRIBE</p>
           <!-- All three are rendered (and so prerendered by @nuxt/image); only the active one is visible -->
           <div class="relative h-72 sm:h-96">
@@ -31,7 +31,7 @@ const addToCart = useAddToCart()
           </div>
         </div>
 
-        <div>
+        <div data-aos="fade-left" data-aos-delay="100">
           <p class="max-w-sm text-sm text-ink/80">{{ pick.tagline }}</p>
           <h3 class="mt-6 font-sans text-base font-semibold normal-case">{{ pick.name.replace('Sample ', '') }} <span class="font-normal text-ink/70">· {{ size.label }}</span></h3>
           <p class="mt-1 flex items-baseline gap-3">
@@ -58,7 +58,7 @@ const addToCart = useAddToCart()
         </div>
       </div>
 
-      <div class="mt-14 grid gap-6 border-t border-ink/30 pt-8 text-sm md:grid-cols-[1fr_1fr_2fr]">
+      <div data-aos="fade-up" class="mt-14 grid gap-6 border-t border-ink/30 pt-8 text-sm md:grid-cols-[1fr_1fr_2fr]">
         <p class="font-medium">Mix any {{ PRICING.mixBundleThreshold }},<br>save {{ PRICING.mixBundleDiscount * 100 }}%.</p>
         <p class="font-medium">Subscribe &<br>save {{ PRICING.subscribeDiscount * 100 }}%.</p>
         <p class="font-display text-lg leading-snug font-semibold normal-case md:text-xl">Steeped slow, sweetened light and delivered cold. Zobo the way it’s meant to taste.</p>
