@@ -154,7 +154,7 @@ export const products: Product[] = [
     id: 'p-party-24',
     slug: 'party-pack-24',
     name: 'Party Pack (24)',
-    tagline: 'Birthdays, owambe, game nights',
+    tagline: 'Birthdays, celebrations, game nights',
     description:
       'Twenty-four chilled 500 ml bottles for gatherings. Mix flavours as you like.',
     category: 'party',

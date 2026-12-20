@@ -16,7 +16,7 @@ const values = [
         <UiSectionHeading as="h1" eyebrow="Our story" title="A taste of home, brewed in Alberta" />
         <div class="mt-6 space-y-4 text-base text-muted sm:text-lg">
           <p>ZoboTribe is a small-batch zobo brand. We brew deep-red hibiscus with ginger and spice, bottle it fresh and keep it cold.</p>
-          <p>It’s the drink of Nigerian parties, Sunday lunches and hot afternoons, made here in Alberta to share with everyone.</p>
+          <p>It’s the drink for parties, Sunday lunches and hot afternoons, made here in Alberta to share with everyone.</p>
         </div>
         <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-dashed border-hairline px-3 py-1 text-xs text-slate"><UIcon name="i-lucide-pen-line" class="size-3.5" aria-hidden="true" />Your story here</p>
       </div>

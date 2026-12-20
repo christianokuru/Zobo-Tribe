@@ -15,7 +15,7 @@ const types = [
 const perks = [
   { icon: 'i-lucide-store', title: 'Cafés & restaurants', text: 'Recurring wholesale orders with simple invoicing.' },
   { icon: 'i-lucide-heart', title: 'Weddings', text: 'Dispensers or bottles, timed for your big day.' },
-  { icon: 'i-lucide-party-popper', title: 'Parties & events', text: 'Birthdays, owambes, church and office events.' },
+  { icon: 'i-lucide-party-popper', title: 'Parties & events', text: 'Birthdays, celebrations, church and office events.' },
 ]
 
 const initial = () => ({ type: 'cafe', name: '', business: '', email: '', phone: '', quantity: 24, date: '', message: '', website: '' })
