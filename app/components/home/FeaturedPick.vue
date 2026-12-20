@@ -19,9 +19,16 @@ const addToCart = useAddToCart()
       <div class="mt-10 grid items-center gap-8 md:grid-cols-2">
         <div class="relative">
           <p class="text-outline pointer-events-none absolute -top-6 left-0 font-display text-[clamp(4rem,13vw,9rem)] leading-none font-bold select-none" aria-hidden="true">TRIBE</p>
-          <Transition mode="out-in" enter-from-class="opacity-0 translate-y-3" leave-to-class="opacity-0" enter-active-class="transition duration-300" leave-active-class="transition duration-150">
-            <NuxtImg :key="pick.id" :src="pick.images[0]" :alt="pick.name.replace('Sample ', '')" fit="inside" format="webp" width="640" height="560" sizes="90vw md:45vw" loading="lazy" class="relative mx-auto h-72 w-auto object-contain drop-shadow-[0_20px_24px_rgba(61,11,30,0.25)] sm:h-96" />
-          </Transition>
+          <!-- All three are rendered (and so prerendered by @nuxt/image); only the active one is visible -->
+          <div class="relative grid h-72 sm:h-96">
+            <NuxtImg
+              v-for="(p, i) in picks" :key="p.id" :src="p.images[0]" :alt="i === active ? p.name.replace('Sample ', '') : ''"
+              fit="inside" format="webp" width="640" height="560" sizes="90vw md:45vw" loading="lazy"
+              class="col-start-1 row-start-1 mx-auto size-full object-contain drop-shadow-[0_20px_24px_rgba(61,11,30,0.25)] transition duration-300"
+              :class="i === active ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'"
+              :aria-hidden="i !== active"
+            />
+          </div>
         </div>
 
         <div>
