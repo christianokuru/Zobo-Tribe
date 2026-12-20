@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Bottom bar (md:hidden) is absent on checkout and product pages (own sticky CTA).
+// Phones: leave room for the fixed bottom bar (nav, or the product page's buy bar). None on checkout.
 const route = useRoute()
-const spaceForBar = computed(() => !route.path.startsWith('/checkout') && !route.path.startsWith('/products/'))
+const spaceForBar = computed(() => !route.path.startsWith('/checkout'))
 
 const cols = [
   { title: 'Shop', links: mainNav.filter(i => i.to.startsWith('/shop')).map(i => ({ label: i.label, to: i.to })) },
