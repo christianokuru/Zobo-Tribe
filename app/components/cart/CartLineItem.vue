@@ -26,7 +26,7 @@ const total = computed(() => lineTotal(props.line))
       </p>
       <div class="mt-auto flex items-center justify-between gap-2 pt-2">
         <UInputNumber v-model="qty" :min="0" :max="50" class="w-32" :ui="{ base: 'text-base', increment: 'min-w-10 justify-center', decrement: 'min-w-10 justify-center' }" :aria-label="`Quantity of ${line.name}`" />
-        <UButton color="neutral" variant="ghost" square icon="i-lucide-trash-2" class="size-11 justify-center" :aria-label="`Remove ${line.name}`" @click="cart.remove(line.key)" />
+        <UButton color="neutral" variant="ghost" square icon="i-lucide-trash-2" class="size-10 justify-center" :aria-label="`Remove ${line.name}`" @click="cart.remove(line.key)" />
       </div>
     </div>
   </li>

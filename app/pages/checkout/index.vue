@@ -86,7 +86,7 @@ async function placeOrder() {
 
     <ClientOnly>
       <div v-if="!cart.lines.length" class="mt-8 rounded-(--radius-card) bg-white p-10 text-center">
-        <p class="font-display text-2xl text-highlighted">Your cart is empty</p>
+        <p class="font-display text-lg text-highlighted sm:text-2xl">Your cart is empty</p>
         <UButton to="/shop" class="mt-6">Browse the shop</UButton>
       </div>
 
@@ -115,7 +115,7 @@ async function placeOrder() {
               <label
                 v-for="o in [{ v: 'delivery', l: 'Local delivery', i: 'i-lucide-truck' }, { v: 'pickup', l: 'Pickup in Nisku', i: 'i-lucide-store' }]"
                 :key="o.v"
-                class="relative flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border p-3 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                class="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border p-3 text-[13px] font-semibold sm:min-h-12 sm:text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
                 :class="cart.fulfilment === o.v ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
               >
                 <input v-model="cart.fulfilment" type="radio" name="fulfilment" :value="o.v" class="sr-only">
@@ -175,7 +175,7 @@ async function placeOrder() {
                 <label
                   v-for="w in windows"
                   :key="w"
-                  class="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  class="relative inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium sm:min-h-11 sm:px-4 sm:text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
                   :class="form.window === w ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
                 >
                   <input v-model="form.window" type="radio" name="window" :value="w" class="sr-only">{{ w }}

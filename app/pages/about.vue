@@ -41,7 +41,7 @@ const values = [
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <li v-for="v in values" :key="v.title" class="rounded-(--radius-card) bg-white p-6">
           <UIcon :name="v.icon" class="size-8 text-ink" aria-hidden="true" />
-          <h3 class="mt-4 text-xl font-semibold text-highlighted">{{ v.title }}</h3>
+          <h3 class="mt-4 text-base font-semibold text-highlighted sm:text-xl">{{ v.title }}</h3>
           <p class="mt-2 text-sm text-muted">{{ v.text }}</p>
         </li>
       </ul>

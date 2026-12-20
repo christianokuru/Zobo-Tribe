@@ -21,7 +21,7 @@ watch(() => route.fullPath, () => { cart.drawerOpen = false })
       </div>
       <div v-else class="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
         <UIcon name="i-lucide-shopping-bag" class="size-12 text-steel" aria-hidden="true" />
-        <p class="font-display text-xl text-highlighted">Your cart is empty</p>
+        <p class="font-display text-base text-highlighted sm:text-xl">Your cart is empty</p>
         <UButton to="/shop">Browse the shop</UButton>
       </div>
     </template>

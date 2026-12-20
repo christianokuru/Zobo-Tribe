@@ -54,7 +54,7 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
         </li>
       </ul>
       <p v-else class="mt-2 px-4 text-sm text-slate">Nothing yet.</p>
-      <NuxtLink to="/cart" class="inline-flex min-h-11 items-center px-4 text-xs text-slate hover:text-ink">See all</NuxtLink>
+      <NuxtLink to="/cart" class="inline-flex min-h-10 items-center px-4 text-xs text-slate hover:text-ink">See all</NuxtLink>
     </div>
 
     <div class="mt-auto rounded-2xl bg-mist p-4 text-xs text-slate [@media(max-height:860px)]:hidden">

@@ -59,7 +59,7 @@ async function submit() {
             <UIcon :name="p.icon" class="size-6" aria-hidden="true" />
           </span>
           <div>
-            <h2 class="text-xl font-semibold text-highlighted">{{ p.title }}</h2>
+            <h2 class="text-base font-semibold text-highlighted sm:text-xl">{{ p.title }}</h2>
             <p class="text-muted">{{ p.text }}</p>
           </div>
         </div>

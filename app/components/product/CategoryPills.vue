@@ -22,7 +22,7 @@ const active = computed(() => {
       <li v-for="i in items" :key="i.value">
         <NuxtLink
           :to="{ path: '/shop', query: i.value === 'all' ? {} : { category: i.value } }"
-          class="relative flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition"
+          class="relative flex min-h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13px] whitespace-nowrap sm:min-h-11 sm:px-4 sm:text-sm transition"
           :class="active === i.value ? 'bg-white font-medium text-ink ring-1 ring-control' : 'bg-white/60 text-slate hover:bg-white hover:text-ink'"
           :aria-current="active === i.value ? 'page' : undefined"
         >

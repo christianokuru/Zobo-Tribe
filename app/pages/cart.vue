@@ -26,7 +26,7 @@ const cart = useCartStore()
       </div>
       <div v-else class="mt-10 rounded-(--radius-card) bg-white p-10 text-center">
         <UIcon name="i-lucide-shopping-bag" class="size-12 text-steel" aria-hidden="true" />
-        <p class="mt-4 font-display text-2xl text-highlighted">Your cart is empty</p>
+        <p class="mt-4 font-display text-lg text-highlighted sm:text-2xl">Your cart is empty</p>
         <UButton to="/shop" class="mt-6">Browse the shop</UButton>
       </div>
       <template #fallback>
