@@ -47,7 +47,7 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
       <ul v-if="preview.length" class="mt-3 space-y-2 px-4 text-sm">
         <li v-for="l in preview" :key="l.key" class="flex items-center gap-2">
           <span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-mist">
-            <NuxtImg :src="l.image" alt="" width="160" height="200" format="webp" class="h-8 w-auto object-contain" />
+            <NuxtImg fit="inside" :src="l.image" alt="" width="160" height="200" format="webp" class="h-8 w-auto object-contain" />
           </span>
           <span class="min-w-0 flex-1 truncate">{{ l.name.replace('Sample ', '') }}</span>
           <button type="button" class="text-xs text-link hover:underline" @click="cart.drawerOpen = true">view</button>

@@ -13,7 +13,7 @@ const total = computed(() => lineTotal(props.line))
 <template>
   <li class="flex gap-3 py-4">
     <NuxtLink :to="`/products/${line.slug}`" class="shrink-0 overflow-hidden rounded-xl bg-mist" :class="compact ? 'w-16' : 'w-16 min-[380px]:w-20 sm:w-24'">
-      <NuxtImg format="webp" :src="line.image" :alt="line.name" width="160" height="200" loading="lazy" class="aspect-[4/5] size-full object-contain" />
+      <NuxtImg fit="inside" format="webp" :src="line.image" :alt="line.name" width="160" height="200" loading="lazy" class="aspect-[4/5] size-full object-contain" />
     </NuxtLink>
     <div class="flex min-w-0 flex-1 flex-col">
       <div class="flex justify-between gap-2">

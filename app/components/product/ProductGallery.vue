@@ -7,7 +7,7 @@ watch(() => props.images, () => { active.value = 0 })
 <template>
   <div class="flex min-w-0 flex-col gap-3 md:flex-row-reverse md:items-start">
     <div class="relative aspect-[4/5] w-full min-w-0 flex-1 overflow-hidden rounded-(--radius-card) bg-white max-md:max-h-[42svh]">
-      <NuxtImg
+      <NuxtImg fit="inside"
         format="webp"
         :key="images[active]"
         :src="images[active]"
@@ -31,7 +31,7 @@ watch(() => props.images, () => { active.value = 0 })
         :aria-pressed="i === active"
         @click="active = i"
       >
-        <NuxtImg format="webp" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full scale-125 object-contain" />
+        <NuxtImg fit="inside" format="webp" :src="img" alt="" width="160" height="200" loading="lazy" class="size-full scale-125 object-contain" />
       </button>
     </div>
   </div>

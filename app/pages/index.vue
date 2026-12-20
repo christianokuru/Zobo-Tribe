@@ -33,7 +33,7 @@ const steps = [
           <h2 class="text-display-md sm:text-[32px] sm:leading-tight">Mix any 6,<br>save {{ PRICING.mixBundleDiscount * 100 }}%</h2>
           <NuxtLink to="/shop?category=single" class="mt-5 inline-flex min-h-11 items-center rounded-full bg-white/80 px-5 text-sm font-medium whitespace-nowrap backdrop-blur hover:bg-white">Get discount</NuxtLink>
         </div>
-        <NuxtImg src="/images/products/bundle6-1.png" alt="Six assorted zobo bottles (placeholder)" format="webp" width="600" height="750" sizes="xs:60vw sm:40vw lg:25vw" loading="eager" fetchpriority="high" class="-mb-6 h-40 w-auto shrink-0 self-end object-contain sm:h-60 lg:h-72 mr-4" />
+        <NuxtImg fit="inside" src="/images/concept/bundle6.webp" alt="ZoboTribe six-pack (AI concept image)" format="webp" width="600" height="600" sizes="xs:60vw sm:40vw lg:25vw" loading="eager" fetchpriority="high" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-4" />
       </UiBentoTile>
 
       <!-- B, C: tall products -->
@@ -46,12 +46,12 @@ const steps = [
           <h2 class="text-display-md sm:text-[32px] sm:leading-tight">Subscribe & save {{ PRICING.subscribeDiscount * 100 }}%</h2>
           <p class="mt-2 text-sm text-ink/70">Fresh zobo every 1, 2 or 4 weeks. Skip or pause anytime.</p>
         </div>
-        <NuxtImg src="/images/site/hero.png" alt="" format="webp" width="700" height="700" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto shrink-0 self-end object-contain sm:h-60 lg:h-72" />
+        <NuxtImg fit="inside" src="/images/concept/ginger.webp" alt="" format="webp" width="480" height="840" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72" />
       </UiBentoTile>
 
       <!-- E: party packs -->
       <UiBentoTile tone="rose" class="col-span-2 flex min-h-64 flex-col items-center justify-end min-[400px]:col-span-1">
-        <NuxtImg src="/images/products/party24-2.png" alt="" format="webp" width="600" height="750" sizes="50vw lg:20vw" loading="lazy" class="absolute inset-x-0 -top-4 mx-auto h-[85%] w-auto object-contain" />
+        <NuxtImg fit="inside" src="/images/concept/party24.webp" alt="" format="webp" width="720" height="600" sizes="50vw lg:20vw" loading="lazy" class="absolute inset-x-4 top-4 h-[68%] w-[calc(100%-2rem)] object-contain" />
         <NuxtLink to="/shop?category=party" class="relative z-10 mb-5 rounded-full bg-white/80 px-5 py-2.5 text-sm font-medium backdrop-blur hover:bg-white">Party packs</NuxtLink>
       </UiBentoTile>
 
@@ -64,7 +64,7 @@ const steps = [
           <h2 class="text-display-md sm:text-[32px] sm:leading-tight">Bring zobo to the party</h2>
           <p class="mt-2 text-sm text-slate">Weddings, cafés, church & office events.</p>
         </div>
-        <NuxtImg src="/images/products/dispenser-1.png" alt="" format="webp" width="600" height="750" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto shrink-0 self-end object-contain sm:h-60 lg:h-72 mr-6" />
+        <NuxtImg fit="inside" src="/images/products/dispenser-1.png" alt="" format="webp" width="600" height="750" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-6" />
       </UiBentoTile>
     </section>
 

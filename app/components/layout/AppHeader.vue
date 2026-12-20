@@ -50,7 +50,7 @@ const extra = computed(() => Math.max(0, (hydrated.value ? cart.lines.length : 0
           <span class="hidden sm:inline">Cart</span>
           <span v-if="thumbs.length" class="hidden -space-x-2 min-[400px]:flex" aria-hidden="true">
             <span v-for="l in thumbs" :key="l.key" class="grid size-7 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white">
-              <NuxtImg :src="l.image" alt="" width="160" height="200" format="webp" class="h-7 w-auto object-contain" />
+              <NuxtImg fit="inside" :src="l.image" alt="" width="160" height="200" format="webp" class="h-7 w-auto object-contain" />
             </span>
           </span>
           <span

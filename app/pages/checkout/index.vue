@@ -198,7 +198,7 @@ async function placeOrder() {
           <h2 class="text-display-md font-semibold">Order summary</h2>
           <ul class="divide-y divide-default">
             <li v-for="l in cart.lines" :key="l.key" class="flex gap-3 py-3 text-sm">
-              <NuxtImg format="webp" :src="l.image" alt="" width="160" height="200" class="aspect-[4/5] w-12 rounded-lg bg-mist object-contain" loading="lazy" />
+              <NuxtImg fit="inside" format="webp" :src="l.image" alt="" width="160" height="200" class="aspect-[4/5] w-12 rounded-lg bg-mist object-contain" loading="lazy" />
               <div class="flex-1">
                 <p class="font-semibold">{{ l.qty }} × {{ l.name }}</p>
                 <p class="text-muted">{{ l.sizeLabel }} · {{ l.flavourLabel }}<template v-if="l.purchase === 'subscribe'"> · every {{ l.frequency }} wk</template></p>

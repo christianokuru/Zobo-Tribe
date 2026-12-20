@@ -26,7 +26,7 @@ const kicker = computed(() => props.product.badge ?? categoryLabels[props.produc
     </div>
 
     <NuxtLink :to="to" class="relative -mx-2 my-2 flex flex-1 items-center justify-center" tabindex="-1" aria-hidden="true">
-      <NuxtImg
+      <NuxtImg fit="inside"
         :src="product.images[0]"
         alt=""
         format="webp"

@@ -26,7 +26,7 @@ const go = (d: number) => { page.value = (page.value + d + pages.value) % pages.
     <ul class="mt-3 grid flex-1 grid-cols-2 gap-2" aria-live="polite">
       <li v-for="p in visible" :key="p.id" class="flex items-center justify-center rounded-2xl bg-mist p-2">
         <NuxtLink :to="`/products/${p.slug}`" :aria-label="p.name">
-          <NuxtImg :src="p.images[0]" alt="" format="webp" width="160" height="200" loading="lazy" class="max-h-28 w-auto object-contain lg:max-h-32" />
+          <NuxtImg fit="inside" :src="p.images[0]" alt="" format="webp" width="160" height="200" loading="lazy" class="max-h-28 w-auto object-contain lg:max-h-32" />
         </NuxtLink>
       </li>
     </ul>

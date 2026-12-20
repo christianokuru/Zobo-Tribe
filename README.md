@@ -83,15 +83,15 @@ scripts/generate-placeholders.mjs   Generates branded placeholder images + PWA i
 | Item | Where |
 |---|---|
 | Real product names, descriptions, prices, sizes, flavours | `app/data/products.ts` |
-| Product and lifestyle photography (currently generated illustrations, each watermarked "placeholder") | `public/images/**`, `scripts/generate-placeholders.mjs` |
+| Product and lifestyle photography. Classic, Ginger Kick, Pineapple, the 6-pack and the 24 party pack use ChatGPT concept shots tagged "AI CONCEPT" (rebuild with `node scripts/prepare-concept-images.mjs <dir>`). The rest are generated illustrations watermarked "placeholder". | `public/images/concept/`, `public/images/**`, `scripts/generate-placeholders.mjs` |
 | Ingredients, allergens, nutrition facts, shelf life and storage | `app/data/products.ts` |
 | Discount levels, delivery fee, free-delivery threshold | `app/utils/pricing.ts` |
 | Real delivery zones, days, time windows and cut-offs | `app/composables/useDeliveryZones.ts`, `useDeliverySlots.ts` |
 | Pickup address and hours, email, phone or WhatsApp, social links | `AppFooter.vue`, `contact.vue` |
 | Founder story, sourcing details, brand values | `app/pages/about.vue` |
-| How-it's-made steps (process copy) | `components/home/HowItsMade.vue` |
-| Genuine customer reviews (none were invented) | `components/home/Testimonials.vue` |
-| Instagram handle and live feed | `components/home/InstagramGallery.vue` |
+| How-it's-made steps (process copy) | `app/pages/index.vue` |
+| Genuine customer reviews (none were invented) | `app/pages/index.vue` |
+| Instagram handle and live feed | `app/pages/index.vue` |
 | FAQ answers | `app/pages/contact.vue` |
 | Wholesale minimums, pricing tiers, lead times | `app/pages/wholesale.vue` |
 | Logo and brand assets (current logo is a stand-in) | `public/favicon.svg`, `public/icons/*` |
