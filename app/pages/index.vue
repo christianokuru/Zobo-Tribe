@@ -33,7 +33,7 @@ const steps = [
           <h2 class="text-display-md sm:text-[32px] sm:leading-tight">Mix any 6,<br>save {{ PRICING.mixBundleDiscount * 100 }}%</h2>
           <NuxtLink to="/shop?category=single" class="mt-5 inline-flex min-h-11 items-center rounded-full bg-white/80 px-5 text-sm font-medium whitespace-nowrap backdrop-blur hover:bg-white">Get discount</NuxtLink>
         </div>
-        <NuxtImg fit="inside" src="/images/concept/bundle6.webp" alt="ZoboTribe six-pack (AI concept image)" format="webp" width="600" height="600" sizes="xs:60vw sm:40vw lg:25vw" loading="eager" fetchpriority="high" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-4" />
+        <NuxtImg fit="inside" src="/images/concept/bundle6.webp" alt="ZoboTribe six-pack of assorted flavours" format="webp" width="600" height="600" sizes="xs:60vw sm:40vw lg:25vw" loading="eager" fetchpriority="high" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-4" />
       </UiBentoTile>
 
       <!-- B, C: tall products -->

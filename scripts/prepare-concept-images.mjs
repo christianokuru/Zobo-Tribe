@@ -1,15 +1,17 @@
 /**
  * Prepare AI concept product shots (transparent PNG/WebP from ChatGPT) for the site.
- * Usage: node scripts/prepare-concept-images.mjs <input-dir>
+ * Usage: node scripts/prepare-concept-images.mjs <input-dir> [--tag]
  * Input files are mapped by name below. Output: public/images/concept/<slug>.webp
- * Each image gets a small "AI CONCEPT" tag so nobody mistakes it for real photography.
+ * --tag adds a small "AI CONCEPT" pill so nobody mistakes it for real photography.
  * TODO(client): replace with real product photography before launch.
  */
 import sharp from 'sharp'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-const [inDir] = process.argv.slice(2)
+const args = process.argv.slice(2)
+const inDir = args.find(a => !a.startsWith('--'))
+const TAG = args.includes('--tag')
 if (!inDir) throw new Error('Usage: node scripts/prepare-concept-images.mjs <input-dir>')
 
 const MAP = { 2: 'party24', 3: 'classic', 4: 'ginger', 5: 'bundle6', 6: 'pineapple' }
@@ -36,7 +38,7 @@ for (const [n, slug] of Object.entries(MAP)) {
   const t = tag(framed.info.width)
   const tm = await sharp(t).metadata()
   await sharp(framed.data)
-    .composite([{ input: t, top: Math.round(tm.height * 0.4), left: framed.info.width - tm.width - Math.round(tm.height * 0.4) }])
+    .composite(TAG ? [{ input: t, top: Math.round(tm.height * 0.4), left: framed.info.width - tm.width - Math.round(tm.height * 0.4) }] : [])
     .webp({ quality: 88, alphaQuality: 90 })
     .toFile(join(OUT, `${slug}.webp`))
   console.log(`${slug}.webp ${framed.info.width}x${framed.info.height}`)

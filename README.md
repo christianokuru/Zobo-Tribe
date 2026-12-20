@@ -83,7 +83,7 @@ scripts/generate-placeholders.mjs   Generates branded placeholder images + PWA i
 | Item | Where |
 |---|---|
 | Real product names, descriptions, prices, sizes, flavours | `app/data/products.ts` |
-| Product and lifestyle photography. Classic, Ginger Kick, Pineapple, the 6-pack and the 24 party pack use ChatGPT concept shots tagged "AI CONCEPT" (rebuild with `node scripts/prepare-concept-images.mjs <dir>`). The rest are generated illustrations watermarked "placeholder". | `public/images/concept/`, `public/images/**`, `scripts/generate-placeholders.mjs` |
+| Product and lifestyle photography. Classic, Ginger Kick, Pineapple, the 6-pack and the 24 party pack use untagged ChatGPT concept shots, not real photos (rebuild with `node scripts/prepare-concept-images.mjs <dir>`; add `--tag` to label them). The rest are generated illustrations watermarked "placeholder". | `public/images/concept/`, `public/images/**`, `scripts/generate-placeholders.mjs` |
 | Ingredients, allergens, nutrition facts, shelf life and storage | `app/data/products.ts` |
 | Discount levels, delivery fee, free-delivery threshold | `app/utils/pricing.ts` |
 | Real delivery zones, days, time windows and cut-offs | `app/composables/useDeliveryZones.ts`, `useDeliverySlots.ts` |
