@@ -7,6 +7,14 @@ const { getBySlug, bestSellers } = useProducts()
 const classic = getBySlug('sample-classic-zobo')!
 const ginger = getBySlug('sample-ginger-kick')!
 
+// TODO(client): swap for a live Instagram feed
+const gallery = [
+  { src: '/images/concept/lifestyle.webp', alt: 'ZoboTribe bottles and iced zobo on a linen table', cover: true },
+  { src: '/images/concept/flatlay.webp', alt: 'Hibiscus, ginger, cloves, pineapple and mint beside a bottle', cover: true },
+  { src: '/images/concept/sampler.webp', alt: 'ZoboTribe tasting sampler gift box', cover: false },
+  { src: '/images/concept/dispenser.webp', alt: 'ZoboTribe event dispenser with iced zobo', cover: false },
+]
+
 const steps = [
   { title: 'Steep', text: 'Dried hibiscus petals slowly steeped for that deep ruby colour.' },
   { title: 'Infuse', text: 'Fresh ginger, fruit and spice added in small batches.' },
@@ -64,7 +72,7 @@ const steps = [
           <h2 class="text-display-md sm:text-[32px] sm:leading-tight">Bring zobo to the party</h2>
           <p class="mt-2 text-sm text-slate">Weddings, cafés, church & office events.</p>
         </div>
-        <NuxtImg fit="inside" src="/images/products/dispenser-1.png" alt="" format="webp" width="600" height="750" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-6" />
+        <NuxtImg fit="inside" src="/images/concept/dispenser.webp" alt="" format="webp" width="720" height="580" sizes="xs:60vw sm:40vw lg:25vw" loading="lazy" class="-mb-6 h-40 w-auto max-w-[60%] shrink-0 self-end object-contain sm:h-60 sm:max-w-[45%] lg:h-72 mr-6" />
       </UiBentoTile>
     </section>
 
@@ -113,8 +121,8 @@ const steps = [
         </div>
         <!-- TODO(client): live Instagram feed -->
         <ul class="mt-3 grid grid-cols-2 gap-2">
-          <li v-for="n in 4" :key="n" class="aspect-square overflow-hidden rounded-xl bg-mist">
-            <NuxtImg :src="`/images/site/gallery-${n}.jpg`" alt="Instagram post placeholder" format="webp" width="300" height="300" loading="lazy" class="size-full object-cover" />
+          <li v-for="g in gallery" :key="g.src" class="aspect-square overflow-hidden rounded-xl" :class="g.cover ? 'bg-mist' : 'bg-white p-1'">
+            <NuxtImg :src="g.src" :alt="g.alt" format="webp" width="300" height="300" :fit="g.cover ? 'cover' : 'inside'" loading="lazy" class="size-full" :class="g.cover ? 'object-cover' : 'object-contain'" />
           </li>
         </ul>
       </UiBentoTile>

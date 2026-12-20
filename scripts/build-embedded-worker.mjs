@@ -11,7 +11,7 @@ import { join, relative, extname } from 'node:path'
 const pub = '.output/public'
 const outDir = '.output/worker'
 // Raw source JPGs are only referenced by og:image / JSON-LD for products.
-const keepRaw = /images\/products\/[a-z0-9]+-1\.png$|images\/concept\/[a-z0-9]+\.webp$|og-image\.png$/
+const keepRaw = /images\/concept\/[a-z0-9]+\.webp$|og-image\.png$/
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
