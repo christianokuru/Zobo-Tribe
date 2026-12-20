@@ -1,0 +1,12 @@
+{
+  // Static (prerendered) Nuxt site served by Cloudflare Workers Static Assets.
+  // `pnpm build` (nuxt generate) outputs to .output/public.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zobotribe-mockup",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".output/public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

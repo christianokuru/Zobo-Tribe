@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14.08" fill="#8b1c3e"/>
+  <g opacity="1"><ellipse cx="32" cy="19.328" rx="9.6768" ry="13.824" fill="#d04468" transform="rotate(0 32 32)"/><ellipse cx="32" cy="19.328" rx="9.6768" ry="13.824" fill="#d04468" transform="rotate(72 32 32)"/><ellipse cx="32" cy="19.328" rx="9.6768" ry="13.824" fill="#d04468" transform="rotate(144 32 32)"/><ellipse cx="32" cy="19.328" rx="9.6768" ry="13.824" fill="#d04468" transform="rotate(216 32 32)"/><ellipse cx="32" cy="19.328" rx="9.6768" ry="13.824" fill="#d04468" transform="rotate(288 32 32)"/><circle cx="32" cy="32" r="4.1472" fill="#eec756"/></g>
+  <text x="32" y="40.32" text-anchor="middle" font-family="Bitstream Charter, DejaVu Serif, serif" font-weight="700" font-size="26.88" fill="#fff">Z</text>
+</svg>

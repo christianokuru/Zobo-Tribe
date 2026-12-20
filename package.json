@@ -1,0 +1,42 @@
+{
+  "name": "zobotribe-mockup",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "generate": "nuxt generate",
+    "preview": "npx serve .output/public",
+    "typecheck": "nuxt typecheck",
+    "images": "node scripts/generate-placeholders.mjs",
+    "deploy": "nuxt generate && wrangler deploy",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.13.3",
+    "@pinia/nuxt": "^1.0.4",
+    "@vite-pwa/nuxt": "^2.0.5",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.1",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.3",
+    "wrangler": "^4.176.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "vue-demi",
+      "workerd",
+      "@parcel/watcher"
+    ]
+  }
+}

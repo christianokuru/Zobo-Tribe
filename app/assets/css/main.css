@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* ───────────── Design tokens ───────────── */
+@theme static {
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --text-display-2xl: clamp(2.75rem, 6vw + 1rem, 5.25rem);
+  --text-display-2xl--line-height: 1.02;
+  --text-display-xl: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+  --text-display-xl--line-height: 1.05;
+  --text-display-lg: clamp(1.875rem, 2.5vw + 1rem, 2.75rem);
+  --text-display-lg--line-height: 1.1;
+  --text-display-md: clamp(1.5rem, 1.2vw + 1rem, 1.875rem);
+  --text-display-md--line-height: 1.2;
+
+  /* Hibiscus — primary (deep red / burgundy) */
+  --color-hibiscus-50: #fdf3f5;
+  --color-hibiscus-100: #fbe4e9;
+  --color-hibiscus-200: #f6cbd5;
+  --color-hibiscus-300: #eea2b4;
+  --color-hibiscus-400: #e26f8b;
+  --color-hibiscus-500: #d04468;
+  --color-hibiscus-600: #b5284f;
+  --color-hibiscus-700: #9a1d43;
+  --color-hibiscus-800: #8b1c3e;
+  --color-hibiscus-900: #6e1833;
+  --color-hibiscus-950: #3f0819;
+
+  /* Gold — accent */
+  --color-gold-50: #fdf9ec;
+  --color-gold-100: #faefc9;
+  --color-gold-200: #f4de8f;
+  --color-gold-300: #eec756;
+  --color-gold-400: #e7b230;
+  --color-gold-500: #d4941a;
+  --color-gold-600: #b77213;
+  --color-gold-700: #925214;
+  --color-gold-800: #784217;
+  --color-gold-900: #653717;
+  --color-gold-950: #3a1b08;
+
+  /* Cream — surfaces */
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #f9f2e6;
+  --color-cream-200: #f2e5cd;
+  --color-cream-300: #e8d2ac;
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(63 8 25 / 0.04), 0 8px 24px -8px rgb(63 8 25 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(63 8 25 / 0.06), 0 20px 40px -12px rgb(63 8 25 / 0.22);
+}
+
+/* Map tokens to Nuxt UI semantic variables */
+:root {
+  --ui-primary: var(--ui-color-primary-800);
+  --ui-secondary: var(--ui-color-secondary-500);
+  --ui-bg: var(--color-cream-50);
+  --ui-bg-muted: var(--color-cream-100);
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: var(--color-cream-200);
+  --ui-border: var(--color-cream-200);
+  --ui-text: var(--ui-color-neutral-800);
+  --ui-text-highlighted: var(--color-hibiscus-950);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-radius: 0.625rem;
+  --ui-header-height: 4rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-default text-default font-sans antialiased; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-(--spacing-gutter); }
+  .section { @apply py-(--spacing-section); }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-700; }
+  .pattern-adire {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(212 148 26 / 0.22) 1px, transparent 0),
+      radial-gradient(circle at 11px 11px, rgb(139 28 62 / 0.08) 1.5px, transparent 0);
+    background-size: 20px 20px;
+  }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+}

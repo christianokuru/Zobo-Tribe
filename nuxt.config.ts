@@ -1,0 +1,109 @@
+import { products } from './app/data/products'
+
+const SITE_NAME = 'ZoboTribe'
+const THEME = '#8b1c3e' // hibiscus-800
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
+  devtools: { enabled: true },
+
+  modules: [
+    '@nuxt/ui',
+    '@nuxt/image',
+    '@pinia/nuxt',
+    'pinia-plugin-persistedstate/nuxt',
+    '@vite-pwa/nuxt',
+  ],
+
+  css: ['~/assets/css/main.css'],
+
+  // Light, warm brand look only (no dark mode in the mockup).
+  ui: { colorMode: false },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en-CA' },
+      titleTemplate: `%s · ${SITE_NAME}`,
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: THEME },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
+      ],
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://zobotribe-mockup.workers.dev',
+      siteName: SITE_NAME,
+    },
+  },
+
+  fonts: {
+    defaults: { weights: [400, 500, 600, 700], styles: ['normal', 'italic'] },
+  },
+
+  icon: {
+    serverBundle: 'local',
+    clientBundle: { scan: true, sizeLimitKb: 256 },
+  },
+
+  image: {
+    quality: 78,
+    format: ['webp'],
+    screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280 },
+  },
+
+  piniaPluginPersistedstate: { storage: 'localStorage', key: 'zt_%id' },
+
+  // Fully static output for Cloudflare Workers Static Assets.
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/shop', '/cart', '/checkout', '/checkout/success', ...products.map(p => `/products/${p.slug}`)],
+    },
+  },
+
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: `${SITE_NAME} · Real zobo, made in Alberta`,
+      short_name: SITE_NAME,
+      description: 'Hibiscus (zobo) drinks, delivered across the Edmonton area. Demo store.',
+      theme_color: THEME,
+      background_color: '#fdfaf5',
+      display: 'standalone',
+      start_url: '/',
+      scope: '/',
+      lang: 'en-CA',
+      categories: ['food', 'shopping'],
+      icons: [
+        { src: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    generateSW: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,svg,ico,woff2}', 'icons/*.png'],
+      globIgnores: ['**/_ipx/**', 'images/**'],
+      runtimeCaching: [
+        {
+          urlPattern: ({ url }) => url.pathname.startsWith('/_ipx/') || url.pathname.startsWith('/images/'),
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'zt-images',
+            expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          },
+        },
+      ],
+    },
+    client: { installPrompt: true },
+    devOptions: { enabled: false },
+  },
+})

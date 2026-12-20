@@ -1,0 +1,3 @@
+# Mockup: block indexing until the real store launches.
+User-agent: *
+Disallow: /
