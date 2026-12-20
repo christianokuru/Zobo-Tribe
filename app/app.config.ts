@@ -20,5 +20,6 @@ export default defineAppConfig({
     textarea: { slots: { root: 'w-full', base: 'rounded-xl' }, defaultVariants: { size: 'xl' } },
     select: { slots: { base: 'w-full rounded-xl' }, defaultVariants: { size: 'xl' } },
     slideover: { slots: { content: 'bg-white' } },
+    toast: { slots: { description: 'text-xs leading-snug' } },
   },
 })
