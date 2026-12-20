@@ -10,8 +10,8 @@ import { join, relative, extname } from 'node:path'
 
 const pub = '.output/public'
 const outDir = '.output/worker'
-// Raw source JPGs are only referenced by og:image / JSON-LD for products.
-const keepRaw = /images\/concept\/[a-z0-9]+\.webp$|og-image\.png$/
+// Images (/images/*, /_ipx/*) live in R2 (scripts/upload-media-r2.mjs) and are served via the MEDIA binding.
+const MEDIA_PREFIXES = ['images/', '_ipx/']
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -33,7 +33,7 @@ async function walk(dir) {
 const files = (await walk(pub)).filter((f) => {
   const rel = relative(pub, f)
   if (rel === '_headers') return false
-  if (rel.startsWith('images/') && !keepRaw.test(rel)) return false
+  if (MEDIA_PREFIXES.some(p => rel.startsWith(p))) return false
   return TYPES[extname(f)] || rel.endsWith('_payload.json')
 })
 
@@ -60,10 +60,30 @@ function respond(path, body, type, status = 200) {
   else if (type.startsWith('text/html') || path === '/sw.js') h.set('Cache-Control', 'public, max-age=0, must-revalidate')
   return new Response(body, { status, headers: h })
 }
+const MEDIA = ${JSON.stringify(MEDIA_PREFIXES.map(p => '/' + p))}
+/** Images from R2, fronted by the edge cache so repeat hits don't cost R2 reads. */
+async function media(req, env, ctx, path) {
+  const cache = caches.default
+  const hit = await cache.match(req)
+  if (hit) return hit
+  const obj = await env.MEDIA.get(path.slice(1))
+  if (!obj) return null
+  const h = new Headers(SEC)
+  obj.writeHttpMetadata(h)
+  h.set('ETag', obj.httpEtag)
+  h.set('Cache-Control', 'public, max-age=31536000, immutable')
+  const res = new Response(req.method === 'HEAD' ? null : obj.body, { headers: h })
+  if (req.method === 'GET') ctx.waitUntil(cache.put(req, res.clone()))
+  return res
+}
 export default {
-  async fetch(req) {
+  async fetch(req, env, ctx) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 })
     let path = decodeURIComponent(new URL(req.url).pathname)
+    if (MEDIA.some(p => path.startsWith(p))) {
+      const res = await media(req, env, ctx, path)
+      if (res) return res
+    }
     for (const p of [path, path.replace(/\\/?$/, '/index.html'), path + '.html']) {
       const f = FILES.get(p)
       if (f) return respond(p, f[0], f[1])

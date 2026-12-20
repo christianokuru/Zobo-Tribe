@@ -43,7 +43,11 @@ pnpm deploy                    # = nuxt generate && wrangler deploy
 ```
 
 Set `NUXT_PUBLIC_SITE_URL` (for canonical and Open Graph URLs) before building, e.g. `NUXT_PUBLIC_SITE_URL=https://zobotribe.ca pnpm deploy`.
-**Fallback:** `pnpm deploy:embedded` bundles the whole static site into the Worker script, with no separate asset upload step (useful where the assets upload API is blocked, e.g. behind a proxy). This is how the current demo was deployed: https://zobotribe-mockup.okuruchristian.workers.dev
+**Fallback (used for the live demos):** `pnpm deploy:embedded` bundles the HTML, JS, CSS and fonts into the Worker script, with no separate asset upload step (useful where the assets upload API is blocked, e.g. behind a proxy). Images are kept out of the bundle:
+- `scripts/upload-media-r2.mjs` uploads `/images/*` and the prerendered `/_ipx/*` variants to the R2 bucket `zobotribe-media` through the Cloudflare REST API (needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`).
+- The Worker serves them through the `MEDIA` binding, behind the edge cache, so repeat views don't cost R2 reads.
+- Result: the Worker is about 0.8 MB gzip instead of 4.8 MB.
+- One-time setup: `wrangler r2 bucket create zobotribe-media`.
 
 Security and cache headers live in `public/_headers`. `public/robots.txt` blocks indexing while this is a mockup.
 
