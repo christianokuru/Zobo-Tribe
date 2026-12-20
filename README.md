@@ -11,7 +11,7 @@ Built mobile first and prerendered to static files, served by **Cloudflare Worke
 | Version | Look | Live demo | Code |
 |---|---|---|---|
 | v1 "Warm hibiscus" | Cream, burgundy and gold, Fraunces serif, full-width sections | https://zobotribe-mockup.okuruchristian.workers.dev | commit `d544c2f` |
-| v2 "Studio bento" (current) | Apple-style tokens from the supplied DESIGN.md: white and #f5f5f7 surfaces, 28px bento cards, no shadows, SF Pro/Inter type, blue price pills, sidebar layout | https://zobotribe-v2.okuruchristian.workers.dev | this branch |
+| v2 "Studio bento" (current) | Apple-style tokens from the supplied DESIGN.md: white and #f5f5f7 surfaces, 28px bento cards, no shadows, SF Pro/Inter type, hibiscus-red price pills and buttons (client override of the spec blue), sidebar layout | https://zobotribe-v2.okuruchristian.workers.dev | this branch |
 
 To compare: `git checkout d544c2f` (v1) or deploy a version under its own Worker name with `wrangler deploy -c wrangler.embedded.jsonc --name zobotribe-vN`.
 
@@ -52,7 +52,7 @@ Security and cache headers live in `public/_headers`. `public/robots.txt` blocks
 ```
 app/
   assets/css/main.css    Design tokens (@theme): colours, type scale, radius, spacing, rings
-  app.config.ts          Maps tokens to Nuxt UI (primary=azure #0071e3)
+  app.config.ts          Maps tokens to Nuxt UI (primary=hibiscus #8b1c3e)
   components/
     layout/              Sidebar (+ SidebarNav), header, footer, mobile bottom bar, PWA install prompt
     ui/                  BentoTile, BrandLogo, SectionHeading, PriceTag, OptionPills, PlaceholderNote

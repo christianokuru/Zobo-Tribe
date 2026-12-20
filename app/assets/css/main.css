@@ -4,9 +4,9 @@
 /*
  * UI v2 — "Studio bento"
  * Tokens follow the supplied DESIGN.md (Apple product-page system):
- * white + Studio Mist surfaces, 28px radii, no blur shadows, SF Pro type,
- * blue reserved for price pills & links. Brand hibiscus lives in the logo,
- * imagery and three flat bento tints (no gradients).
+ * white + Studio Mist surfaces, 28px radii, no blur shadows, SF Pro type.
+ * Client override: DESIGN.md's action blue is swapped for brand hibiscus red
+ * (price pills, primary buttons, active nav, links). Flat bento tints, no gradients.
  */
 @theme static {
   /* Type — SF Pro on Apple devices, Inter elsewhere (SF Pro isn't licensed for web embedding) */
@@ -42,8 +42,9 @@
   --color-ink: #1d1d1f;
   --color-slate: #6e6e73;      /* DESIGN #707070, nudged for AA on #f5f5f7 */
   --color-steel: #86868b;
-  --color-link: #0066cc;
-  --color-action: #0071e3;
+  --color-link: #9a1d43;          /* hibiscus-700: links (AA on white & mist) */
+  --color-action: #8b1c3e;        /* hibiscus-800: price pills, primary buttons */
+  --color-action-hover: #6e1833;  /* hibiscus-900 */
   --color-launch: #b64400;
 
   /* Brand + flat bento tints (no gradients) */
@@ -52,18 +53,18 @@
   --color-tint-butter: #fbf0c6;
   --color-tint-mint: #dff1e4;
 
-  /* Nuxt UI primary = Apple action blue */
-  --color-azure-50: #eef6ff;
-  --color-azure-100: #d9eaff;
-  --color-azure-200: #bcdbff;
-  --color-azure-300: #8ec4ff;
-  --color-azure-400: #59a3ff;
-  --color-azure-500: #0071e3;
-  --color-azure-600: #0066cc;
-  --color-azure-700: #0055ad;
-  --color-azure-800: #00468f;
-  --color-azure-900: #003a75;
-  --color-azure-950: #00244a;
+  /* Nuxt UI primary = brand hibiscus */
+  --color-hibiscus-50: #fdf3f5;
+  --color-hibiscus-100: #fbe4e9;
+  --color-hibiscus-200: #f6cbd5;
+  --color-hibiscus-300: #eea2b4;
+  --color-hibiscus-400: #e26f8b;
+  --color-hibiscus-500: #d04468;
+  --color-hibiscus-600: #b5284f;
+  --color-hibiscus-700: #9a1d43;
+  --color-hibiscus-800: #8b1c3e;
+  --color-hibiscus-900: #6e1833;
+  --color-hibiscus-950: #3f0819;
 
   /* Shape & spacing */
   --radius-card: 28px;
@@ -113,6 +114,6 @@
   .eyebrow { @apply text-xs font-semibold tracking-[-0.01em] text-launch; }
   .bento { @apply relative overflow-hidden rounded-(--radius-card); }
   .pill-outline { @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-ink ring-1 ring-steel transition hover:bg-control; }
-  .pill-price { @apply inline-flex items-center rounded-full bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-link; }
+  .pill-price { @apply inline-flex items-center rounded-full bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-action-hover; }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }

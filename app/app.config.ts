@@ -5,8 +5,8 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'azure',
-      secondary: 'azure',
+      primary: 'hibiscus',
+      secondary: 'hibiscus',
       neutral: 'neutral',
     },
     button: {
