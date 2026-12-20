@@ -7,7 +7,7 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
 </script>
 
 <template>
-  <div class="flex h-full flex-col gap-6">
+  <div class="flex h-full flex-col gap-5">
     <nav aria-label="Main">
       <ul class="space-y-1">
         <li v-for="item in mainNav" :key="item.to">
@@ -54,10 +54,10 @@ const preview = computed(() => (hydrated.value ? cart.lines.slice(0, 2) : []))
         </li>
       </ul>
       <p v-else class="mt-2 px-4 text-sm text-slate">Nothing yet.</p>
-      <NuxtLink to="/cart" class="mt-2 inline-block px-4 text-xs text-slate hover:text-ink">See all</NuxtLink>
+      <NuxtLink to="/cart" class="inline-flex min-h-11 items-center px-4 text-xs text-slate hover:text-ink">See all</NuxtLink>
     </div>
 
-    <div class="mt-auto rounded-2xl bg-mist p-4 text-xs text-slate">
+    <div class="mt-auto rounded-2xl bg-mist p-4 text-xs text-slate [@media(max-height:860px)]:hidden">
       <p class="font-semibold text-ink">Delivering across Edmonton</p>
       <p class="mt-1">Free pickup in Nisku, AB. Demo store, no real orders.</p>
     </div>

@@ -65,7 +65,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/shop', '/cart', '/checkout', '/checkout/success', ...products.map(p => `/products/${p.slug}`)],
+      routes: ['/', '/shop', '/cart', '/checkout', '/checkout/success', '/__not-found', ...products.map(p => `/products/${p.slug}`)],
     },
   },
 

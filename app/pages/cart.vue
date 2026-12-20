@@ -5,7 +5,7 @@ const cart = useCartStore()
 </script>
 
 <template>
-  <div class="container-page py-10 md:py-14">
+  <div class="container-page page-top">
     <h1 class="text-display-xl font-semibold text-highlighted">Your cart</h1>
     <ClientOnly>
       <div v-if="cart.lines.length" class="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">

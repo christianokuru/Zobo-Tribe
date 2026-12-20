@@ -6,6 +6,30 @@
 - Screenshots: `docs/ui-audit/shots/` (`m320-`, `m360-`, `iphone14-`, `m430-`, `t768-`, `d1280-`, `d1440-` prefixes; `*-state-*` are interaction states).
 - Routes without a trailing slash 404 on the local Python server. That comes from the local server, not the site, so it's left out.
 
+## Fix log (all 36 addressed)
+
+Re-verified with Playwright at 320, 390, 768 and 1280px after the fixes:
+- Horizontal overflow is 0 on every page, checkout included. The real cause was the absolutely positioned `sr-only` radio inputs escaping the chip scroller; the chips are now `relative`, and the `min-w-0` fieldsets were kept.
+- Progress bar fill is `bg-action`.
+- Header gap at 320 is +41px, with no overlap.
+- Home tile copy no longer overlaps the art: tiles stack on phones and sit side by side from `sm`.
+- The toast is at the bottom.
+- Checkout errors clear live as the user fixes each field.
+- No hydration warnings with a saved postal code.
+- The card focus ring is visible.
+- The 404 page is real prerendered content with its title, via a catch-all page and `scripts/postgenerate.mjs`.
+- Every H1 renders in Fraunces at 36px on mobile and 48px on desktop.
+
+Global changes:
+- Inputs, buttons and selects default to `xl` (16px text, so iOS no longer zooms).
+- Error colour is `#c10007`.
+- Mobile tap targets are 40–44px.
+- A shared `.page-top` class sets the header-to-title rhythm.
+- `.section` padding is 48px on mobile and 90px on desktop.
+- Headings use `text-wrap: balance`.
+- The bottom bar is hidden on product pages, where the sticky add-to-cart takes its place.
+- "Explore" is renamed "Home", and the shop H1 is "Shop all".
+
 ## Summary
 
 | Severity | Count |

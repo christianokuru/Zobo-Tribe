@@ -43,13 +43,17 @@ useHead({
 </script>
 
 <template>
-  <div v-if="product" class="pb-16 md:pb-0">
-    <div class="container-page py-6 md:py-12">
+  <div v-if="product" class="pb-20 md:pb-0">
+    <div class="container-page pt-2 pb-10 lg:pt-6 lg:pb-14">
+      <!-- Phones: one back link instead of a truncated breadcrumb (UI-27) -->
+      <NuxtLink :to="`/shop?category=${product.category}`" class="mb-2 inline-flex min-h-11 items-center gap-1 text-sm text-slate hover:text-ink sm:hidden">
+        <UIcon name="i-lucide-chevron-left" class="size-4" aria-hidden="true" />{{ categoryLabels[product.category] }}
+      </NuxtLink>
       <UBreadcrumb
-        class="mb-6"
+        class="mb-6 hidden sm:flex"
         :items="[{ label: 'Shop', to: '/shop' }, { label: categoryLabels[product.category], to: `/shop?category=${product.category}` }, { label: product.name }]"
       />
-      <div class="grid gap-8 md:grid-cols-2 md:gap-12">
+      <div class="grid gap-6 md:grid-cols-2 md:gap-12">
         <ProductGallery :images="product.images" :alt="product.name" />
 
         <div class="space-y-6">
@@ -102,16 +106,16 @@ useHead({
       </div>
     </div>
 
-    <section class="container-page pb-(--spacing-section)" aria-labelledby="related-title">
+    <section class="container-page pb-12 lg:pb-(--spacing-section)" aria-labelledby="related-title">
       <div>
         <h2 id="related-title" class="text-display-lg">You might also like</h2>
         <ProductGrid class="mt-8" :products="relatedProducts" />
       </div>
     </section>
 
-    <!-- Mobile sticky add-to-cart (sits above the bottom nav) -->
-    <div class="fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 border-t border-default bg-white/95 p-3 backdrop-blur md:hidden">
-      <UButton block size="lg" icon="i-lucide-shopping-bag" @click="add">Add to cart · {{ formatCAD(linePrice) }}</UButton>
+    <!-- Mobile sticky add-to-cart (replaces the bottom nav on product pages, UI-12) -->
+    <div class="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-default bg-white/95 p-3 backdrop-blur md:hidden">
+      <UButton block icon="i-lucide-shopping-bag" @click="add">Add to cart · {{ formatCAD(linePrice) }}</UButton>
     </div>
   </div>
 </template>

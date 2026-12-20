@@ -6,14 +6,14 @@ const { formatSlot } = useDeliverySlots()
 </script>
 
 <template>
-  <div class="container-page section">
+  <div class="container-page page-top">
     <ClientOnly>
       <div class="mx-auto max-w-xl rounded-(--radius-card) bg-white p-8 text-center md:p-12">
         <span class="mx-auto grid size-16 place-items-center rounded-full bg-mist text-ink">
           <UIcon name="i-lucide-party-popper" class="size-8" aria-hidden="true" />
         </span>
         <template v-if="orders.lastOrder">
-          <h1 class="mt-6 text-display-lg font-semibold text-highlighted">Thank you, {{ orders.lastOrder.name }}!</h1>
+          <h1 class="mt-6 text-display-xl font-semibold text-highlighted">Thank you, {{ orders.lastOrder.name }}!</h1>
           <p class="mt-3 text-muted">Your demo order <strong class="text-highlighted">{{ orders.lastOrder.number }}</strong> has been “placed”.</p>
           <dl class="mt-8 space-y-3 rounded-2xl bg-mist p-5 text-left text-sm">
             <div class="flex justify-between gap-4"><dt class="text-muted">Items</dt><dd>{{ orders.lastOrder.itemCount }}</dd></div>
@@ -23,10 +23,10 @@ const { formatSlot } = useDeliverySlots()
           </dl>
         </template>
         <template v-else>
-          <h1 class="mt-6 text-display-lg font-semibold text-highlighted">No recent order</h1>
+          <h1 class="mt-6 text-display-xl font-semibold text-highlighted">No recent order</h1>
           <p class="mt-3 text-muted">Place a demo order to see this page in action.</p>
         </template>
-        <UAlert class="mt-6 text-left" color="warning" variant="subtle" icon="i-lucide-info" title="Demo only, no payment taken" description="No email is sent and no order is created." />
+        <UAlert class="mt-6 text-left" color="neutral" variant="subtle" icon="i-lucide-info" title="Demo only, no payment taken" description="No email is sent and no order is created." />
         <UButton to="/shop" class="mt-8">Continue shopping</UButton>
       </div>
     </ClientOnly>

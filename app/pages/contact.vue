@@ -14,19 +14,30 @@ const faqs = [
 
 const form = reactive({ name: '', email: '', message: '' })
 const sent = ref(false)
-const error = ref('')
+// Per-field errors, re-checked live after the first submit (UI-20)
+const errors = ref<Record<string, string>>({})
+const submitted = ref(false)
+function validate() {
+  const e: Record<string, string> = {}
+  if (form.name.trim().length < 2) e.name = 'Please enter your name.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Enter a valid email.'
+  if (form.message.trim().length < 5) e.message = 'Write a short message (5+ characters).'
+  errors.value = e
+  return !Object.keys(e).length
+}
+watch(form, () => { if (submitted.value) validate() }, { deep: true })
 function submit() {
-  if (!form.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) || form.message.length < 5) {
-    error.value = 'Please fill in your name, a valid email and a message.'
+  submitted.value = true
+  if (!validate()) {
+    nextTick(() => document.querySelector<HTMLElement>('#contact-form [aria-invalid="true"]')?.focus())
     return
   }
-  error.value = ''
   sent.value = true
 }
 </script>
 
 <template>
-  <div class="container-page py-10 md:py-14">
+  <div class="container-page page-top">
     <UiSectionHeading as="h1" eyebrow="Contact & FAQ" title="We’re here to help" subtitle="Quick answers below, or send us a message." />
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -39,11 +50,10 @@ function submit() {
         <div class="rounded-(--radius-card) bg-white p-6">
           <h2 id="msg-title" class="text-display-md font-semibold text-highlighted">Send a message</h2>
           <p v-if="sent" class="mt-4 rounded-xl bg-mist p-4 text-sm" role="status">Thanks! (Demo — no message was sent.)</p>
-          <form v-else class="mt-4 space-y-4" novalidate @submit.prevent="submit">
-            <UFormField label="Name" name="name" required><UInput v-model="form.name" autocomplete="name" size="lg" /></UFormField>
-            <UFormField label="Email" name="email" required><UInput v-model="form.email" type="email" autocomplete="email" size="lg" /></UFormField>
-            <UFormField label="Message" name="message" required><UTextarea v-model="form.message" :rows="4" :maxlength="1000" /></UFormField>
-            <p v-if="error" class="text-sm text-error" role="alert">{{ error }}</p>
+          <form v-else id="contact-form" class="mt-4 space-y-4" novalidate @submit.prevent="submit">
+            <UFormField label="Name" name="name" :error="errors.name" required><UInput v-model="form.name" autocomplete="name" size="xl" /></UFormField>
+            <UFormField label="Email" name="email" :error="errors.email" required><UInput v-model="form.email" type="email" autocomplete="email" size="xl" /></UFormField>
+            <UFormField label="Message" name="message" :error="errors.message" required><UTextarea v-model="form.message" :rows="4" :maxlength="1000" /></UFormField>
             <UButton type="submit" block>Send message</UButton>
           </form>
         </div>

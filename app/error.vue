@@ -8,7 +8,7 @@ useHead({ title: props.error.statusCode === 404 ? 'Page not found' : 'Something 
 <template>
   <UApp>
     <NuxtLayout>
-      <section class="container-page section text-center">
+      <section class="container-page page-top text-center">
         <p class="eyebrow">Error {{ error.statusCode }}</p>
         <h1 class="mt-3 text-display-xl font-semibold text-highlighted">
           {{ error.statusCode === 404 ? 'This page went missing' : 'Something went wrong' }}

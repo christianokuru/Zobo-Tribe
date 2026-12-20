@@ -43,10 +43,11 @@ const kicker = computed(() => props.product.badge ?? categoryLabels[props.produc
     <div class="flex flex-col gap-2 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between">
       <div class="min-w-0">
         <p class="text-[11px] text-slate">{{ kicker }}</p>
-        <h3 class="mt-0.5 font-sans text-sm leading-snug font-semibold sm:text-[15px]">
-          <NuxtLink :to="to" class="after:absolute after:inset-0 focus-visible:outline-none">{{ product.name.replace('Sample ', '') }}</NuxtLink>
+        <h3 class="mt-0.5 line-clamp-2 min-h-[2lh] font-sans text-sm leading-snug font-semibold sm:text-[15px]">
+          <NuxtLink :to="to" class="after:absolute after:inset-0 after:rounded-(--radius-card) focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-action focus-visible:after:ring-inset">{{ product.name.replace('Sample ', '') }}</NuxtLink>
         </h3>
-        <p v-if="compareAt" class="text-[11px] text-slate"><s><span class="sr-only">Was</span>{{ formatCAD(compareAt) }}</s></p>
+        <p v-if="tall" class="mt-1 hidden text-xs text-slate lg:line-clamp-2">{{ product.tagline }}</p>
+        <p class="min-h-4 text-[11px] text-slate"><s v-if="compareAt"><span class="sr-only">Was</span>{{ formatCAD(compareAt) }}</s></p>
       </div>
       <button
         type="button"

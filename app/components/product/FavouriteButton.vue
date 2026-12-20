@@ -8,7 +8,7 @@ const on = computed(() => hydrated.value && favs.has(props.productId))
 <template>
   <button
     type="button"
-    class="grid size-9 place-items-center rounded-full ring-1 transition"
+    class="grid size-11 shrink-0 place-items-center sm:size-10 rounded-full ring-1 transition"
     :class="on ? 'bg-tint-rose ring-brand' : 'bg-white ring-control hover:ring-steel'"
     :aria-label="on ? `Remove ${name} from favourites` : `Save ${name} to favourites`"
     :aria-pressed="on"

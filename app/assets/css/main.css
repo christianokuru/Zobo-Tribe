@@ -92,6 +92,7 @@
   --ui-text-highlighted: var(--color-ink);
   --ui-text-muted: var(--color-slate);
   --ui-text-dimmed: var(--color-steel);
+  --ui-error: #c10007; /* red-700: 6.6:1 on white (UI-18) */
   --ui-radius: 0.625rem;
   --ui-header-height: 3.5rem;
 }
@@ -99,7 +100,7 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-mist text-ink font-sans antialiased; font-size: 17px; letter-spacing: -0.022em; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto; text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -109,11 +110,13 @@
 
 @layer components {
   .container-page { @apply mx-auto w-full px-(--spacing-gutter) lg:px-0; }
-  .section { @apply py-(--spacing-section); }
+  .section { @apply py-12 lg:py-(--spacing-section); }
+  /* One rhythm from header to page title on every page (UI-24) */
+  .page-top { @apply pt-4 pb-10 lg:pt-6 lg:pb-14; }
   /* Launch-status label: 12/600, orange, no pill */
   .eyebrow { @apply text-xs font-semibold tracking-[-0.01em] text-launch; }
   .bento { @apply relative overflow-hidden rounded-(--radius-card); }
-  .pill-outline { @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-ink ring-1 ring-steel transition hover:bg-control; }
-  .pill-price { @apply inline-flex items-center rounded-full bg-action px-4 py-2 text-sm font-medium text-white transition hover:bg-action-hover; }
+  .pill-outline { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm text-ink ring-1 ring-steel transition hover:bg-control; }
+  .pill-price { @apply inline-flex min-h-11 items-center rounded-full bg-action px-4 text-sm font-medium text-white transition hover:bg-action-hover; }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }

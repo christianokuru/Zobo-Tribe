@@ -16,11 +16,11 @@ const go = (d: number) => { page.value = (page.value + d + pages.value) % pages.
 
 <template>
   <UiBentoTile tone="white" class="flex flex-col p-3">
-    <div class="flex items-center justify-between rounded-full bg-tint-rose py-1.5 pr-1.5 pl-4">
+    <div class="flex items-center justify-between rounded-full bg-tint-rose py-0.5 pr-0.5 pl-4">
       <h2 class="font-sans text-sm font-semibold">Favourites</h2>
       <div class="flex">
-        <UButton icon="i-lucide-chevron-left" color="neutral" variant="ghost" size="xs" aria-label="Previous favourites" @click="go(-1)" />
-        <UButton icon="i-lucide-chevron-right" color="neutral" variant="ghost" size="xs" aria-label="Next favourites" @click="go(1)" />
+        <UButton icon="i-lucide-chevron-left" color="neutral" variant="ghost" size="md" class="size-10 justify-center" aria-label="Previous favourites" @click="go(-1)" />
+        <UButton icon="i-lucide-chevron-right" color="neutral" variant="ghost" size="md" class="size-10 justify-center" aria-label="Next favourites" @click="go(1)" />
       </div>
     </div>
     <ul class="mt-3 grid flex-1 grid-cols-2 gap-2" aria-live="polite">
@@ -32,7 +32,7 @@ const go = (d: number) => { page.value = (page.value + d + pages.value) % pages.
     </ul>
     <div class="mt-3 flex items-center justify-between px-1">
       <p class="text-[11px] text-slate">{{ hydrated && favs.ids.length ? `${favs.ids.length} saved` : 'Tap ♡ to save' }}</p>
-      <NuxtLink to="/shop" class="pill-outline px-3 py-1.5 text-xs">See all</NuxtLink>
+      <NuxtLink to="/shop" class="pill-outline px-4 text-xs">See all</NuxtLink>
     </div>
   </UiBentoTile>
 </template>

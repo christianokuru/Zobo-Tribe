@@ -2,8 +2,14 @@
 import type { ZoneResult } from '~/composables/useDeliveryZones'
 
 const cart = useCartStore()
-const input = ref(cart.postalCode)
-const result = ref<ZoneResult | null>(cart.postalCode ? checkPostalCode(cart.postalCode) : null)
+// Start empty so SSR and first client render match; restore the saved code after mount (UI-10).
+const input = ref('')
+const result = ref<ZoneResult | null>(null)
+onMounted(() => {
+  if (!cart.postalCode) return
+  input.value = cart.postalCode
+  result.value = checkPostalCode(cart.postalCode)
+})
 const id = useId()
 
 function check() {
@@ -27,7 +33,7 @@ function check() {
         :aria-describedby="`${id}-result`"
         @blur="input = normalizePostal(input)"
       />
-      <UButton type="submit" color="neutral" variant="outline" size="md">Check</UButton>
+      <UButton type="submit" color="neutral" variant="outline">Check</UButton>
     </div>
     <p :id="`${id}-result`" aria-live="polite" class="text-sm">
       <span v-if="result?.status === 'in-zone'" class="flex items-center gap-1.5 text-success">

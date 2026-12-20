@@ -2,9 +2,9 @@
 const cart = useCartStore()
 const hydrated = useHydrated()
 const route = useRoute()
-const hidden = computed(() => route.path.startsWith('/checkout'))
+const hidden = computed(() => route.path.startsWith('/checkout') || route.path.startsWith('/products/'))
 const items = [
-  { label: 'Explore', to: '/', icon: 'i-lucide-compass' },
+  { label: 'Home', to: '/', icon: 'i-lucide-house' },
   { label: 'Shop', to: '/shop', icon: 'i-lucide-zap' },
   { label: 'Events', to: '/wholesale', icon: 'i-lucide-store' },
   { label: 'Help', to: '/contact', icon: 'i-lucide-life-buoy' },
@@ -20,8 +20,8 @@ const items = [
         </NuxtLink>
       </li>
       <li>
-        <button type="button" class="flex w-full flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium text-ink" :aria-label="`Open cart, ${hydrated ? cart.count : 0} items`" @click="cart.drawerOpen = true">
-          <span class="relative">
+        <button type="button" class="flex w-full flex-col items-center gap-0.5 py-2.5 text-[10px] text-slate" :aria-label="`Open cart, ${hydrated ? cart.count : 0} items`" @click="cart.drawerOpen = true">
+          <span class="relative size-5">
             <UIcon name="i-lucide-shopping-bag" class="size-5" aria-hidden="true" />
             <span v-if="hydrated && cart.count" class="absolute -top-2 -right-3 grid min-w-5 place-items-center rounded-full bg-action px-1 text-[10px] font-bold text-white" aria-hidden="true">{{ cart.count }}</span>
           </span>

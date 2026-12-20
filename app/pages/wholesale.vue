@@ -44,7 +44,7 @@ async function submit() {
 
 <template>
   <div>
-    <section class="container-page pt-4">
+    <section class="container-page page-top !pb-0">
       <div class="bento bg-ink px-6 py-14 text-white md:px-12 md:py-20">
         <p class="eyebrow !text-[#ffb27a]">Wholesale & events</p>
         <h1 class="mt-3 max-w-3xl text-display-xl font-semibold">Zobo for your café, menu or celebration</h1>
@@ -76,26 +76,26 @@ async function submit() {
         <form v-else class="space-y-4" novalidate @submit.prevent="submit">
           <h2 class="text-display-md font-semibold">Request a quote</h2>
           <UFormField label="What’s it for?" name="type">
-            <USelect v-model="form.type" :items="types" size="lg" />
+            <USelect v-model="form.type" :items="types" size="xl" />
           </UFormField>
           <div class="grid gap-4 sm:grid-cols-2">
             <UFormField label="Your name" name="name" :error="errors.name" required>
-              <UInput v-model="form.name" autocomplete="name" size="lg" />
+              <UInput v-model="form.name" autocomplete="name" size="xl" />
             </UFormField>
             <UFormField label="Business / event name" name="business">
-              <UInput v-model="form.business" autocomplete="organization" size="lg" />
+              <UInput v-model="form.business" autocomplete="organization" size="xl" />
             </UFormField>
             <UFormField label="Email" name="email" :error="errors.email" required>
-              <UInput v-model="form.email" type="email" autocomplete="email" size="lg" />
+              <UInput v-model="form.email" type="email" autocomplete="email" size="xl" />
             </UFormField>
             <UFormField label="Phone" name="phone">
-              <UInput v-model="form.phone" type="tel" autocomplete="tel" size="lg" />
+              <UInput v-model="form.phone" type="tel" autocomplete="tel" size="xl" />
             </UFormField>
             <UFormField label="Approx. quantity (bottles)" name="quantity" :error="errors.quantity" required>
-              <UInputNumber v-model="form.quantity" :min="1" :max="5000" :step="6" size="lg" class="w-full" />
+              <UInputNumber v-model="form.quantity" :min="1" :max="5000" :step="6" size="xl" class="w-full" />
             </UFormField>
             <UFormField label="Date needed" name="date">
-              <UInput v-model="form.date" type="date" :min="today" size="lg" />
+              <UInput v-model="form.date" type="date" :min="today" size="xl" />
             </UFormField>
           </div>
           <UFormField label="Message" name="message" :error="errors.message" :help="`${form.message.length}/1000`">

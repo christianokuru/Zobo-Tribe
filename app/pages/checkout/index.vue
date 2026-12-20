@@ -22,6 +22,7 @@ const form = reactive({
   marketing: false,
 })
 const errors = ref<Record<string, string>>({})
+const submitted = ref(false)
 const placing = ref(false)
 
 const zone = computed(() => checkPostalCode(form.postal))
@@ -44,7 +45,11 @@ function validate() {
   return Object.keys(e).length === 0
 }
 
+// Once the user has tried to submit, re-validate live so fixed fields clear their errors.
+watch([form, () => cart.fulfilment], () => { if (submitted.value) validate() }, { deep: true })
+
 async function placeOrder() {
+  submitted.value = true
   if (!validate()) {
     nextTick(() => document.querySelector<HTMLElement>('[aria-invalid="true"], [data-error]')?.focus())
     return
@@ -68,9 +73,9 @@ async function placeOrder() {
 </script>
 
 <template>
-  <div class="container-page py-8 md:py-12">
+  <div class="container-page page-top">
     <UAlert
-      color="warning"
+      color="neutral"
       variant="subtle"
       icon="i-lucide-info"
       title="Demo only, no payment taken"
@@ -85,19 +90,19 @@ async function placeOrder() {
         <UButton to="/shop" class="mt-6">Browse the shop</UButton>
       </div>
 
-      <form v-else class="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]" novalidate @submit.prevent="placeOrder">
-        <div class="space-y-6">
+      <form v-else class="mt-8 grid gap-8 xl:grid-cols-[minmax(0,1fr)_380px]" novalidate @submit.prevent="placeOrder">
+        <div class="min-w-0 space-y-6">
           <section class="space-y-4 rounded-(--radius-card) bg-white p-6" aria-labelledby="contact-h">
             <h2 id="contact-h" class="text-display-md font-semibold">1. Contact</h2>
             <UFormField label="Full name" name="name" :error="errors.name" required>
-              <UInput v-model="form.name" autocomplete="name" size="lg" />
+              <UInput v-model="form.name" autocomplete="name" size="xl" />
             </UFormField>
             <div class="grid gap-4 sm:grid-cols-2">
               <UFormField label="Email" name="email" :error="errors.email" required>
-                <UInput v-model="form.email" type="email" autocomplete="email" size="lg" />
+                <UInput v-model="form.email" type="email" autocomplete="email" size="xl" />
               </UFormField>
               <UFormField label="Phone" name="phone" :error="errors.phone" required help="For delivery updates">
-                <UInput v-model="form.phone" type="tel" autocomplete="tel" inputmode="tel" size="lg" />
+                <UInput v-model="form.phone" type="tel" autocomplete="tel" inputmode="tel" size="xl" />
               </UFormField>
             </div>
             <UCheckbox v-model="form.marketing" label="Email me new flavours and offers (demo)" />
@@ -105,12 +110,12 @@ async function placeOrder() {
 
           <section class="space-y-4 rounded-(--radius-card) bg-white p-6" aria-labelledby="ship-h">
             <h2 id="ship-h" class="text-display-md font-semibold">2. Delivery or pickup</h2>
-            <fieldset class="grid grid-cols-2 gap-2">
+            <fieldset class="grid min-w-0 grid-cols-2 gap-2">
               <legend class="sr-only">Fulfilment method</legend>
               <label
                 v-for="o in [{ v: 'delivery', l: 'Local delivery', i: 'i-lucide-truck' }, { v: 'pickup', l: 'Pickup in Nisku', i: 'i-lucide-store' }]"
                 :key="o.v"
-                class="flex cursor-pointer items-center gap-2 rounded-2xl border p-3 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                class="relative flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border p-3 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
                 :class="cart.fulfilment === o.v ? 'border-ink ring-1 ring-ink' : 'border-hairline'"
               >
                 <input v-model="cart.fulfilment" type="radio" name="fulfilment" :value="o.v" class="sr-only">
@@ -120,13 +125,13 @@ async function placeOrder() {
 
             <div v-if="cart.fulfilment === 'delivery'" class="grid gap-4 sm:grid-cols-6">
               <UFormField label="Street address" name="address" :error="errors.address" required class="sm:col-span-4">
-                <UInput v-model="form.address" autocomplete="address-line1" size="lg" />
+                <UInput v-model="form.address" autocomplete="address-line1" size="xl" />
               </UFormField>
               <UFormField label="Unit / suite" name="unit" class="sm:col-span-2">
-                <UInput v-model="form.unit" autocomplete="address-line2" size="lg" />
+                <UInput v-model="form.unit" autocomplete="address-line2" size="xl" />
               </UFormField>
               <UFormField label="City" name="city" class="sm:col-span-3">
-                <UInput v-model="form.city" autocomplete="address-level2" size="lg" />
+                <UInput v-model="form.city" autocomplete="address-level2" size="xl" />
               </UFormField>
               <UFormField
                 label="Postal code"
@@ -136,7 +141,7 @@ async function placeOrder() {
                 class="sm:col-span-3"
                 :help="zone.status === 'in-zone' ? `✓ We deliver to ${zone.area}` : undefined"
               >
-                <UInput v-model="form.postal" autocomplete="postal-code" maxlength="7" size="lg" @blur="form.postal = normalizePostal(form.postal)" />
+                <UInput v-model="form.postal" autocomplete="postal-code" maxlength="7" size="xl" @blur="form.postal = normalizePostal(form.postal)" />
               </UFormField>
               <UFormField label="Delivery notes" name="notes" class="sm:col-span-6">
                 <UTextarea v-model="form.notes" :rows="2" placeholder="Buzzer code, leave at side door…" />
@@ -149,13 +154,13 @@ async function placeOrder() {
 
           <section class="space-y-4 rounded-(--radius-card) bg-white p-6" aria-labelledby="slot-h">
             <h2 id="slot-h" class="text-display-md font-semibold">3. {{ cart.fulfilment === 'delivery' ? 'Delivery' : 'Pickup' }} slot</h2>
-            <fieldset :data-error="errors.slot ? '' : undefined" tabindex="-1">
+            <fieldset class="min-w-0" :data-error="errors.slot ? '' : undefined" tabindex="-1">
               <legend class="mb-2 text-sm font-semibold">Date</legend>
               <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                 <label
                   v-for="d in dates"
                   :key="d.iso"
-                  class="flex w-20 shrink-0 cursor-pointer flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  class="relative flex w-20 shrink-0 cursor-pointer flex-col items-center rounded-2xl border py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
                   :class="form.date === d.iso ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
                 >
                   <input v-model="form.date" type="radio" name="date" :value="d.iso" class="sr-only">
@@ -164,13 +169,13 @@ async function placeOrder() {
                 </label>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset class="min-w-0">
               <legend class="mb-2 text-sm font-semibold">Time window</legend>
               <div class="flex flex-wrap gap-2">
                 <label
                   v-for="w in windows"
                   :key="w"
-                  class="cursor-pointer rounded-full border px-4 py-2 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
+                  class="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action"
                   :class="form.window === w ? 'border-ink bg-ink text-white' : 'border-hairline bg-white'"
                 >
                   <input v-model="form.window" type="radio" name="window" :value="w" class="sr-only">{{ w }}
@@ -189,7 +194,7 @@ async function placeOrder() {
           </section>
         </div>
 
-        <aside class="h-fit space-y-5 rounded-(--radius-card) bg-white p-6 lg:sticky lg:top-24" aria-label="Order summary">
+        <aside class="h-fit space-y-5 rounded-(--radius-card) bg-white p-6 xl:sticky xl:top-24" aria-label="Order summary">
           <h2 class="text-display-md font-semibold">Order summary</h2>
           <ul class="divide-y divide-default">
             <li v-for="l in cart.lines" :key="l.key" class="flex gap-3 py-3 text-sm">

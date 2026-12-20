@@ -30,21 +30,22 @@ const sort = computed<SortKey>({
   set: v => router.replace({ query: { ...route.query, sort: v === 'featured' ? undefined : v } }),
 })
 const list = computed(() => query(category.value, sort.value))
-const title = computed(() => (category.value === 'all' ? 'Explore' : categoryLabels[category.value]))
+const title = computed(() => (category.value === 'all' ? 'Shop all' : categoryLabels[category.value]))
 </script>
 
 <template>
   <div class="container-page">
-    <div class="flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:py-6">
+    <div class="page-top flex flex-col gap-4 !pb-6 lg:flex-row lg:items-center lg:justify-between">
       <h1 class="text-display-xl">{{ title }}</h1>
       <ProductCategoryPills class="lg:order-none" />
       <div class="flex items-center gap-2">
         <label for="sort" class="sr-only">Sort products</label>
-        <USelect id="sort" v-model="sort" :items="sortItems" icon="i-lucide-sliders-horizontal" class="w-52" size="lg" :ui="{ base: 'rounded-full bg-white ring-0' }" />
+        <USelect id="sort" v-model="sort" :items="sortItems" icon="i-lucide-sliders-horizontal" class="w-52" size="xl" :ui="{ base: 'rounded-full bg-white ring-0' }" />
       </div>
     </div>
     <p class="sr-only" aria-live="polite">{{ list.length }} products shown</p>
+    <h2 class="sr-only">Products</h2>
     <ProductGrid class="mt-2" :products="list" :priority-count="4" />
-    <div class="h-(--spacing-section)" />
+    <div class="h-12 lg:h-(--spacing-section)" />
   </div>
 </template>

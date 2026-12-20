@@ -11,7 +11,7 @@ const values = [
 
 <template>
   <div>
-    <section class="container-page section grid items-center gap-10 md:grid-cols-2">
+    <section class="container-page page-top grid items-center gap-10 md:grid-cols-2">
       <div>
         <UiSectionHeading as="h1" eyebrow="Our story" title="A taste of home, brewed in Alberta" />
         <div class="mt-4"><UiPlaceholderNote label="Placeholder — owner’s story to come" /></div>

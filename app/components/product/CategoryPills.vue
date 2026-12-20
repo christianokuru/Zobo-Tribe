@@ -16,12 +16,13 @@ const active = computed(() => {
 </script>
 
 <template>
-  <nav aria-label="Product categories" class="-mx-1 overflow-x-auto px-1 pb-1">
-    <ul class="flex gap-2">
+  <!-- Edge fade signals the row scrolls on small screens; pills sit under the H1 so they fit on desktop (UI-28) -->
+  <nav aria-label="Product categories" class="-mx-1 overflow-x-auto px-1 pb-2 max-lg:[mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]">
+    <ul class="flex gap-2 max-lg:pr-10">
       <li v-for="i in items" :key="i.value">
         <NuxtLink
           :to="{ path: '/shop', query: i.value === 'all' ? {} : { category: i.value } }"
-          class="relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm whitespace-nowrap transition"
+          class="relative flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition"
           :class="active === i.value ? 'bg-white font-medium text-ink ring-1 ring-control' : 'bg-white/60 text-slate hover:bg-white hover:text-ink'"
           :aria-current="active === i.value ? 'page' : undefined"
         >

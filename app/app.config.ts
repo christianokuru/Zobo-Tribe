@@ -11,12 +11,14 @@ export default defineAppConfig({
     },
     button: {
       slots: { base: 'font-medium rounded-full tracking-[-0.01em]' },
-      defaultVariants: { size: 'lg' },
+      defaultVariants: { size: 'xl' },
     },
     badge: { slots: { base: 'rounded-full font-semibold' } },
-    input: { slots: { root: 'w-full', base: 'rounded-xl' } },
-    textarea: { slots: { root: 'w-full', base: 'rounded-xl' } },
-    select: { slots: { base: 'w-full rounded-xl' } },
+    // xl = 16px text: stops iOS Safari zooming on focus (UI-22)
+    input: { slots: { root: 'w-full', base: 'rounded-xl' }, defaultVariants: { size: 'xl' } },
+    inputNumber: { slots: { base: 'rounded-xl' }, defaultVariants: { size: 'xl' } },
+    textarea: { slots: { root: 'w-full', base: 'rounded-xl' }, defaultVariants: { size: 'xl' } },
+    select: { slots: { base: 'w-full rounded-xl' }, defaultVariants: { size: 'xl' } },
     slideover: { slots: { content: 'bg-white' } },
   },
 })

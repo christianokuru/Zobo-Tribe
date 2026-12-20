@@ -19,7 +19,7 @@ const cls = computed(() => tones[props.tone])
     <NuxtLink
       v-if="to"
       :to="to"
-      class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-white text-ink ring-1 ring-control transition group-hover:rotate-45"
+      class="absolute top-4 right-4 z-10 grid size-11 place-items-center sm:size-10 rounded-full bg-white text-ink ring-1 ring-control transition group-hover:rotate-45"
       :aria-label="label ?? 'Open'"
     >
       <UIcon name="i-lucide-arrow-up-right" class="size-4" aria-hidden="true" />

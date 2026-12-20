@@ -34,7 +34,7 @@ const frequencies = [
         <input v-model="purchase" type="radio" name="purchase" value="subscribe" class="size-4 accent-ink">
         <span class="flex-1">
           <span class="font-medium">Subscribe & save</span>
-          <UBadge color="secondary" size="sm" class="ml-2 text-ink">-{{ pct }}%</UBadge>
+          <UBadge color="primary" size="md" class="ml-2">-{{ pct }}%</UBadge>
           <span class="block text-sm text-muted">Skip, pause or cancel anytime (demo).</span>
         </span>
         <span class="text-right">

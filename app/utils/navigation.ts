@@ -11,7 +11,7 @@ const onShop = (r: RouteLocationNormalizedLoaded, cat?: string) =>
   r.path.startsWith('/shop') && (cat ? r.query.category === cat : !r.query.category)
 
 export const mainNav: NavItem[] = [
-  { label: 'Explore', to: '/', icon: 'i-lucide-compass', match: r => r.path === '/' },
+  { label: 'Home', to: '/', icon: 'i-lucide-house', match: r => r.path === '/' },
   { label: 'Shop all', to: '/shop', icon: 'i-lucide-zap', match: r => onShop(r) || r.path.startsWith('/products') },
   { label: 'Single bottles', to: '/shop?category=single', icon: 'i-lucide-cup-soda', match: r => onShop(r, 'single') },
   { label: 'Bundles', to: '/shop?category=bundle', icon: 'i-lucide-package', match: r => onShop(r, 'bundle') },
